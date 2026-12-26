@@ -7,10 +7,10 @@
     <InterceptorsNamespaces>$(InterceptorsNamespaces);Microsoft.EntityFrameworkCore.GeneratedInterceptors</InterceptorsNamespaces>
     <RootNamespace>Snap.Hutao.Remastered</RootNamespace>
     <AssemblyName>Snap.Hutao.Extended</AssemblyName>
-    <AssemblyTitle>Snap.Hutao.Extended</AssemblyTitle>
+    <AssemblyTitle>Snap Hutao Extended</AssemblyTitle>
     <Company>SnapHutaoExtended</Company>
-    <Version>2.1.7</Version>
-    <Product>Snap.Hutao.Extended</Product>
+    <Version>2.1.8</Version>
+    <Product>Snap Hutao Extended</Product>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>x64</Platforms>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
@@ -22,7 +22,7 @@
     <NoWarn>$(NoWarn);CA2012;MAAI001;SCME0001;MEAI001;OPENAI001;PBN9001</NoWarn>
     <EnablePreviewMsixTooling>true</EnablePreviewMsixTooling>
     <NeutralLanguage>zh-CN</NeutralLanguage>
-    <DefaultLanguage>zh-CN</DefaultLanguage>
+    <DefaultLanguage>en-US</DefaultLanguage>
     <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
     <AppxAutoIncrementPackageRevision>False</AppxAutoIncrementPackageRevision>
     <AppxSymbolPackageEnabled>False</AppxSymbolPackageEnabled>

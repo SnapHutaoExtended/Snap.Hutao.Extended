@@ -270,9 +270,9 @@ internal static class ToastNotificationHost
         get
         {
 #if DEBUG
-            return "Snap.Hutao.Extended Dev";
+            return SH.AppDevName;
 #else
-            return "Snap.Hutao.Extended";
+            return SH.AppName;
 #endif
         }
     }

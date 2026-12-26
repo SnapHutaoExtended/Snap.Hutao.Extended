@@ -141,9 +141,9 @@ public sealed partial class App : Application
                     {
                         string displayName =
 #if DEBUG
-                            "Snap.Hutao.Extended Dev";
+                            SH.AppDevName;
 #else
-                            "Snap.Hutao.Extended";
+                            SH.AppName;
 #endif
                         string iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "Logo.ico");
                         Uri iconUri = new(iconPath);
@@ -248,7 +248,7 @@ public sealed partial class App : Application
         // associate the process with a toast activator AUMID.
         string shortcutPath = System.IO.Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.Programs),
-            "Snap.Hutao.Extended.lnk");
+            $"{HutaoRuntime.GetDisplayNameForNotifyIcon() ?? SH.AppName}.lnk");
 
         string? exePath = Environment.ProcessPath;
         if (string.IsNullOrEmpty(exePath))

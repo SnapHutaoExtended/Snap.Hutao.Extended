@@ -32,7 +32,7 @@ public sealed class UIIFInfo
         return new()
         {
             ExportTimestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
-            ExportApp = SH.AppName,
+            ExportApp = "Snap.Hutao.Extended",
             ExportAppVersion = HutaoRuntime.Version.ToString(),
             UIIFVersion = UIIF.CurrentVersion,
         };

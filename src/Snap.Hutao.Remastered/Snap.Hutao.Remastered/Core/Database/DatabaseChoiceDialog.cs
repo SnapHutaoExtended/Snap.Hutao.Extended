@@ -55,7 +55,7 @@ internal static unsafe partial class DatabaseChoiceDialog
                 Size = (uint)sizeof(DialogConfig),
                 Flags = 0x0010 | 0x0008, // TDF_USE_COMMAND_LINKS | TDF_ALLOW_DIALOG_CANCELLATION
                 CommonButtons = 0x0008, // TDCBF_CANCEL_BUTTON
-                Title = Text("Snap.Hutao.Extended"),
+                Title = Text(SH.AppName),
                 Instruction = Text(SH.DatabaseChoiceTitle),
                 Content = Text($"{SH.ViewGuideImportUserDatabaseDescription}\n{SH.ViewGuideStepDataFolderHint} {SH.DatabaseChoiceCancel}"),
                 Count = (uint)size,
@@ -88,7 +88,9 @@ internal static unsafe partial class DatabaseChoiceDialog
     {
         // Command-link notes clip long unbroken paths. Split the display only,
         // keeping the original database path intact for the selected index.
-        string label = source.Description;
+        string label = source.Edition == "Snap.Hutao.Extended"
+            ? (source with { Edition = SH.AppName }).Description
+            : source.Description;
         int offset = label.IndexOf('\n') + 1;
         StringBuilder result = new(label[..(offset - 1)]);
         if (source.WasSelected)

@@ -94,7 +94,7 @@ public sealed partial class NotifyIconController : IDisposable
 
     public unsafe void Create()
     {
-        native.Create(HutaoNativeNotifyIconCallback.Create(&OnNotifyIconCallback), handle, HutaoRuntime.GetDisplayNameForNotifyIcon() ?? "Snap.Hutao.Extended");
+        native.Create(HutaoNativeNotifyIconCallback.Create(&OnNotifyIconCallback), handle, HutaoRuntime.GetDisplayNameForNotifyIcon() ?? SH.AppName);
         if (XamlApplicationLifetime.IsFirstRunAfterUpdate)
         {
             UpdateMsixNotifyIconRegistryEntries();
@@ -152,7 +152,7 @@ public sealed partial class NotifyIconController : IDisposable
             return;
         }
 
-        native.Recreate("Snap.Hutao.Extended");
+        native.Recreate(HutaoRuntime.GetDisplayNameForNotifyIcon() ?? SH.AppName);
     }
 
     private void OnContextMenuRequested(RECT icon, POINT point)

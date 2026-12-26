@@ -118,22 +118,28 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AppDevNameAndVersion" xml:space="preserve">
-    <value>Snap.Hutao.Extended Dev · {0}</value>
+    <value>Snap Hutao Extended Dev · {0}</value>
   </data>
   <data name="AppElevatedDevNameAndVersion" xml:space="preserve">
-    <value>Snap.Hutao.Extended Dev · {0}</value>
+    <value>Snap Hutao Extended Dev · {0}</value>
   </data>
   <data name="AppElevatedNameAndVersion" xml:space="preserve">
-    <value>Snap.Hutao.Extended · {0}</value>
+    <value>Snap Hutao Extended · {0}</value>
+  </data>
+  <data name="AppExceptionTitle" xml:space="preserve">
+    <value>Snap Hutao Extended · Error Report</value>
+  </data>
+  <data name="AppFullName" xml:space="preserve">
+    <value>Snap Hutao Unofficial Extended (HutaoUE)</value>
   </data>
   <data name="AppName" xml:space="preserve">
-    <value>Snap.Hutao.Extended</value>
+    <value>Snap Hutao Extended</value>
   </data>
   <data name="AppDevName" xml:space="preserve">
-    <value>Snap.Hutao.Extended Dev</value>
+    <value>Snap Hutao Extended Dev</value>
   </data>
   <data name="AppNameAndVersion" xml:space="preserve">
-    <value>Snap.Hutao.Extended · {0}</value>
+    <value>Snap Hutao Extended · {0}</value>
   </data>
   <data name="ViewPageSettingEditionDescription" xml:space="preserve">
     <value>Snap Hutao Remastered tabanlı, SnapHutaoExtended tarafından bakımı yapılan ve kendi sunucularında barındırılan bir dağıtım.</value>
@@ -196,19 +202,19 @@
     <value>Oyunu Başlat</value>
   </data>
   <data name="CoreWindowingNotifyIconPromotedHint" xml:space="preserve">
-    <value>Snap.Hutao.Extended arka planda çalışıyor</value>
+    <value>Snap Hutao Extended arka planda çalışıyor</value>
   </data>
   <data name="CoreWindowingNotifyIconViewLabel" xml:space="preserve">
     <value>Pencere</value>
   </data>
   <data name="GuideWindowTitle" xml:space="preserve">
-    <value>Snap.Hutao.Extended'ya Hoş Geldiniz</value>
+    <value>Snap Hutao Extended'ya Hoş Geldiniz</value>
   </data>
   <data name="ViewGuideStepAgreementCopyInstruction" xml:space="preserve">
     <value>Aşağıdaki metni kopyalayın</value>
   </data>
   <data name="ViewGuideStepAgreementDownStream" xml:space="preserve">
-    <value>Snap.Hutao.Extended sürümünün DGP Studio ve Remastered ekibiyle bağlantısı olmayan bağımsız bir çatal olduğunu anlıyorum.</value>
+    <value>Snap Hutao Extended sürümünün DGP Studio ve Remastered ekibiyle bağlantısı olmayan bağımsız bir çatal olduğunu anlıyorum.</value>
   </data>
   <data name="MetadataSpecialNameMetaAvatarSexProInfoPronounBoyGirlD" xml:space="preserve">
     <value>&lt;color=#1E90FF&gt;Prens&lt;/color&gt;/&lt;color=#FFB6C1&gt;Prenses&lt;/color&gt;</value>
@@ -615,13 +621,13 @@
     <value>UID: {0} hesabına ait {1} dilek kaydı silindi</value>
   </data>
   <data name="ServerGachaLogServiceInsufficientRecordSlot" xml:space="preserve">
-    <value>Snap.Hutao.Extended Bulutu'nda saklanan dilek kaydı arşiv sayısı, mevcut hesap sınırına ulaştı</value>
+    <value>Snap Hutao Extended Bulutu'nda saklanan dilek kaydı arşiv sayısı, mevcut hesap sınırına ulaştı</value>
   </data>
   <data name="ServerGachaLogServiceInsufficientTime" xml:space="preserve">
     <value>Dilek geçmişi yedekleme hizmeti etkin değil veya süresi doldu</value>
   </data>
   <data name="ServerGachaLogServiceInvalidGachaLogData" xml:space="preserve">
-    <value>Dilek verileri geçersiz öğeler içeriyor, Snap.Hutao.Extended Bulutu'na kaydedilemiyor</value>
+    <value>Dilek verileri geçersiz öğeler içeriyor, Snap Hutao Extended Bulutu'na kaydedilemiyor</value>
   </data>
   <data name="ServerGachaLogServiceServerDatabaseError" xml:space="preserve">
     <value>Veri anormalliği bulundu, buluta kaydedilemiyor, lütfen hesaplar arası yükleme yapmayın veya bulut verilerini silip tekrar yüklemeyi deneyin</value>
@@ -633,7 +639,7 @@
     <value>Cihaz kimliği boş olamaz</value>
   </data>
   <data name="ServerPassportLoginRequired" xml:space="preserve">
-    <value>Lütfen önce Snap.Hutao.Extended hesabına giriş yapın veya kayıt olun</value>
+    <value>Lütfen önce Snap Hutao Extended hesabına giriş yapın veya kayıt olun</value>
   </data>
   <data name="ServerPassportLoginSucceed" xml:space="preserve">
     <value>Giriş başarılı</value>
@@ -729,10 +735,10 @@
     <value>Spiral Abyss kaydı yüklenemedi, mevcut UID kaydı hala işleniyor, lütfen işlemi tekrarlamayın</value>
   </data>
   <data name="ServerRecordUploadSuccessAndGachaLogServiceTimeExtended" xml:space="preserve">
-    <value>Spiral Abyss kaydı başarıyla yüklendi, Snap.Hutao.Extended Cloud hizmeti için ayrıcalık süresi uzatıldı</value>
+    <value>Spiral Abyss kaydı başarıyla yüklendi, Snap Hutao Extended Cloud hizmeti için ayrıcalık süresi uzatıldı</value>
   </data>
   <data name="ServerRecordUploadSuccessButNoPassport" xml:space="preserve">
-    <value>Derinlik Kayıtları başarıyla yüklendi, ancak Snap.Hutao.Extended Pasaport'a giriş yapılmadığından dilek kayıtları yükleme hizmeti süresi alınamadı.</value>
+    <value>Derinlik Kayıtları başarıyla yüklendi, ancak Snap Hutao Extended Pasaport'a giriş yapılmadığından dilek kayıtları yükleme hizmeti süresi alınamadı.</value>
   </data>
   <data name="ServerRecordUploadSuccessButNoSuchUser" xml:space="preserve">
     <value>Derinlik Kayıtları başarıyla yüklendi, ancak kullanıcı bulunamadığından dilek kayıtları yükleme hizmeti süresi alınamadı.</value>
@@ -897,7 +903,7 @@
     <value>Bing Günlük Duvar Kağıdı</value>
   </data>
   <data name="ServiceBackgroundImageTypeDaily" xml:space="preserve">
-    <value>Snap.Hutao.Extended Günlük Duvar Kağıdı</value>
+    <value>Snap Hutao Extended Günlük Duvar Kağıdı</value>
   </data>
   <data name="ServiceBackgroundImageTypeLauncher" xml:space="preserve">
     <value>Resmi Başlatıcı Duvar Kağıdı</value>
@@ -909,7 +915,7 @@
     <value>Duvar Kağıdı Yok</value>
   </data>
   <data name="ServiceCloseButtonBehaviorTypeExit" xml:space="preserve">
-    <value>Snap.Hutao.Extended'dan Çık</value>
+    <value>Snap Hutao Extended'dan Çık</value>
   </data>
   <data name="ServiceCloseButtonBehaviorTypeMinimize" xml:space="preserve">
     <value>Bildirim alanı simgesine küçült</value>
@@ -1009,7 +1015,7 @@
     <value>HoYoLab hesabı, SToken kullanarak dilek geçmişini yenilemeyi desteklemiyor</value>
   </data>
   <data name="ServiceGachaLogUrlProviderUrlLanguageNotMatchCurrentLocale" xml:space="preserve">
-    <value>URL dili: {0}, Snap.Hutao.Extended dili: {1} ile eşleşmiyor, lütfen istemci dilini hedef URL diline geçirdikten sonra tekrar deneyin</value>
+    <value>URL dili: {0}, Snap Hutao Extended dili: {1} ile eşleşmiyor, lütfen istemci dilini hedef URL diline geçirdikten sonra tekrar deneyin</value>
   </data>
   <data name="ServiceGachaStatisticsFactoryItemIdInvalid" xml:space="preserve">
     <value>Desteklenmeyen Öğe Kimliği: {0}</value>
@@ -1081,7 +1087,7 @@
     <value>Hedef sunucu mevcut yerel oyun kaynaklarıyla eşleşiyor, dönüştürmeye gerek yok</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeClientNotElevated" xml:space="preserve">
-    <value>Embedded Yae'yi kullanmadan önce, Snap.Hutao.Extended'nun yönetici ayrıcalıklarıyla çalıştırılması gerekir</value>
+    <value>Embedded Yae'yi kullanmadan önce, Snap Hutao Extended'nun yönetici ayrıcalıklarıyla çalıştırılması gerekir</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeErrorSystemIntegrityPolicyViolation" xml:space="preserve">
     <value>Enjeksiyon başarısız oldu, Windows Defender uygulama ve tarayıcı kontrolü > akıllı uygulama kontrol politikası işlemi engellemiş olabilir, kapatmayı deneyin.</value>
@@ -1194,7 +1200,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Meta veri doğrulama dosyası ayrıştırılamadı</value>
   </data>
   <data name="ServiceMetadataVersionNotSupported" xml:space="preserve">
-    <value>Snap.Hutao.Extended sürümünüz eski, lütfen en kısa sürede güncelleyin</value>
+    <value>Snap Hutao Extended sürümünüz eski, lütfen en kısa sürede güncelleyin</value>
   </data>
   <data name="ServicePackageAdvancedExecuteOperationCanceledTitle" xml:space="preserve">
     <value>Oyun kaynağı işlemi iptal edildi</value>
@@ -1413,7 +1419,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Bu davranışı daha sonra ayarlardan değiştirebilirsiniz</value>
   </data>
   <data name="ViewDialogCloseButtonBehaviorSetDialogHint" xml:space="preserve">
-    <value>Gerçek zamanlı not otomatik yenileme gibi özellikler Snap.Hutao.Extended'nun arka planda çalışmasını gerektirir</value>
+    <value>Gerçek zamanlı not otomatik yenileme gibi özellikler Snap Hutao Extended'nun arka planda çalışmasını gerektirir</value>
   </data>
   <data name="ViewDialogCloseButtonBehaviorSetDialogTitle" xml:space="preserve">
     <value>Pencereyi Kapat</value>
@@ -1563,22 +1569,22 @@ Kullanılabilir Alan: {2}</value>
     <value>Sessiz Doğrulama API'sini Yapılandır</value>
   </data>
   <data name="ViewDialogHutaoPassportLoginTitle" xml:space="preserve">
-    <value>Snap.Hutao.Extended Passport'a Giriş Yap</value>
+    <value>Snap Hutao Extended Passport'a Giriş Yap</value>
   </data>
   <data name="ViewDialogHutaoPassportRegisterTitle" xml:space="preserve">
-    <value>Snap.Hutao.Extended Passport'a Kaydol</value>
+    <value>Snap Hutao Extended Passport'a Kaydol</value>
   </data>
   <data name="ViewDialogHutaoPassportResetPasswordTitle" xml:space="preserve">
-    <value>Snap.Hutao.Extended Passport Şifresini Sıfırla</value>
+    <value>Snap Hutao Extended Passport Şifresini Sıfırla</value>
   </data>
   <data name="ViewDialogHutaoPassportResetUserNameTitle" xml:space="preserve">
-    <value>Snap.Hutao.Extended Passport E-postasını Sıfırla</value>
+    <value>Snap Hutao Extended Passport E-postasını Sıfırla</value>
   </data>
   <data name="ViewDialogHutaoPassportUnregisterTitle" xml:space="preserve">
-    <value>Snap.Hutao.Extended Passport Hesabını Sil</value>
+    <value>Snap Hutao Extended Passport Hesabını Sil</value>
   </data>
   <data name="ViewDialogHutaoPassportUseRedeemCodeTitle" xml:space="preserve">
-    <value>Snap.Hutao.Extended Cloud Hediye Kodunu Kullan</value>
+    <value>Snap Hutao Extended Cloud Hediye Kodunu Kullan</value>
   </data>
   <data name="ViewDialogImportExportApp" xml:space="preserve">
     <value>Uygulamayı Dışa Aktar</value>
@@ -1638,7 +1644,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Kurulum Yolunu Seç</value>
   </data>
   <data name="ViewDialogLaunchGamePackageConvertHint" xml:space="preserve">
-    <value>Dönüştürme biraz zaman alabilir, lütfen Snap.Hutao.Extended'yu kapatmayın.</value>
+    <value>Dönüştürme biraz zaman alabilir, lütfen Snap Hutao Extended'yu kapatmayın.</value>
   </data>
   <data name="ViewDialogLaunchGamePackageConvertTitle" xml:space="preserve">
     <value>Oyun İstemcisi Dönüştürülüyor</value>
@@ -1647,7 +1653,7 @@ Kullanılabilir Alan: {2}</value>
     <value>HoYoLAB ile QR kodunu tara</value>
   </data>
   <data name="ViewDialogReconfirmHint" xml:space="preserve">
-    <value>Bu özellikleri etkinleştirenlerin bağımsız karar vermesini sağlamak için etkinleştirme koşullarını düzensiz güncelleyeceğiz. Eğer bir içerik üreticisiyseniz, Snap.Hutao.Extended ile ilgili içeriklerde belirli etkinleştirme yöntemlerini paylaşmayın.</value>
+    <value>Bu özellikleri etkinleştirenlerin bağımsız karar vermesini sağlamak için etkinleştirme koşullarını düzensiz güncelleyeceğiz. Eğer bir içerik üreticisiyseniz, Snap Hutao Extended ile ilgili içeriklerde belirli etkinleştirme yöntemlerini paylaşmayın.</value>
   </data>
   <data name="ViewDialogReconfirmTextHeader" xml:space="preserve">
     <value>Yanlışlıkla etkinleştirmenizi önlemek için lütfen etkinleştirdiğiniz özellik anahtarının &lt;b&gt;başlık adını&lt;/b&gt; girin</value>
@@ -1737,7 +1743,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Sorun Bildirme Yaklaşımı ve Süreci</value>
   </data>
   <data name="ViewGuideStepAgreementOpenSourceLicense" xml:space="preserve">
-    <value>Snap.Hutao.Extended Açık Kaynak Lisansı</value>
+    <value>Snap Hutao Extended Açık Kaynak Lisansı</value>
   </data>
   <data name="ViewGuideStepAgreementPrivacyPolicy" xml:space="preserve">
     <value>Kullanıcı Verileri ve Gizlilik Politikası</value>
@@ -1761,7 +1767,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Ortamlar</value>
   </data>
   <data name="ViewGuideStepEnvironmentAfterInstallDescription" xml:space="preserve">
-    <value>Yüklemeden sonra etkinleşip etkinleşmediğini kontrol etmek için Snap.Hutao.Extended'yu yeniden başlatın</value>
+    <value>Yüklemeden sonra etkinleşip etkinleşmediğini kontrol etmek için Snap Hutao Extended'yu yeniden başlatın</value>
   </data>
   <data name="ViewGuideStepEnvironmentFontDescription1" xml:space="preserve">
     <value>Yukarıdaki simgelerde bozuk karakterler veya kareler varsa, lütfen şu adresi ziyaret edin:</value>
@@ -1797,7 +1803,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Görüntü Kaynak Ayarları</value>
   </data>
   <data name="ViewGuideStepStaticResourceSettingHint" xml:space="preserve">
-    <value>* Snap.Hutao.Extended'yu kaldırıp yeniden yüklemediğiniz sürece bu ayarı değiştiremezsiniz</value>
+    <value>* Snap Hutao Extended'yu kaldırıp yeniden yüklemediğiniz sürece bu ayarı değiştiremezsiniz</value>
   </data>
   <data name="ViewGuideStepStaticResourceSettingMinimumHeader" xml:space="preserve">
     <value>Görüntü Kaynak Paketi</value>
@@ -1815,7 +1821,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Kasvetli Taarruz</value>
   </data>
   <data name="ViewHutaoPassportHeader" xml:space="preserve">
-    <value>Snap.Hutao.Extended Pasaportu</value>
+    <value>Snap Hutao Extended Pasaportu</value>
   </data>
   <data name="ViewInfoBarPanelClearAllContent" xml:space="preserve">
     <value>Tüm bildirimleri temizle</value>
@@ -2091,13 +2097,13 @@ Kullanılabilir Alan: {2}</value>
     <value>{0} arşivini silmek istediğinize emin misiniz?</value>
   </data>
   <data name="ViewModelGachaLogRetrieveFromHutaoCloudProgress" xml:space="preserve">
-    <value>Snap.Hutao.Extended Cloud Hizmetinden Dilek Geçmişi Senkronize Ediliyor</value>
+    <value>Snap Hutao Extended Cloud Hizmetinden Dilek Geçmişi Senkronize Ediliyor</value>
   </data>
   <data name="ViewModelGachaLogUIGFExportPickerTitle" xml:space="preserve">
     <value>UIGF JSON dosyasını belirtilen yola aktar</value>
   </data>
   <data name="ViewModelGachaLogUploadToHutaoCloudProgress" xml:space="preserve">
-    <value>Snap.Hutao.Extended Cloud Hizmetine Yükleniyor</value>
+    <value>Snap Hutao Extended Cloud Hizmetine Yükleniyor</value>
   </data>
   <data name="ViewModelGachaLogDeleteHutaoCloudTitle" xml:space="preserve">
     <value>Hutao Cloud Kaydını Sil</value>
@@ -2253,7 +2259,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Hesap değiştirme başarısız</value>
   </data>
   <data name="ViewModelNotifyIconRestartAsElevatedErrorHint" xml:space="preserve">
-    <value>Snap.Hutao.Extended'yu yeniden başlatırken bir sorunla karşılaşıldı, lütfen manuel olarak yeniden başlatın</value>
+    <value>Snap Hutao Extended'yu yeniden başlatırken bir sorunla karşılaşıldı, lütfen manuel olarak yeniden başlatın</value>
   </data>
   <data name="ViewModelOverlayCatalogHotKeyDisplayName" xml:space="preserve">
     <value>Kısayol İpuçları</value>
@@ -2427,7 +2433,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Gömülü Yae, oyunu başlatmak ve enjekte etmek için yönetici izinleri gerektirir</value>
   </data>
   <data name="ViewModelYaeProcessNotElevatedTitle" xml:space="preserve">
-    <value>Snap.Hutao.Extended işlemi yetersiz izin</value>
+    <value>Snap Hutao Extended işlemi yetersiz izin</value>
   </data>
   <data name="ViewOverlayDisableShowDamageTextToolTip" xml:space="preserve">
     <value>Savaş hasarı metnini kaldır</value>
@@ -2679,7 +2685,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Bildirim Ayarları</value>
   </data>
   <data name="ViewPageDailyNoteNotificationUnavailableHint" xml:space="preserve">
-    <value>Snap.Hutao.Extended'nun bildirim izni devre dışı bırakıldı</value>
+    <value>Snap Hutao Extended'nun bildirim izni devre dışı bırakıldı</value>
   </data>
   <data name="ViewPageDailyNoteRefresh" xml:space="preserve">
     <value>Hemen Yenile</value>
@@ -2757,10 +2763,10 @@ Kullanılabilir Alan: {2}</value>
     <value>Arama Sonucu Yok</value>
   </data>
   <data name="ViewPageFeedbackServerStatusDescription" xml:space="preserve">
-    <value>Snap.Hutao.Extended Hizmet Kullanılabilirlik Monitörü</value>
+    <value>Snap Hutao Extended Hizmet Kullanılabilirlik Monitörü</value>
   </data>
   <data name="ViewPageFeedbackServerStatusHeader" xml:space="preserve">
-    <value>Snap.Hutao.Extended Hizmetleri</value>
+    <value>Snap Hutao Extended Hizmetleri</value>
   </data>
   <data name="ViewPageGachaLogAggressiveRefresh" xml:space="preserve">
     <value>Tam Yenileme</value>
@@ -2769,7 +2775,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Henüz herhangi bir dilek kaydı alınmadı</value>
   </data>
   <data name="ViewPageGachaLogHutaoCloud" xml:space="preserve">
-    <value>Snap.Hutao.Extended Cloud</value>
+    <value>Snap Hutao Extended Cloud</value>
   </data>
   <data name="ViewPageGachaLogHutaoCloudAfdianPurchaseDescription" xml:space="preserve">
     <value>İlgili hizmetleri satın almak için Afdian'a gidin</value>
@@ -2784,10 +2790,10 @@ Kullanılabilir Alan: {2}</value>
     <value>Geliştirici hesabı hizmet bitiş süresini dikkate almaz</value>
   </data>
   <data name="ViewPageGachaLogHutaoCloudNoEntryHint" xml:space="preserve">
-    <value>Snap.Hutao.Extended Cloud kaydı yok</value>
+    <value>Snap Hutao Extended Cloud kaydı yok</value>
   </data>
   <data name="ViewPageGachaLogHutaoCloudNotAllowed" xml:space="preserve">
-    <value>Snap.Hutao.Extended Cloud hizmet süresi yetersiz</value>
+    <value>Snap Hutao Extended Cloud hizmet süresi yetersiz</value>
   </data>
   <data name="ViewPageGachaLogHutaoCloudRetrieve" xml:space="preserve">
     <value>Bu UID'nin bulut arşivini indir</value>
@@ -2847,7 +2853,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Dört Yıldızlı Silahlar</value>
   </data>
   <data name="ViewPageGachaLogRecoverFromHutaoCloudDescription" xml:space="preserve">
-    <value>Snap.Hutao.Extended Bulutu'ndan Dilek Kayıtlarını Kurtar</value>
+    <value>Snap Hutao Extended Bulutu'ndan Dilek Kayıtlarını Kurtar</value>
   </data>
   <data name="ViewPageGachaLogRefresh" xml:space="preserve">
     <value>Yenile</value>
@@ -2880,10 +2886,10 @@ Kullanılabilir Alan: {2}</value>
     <value>Savaş süresi</value>
   </data>
   <data name="ViewPageHomeGreetingTextCommon1" xml:space="preserve">
-    <value>Snap.Hutao.Extended senin için oyunu {0} kez başlattı</value>
+    <value>Snap Hutao Extended senin için oyunu {0} kez başlattı</value>
   </data>
   <data name="ViewPageHomeGreetingTextCommon2" xml:space="preserve">
-    <value>Snap.Hutao.Extended'yu {0} kez başlattın</value>
+    <value>Snap Hutao Extended'yu {0} kez başlattın</value>
   </data>
   <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
     <value>Gezgin, Teyvat kıtasına hoş geldin!</value>
@@ -2964,16 +2970,16 @@ Kullanılabilir Alan: {2}</value>
     <value>Takım Görünümü</value>
   </data>
   <data name="ViewPageHutaoPassportCDNCloudDescription" xml:space="preserve">
-    <value>Süre edindikten sonra, daha iyi bir deneyim için Snap.Hutao.Extended sürümünü güncellerken Çin CDN yansımasını seçebileceksiniz.</value>
+    <value>Süre edindikten sonra, daha iyi bir deneyim için Snap Hutao Extended sürümünü güncellerken Çin CDN yansımasını seçebileceksiniz.</value>
   </data>
   <data name="ViewPageHutaoPassportCDNCloudHeader" xml:space="preserve">
-    <value>Snap.Hutao.Extended Cloud CDN Hizmeti</value>
+    <value>Snap Hutao Extended Cloud CDN Hizmeti</value>
   </data>
   <data name="ViewPageHutaoPassportGachaLogCloudDescription" xml:space="preserve">
     <value>Süre edindikten sonra, sunucumuz aracılığıyla en fazla 5 UID için dilek kayıtlarını indirebilir/yükleyebilir/silebilirsiniz. Spiral Abyss sayfasında, her mücadelede ilk kez kayıt yüklerken ücretsiz süre alırsınız!</value>
   </data>
   <data name="ViewPageHutaoPassportGachaLogCloudHeader" xml:space="preserve">
-    <value>Snap.Hutao.Extended Bulut İstek Kaydı Hizmeti</value>
+    <value>Snap Hutao Extended Bulut İstek Kaydı Hizmeti</value>
   </data>
   <data name="ViewPageHutaoPassportNewUserNameHint" xml:space="preserve">
     <value>Yeni bir e-posta adresi girin</value>
@@ -3165,7 +3171,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Oyunu Onar</value>
   </data>
   <data name="ViewPageLaunchGamePlayTimeDescription" xml:space="preserve">
-    <value>Oyun başlatıldıktan sonra oyun süresi istatistikleri için Snap.Hutao.Extended'yu başlatmayı ve kullanmayı dene</value>
+    <value>Oyun başlatıldıktan sonra oyun süresi istatistikleri için Snap Hutao Extended'yu başlatmayı ve kullanmayı dene</value>
   </data>
   <data name="ViewPageLaunchGamePlayTimeHeader" xml:space="preserve">
     <value>Oyun Süresi Kaydı</value>
@@ -3333,7 +3339,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Resim Telif Hakkı Bilgisi</value>
   </data>
   <data name="ViewPageSettingBackgroundImageDescription" xml:space="preserve">
-    <value>Duvar kağıdının kaynağını değiştirin, değişikliği uygulamak için Snap.Hutao.Extended'yu yeniden başlatın</value>
+    <value>Duvar kağıdının kaynağını değiştirin, değişikliği uygulamak için Snap Hutao Extended'yu yeniden başlatın</value>
   </data>
   <data name="ViewPageSettingBackgroundImageHeader" xml:space="preserve">
     <value>Arka Plan Resmi</value>
@@ -3528,7 +3534,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Ana Sayfa</value>
   </data>
   <data name="ViewPageSettingHutaoPassportCdnExpiredAtHeader" xml:space="preserve">
-    <value>Snap.Hutao.Extended Bulutu CDN Geçerlilik Bitiş Zamanı</value>
+    <value>Snap Hutao Extended Bulutu CDN Geçerlilik Bitiş Zamanı</value>
   </data>
   <data name="ViewPageSettingHutaoPassportDangerZoneDescription" xml:space="preserve">
     <value>İyice Düşünerek Devam Edin</value>
@@ -3537,13 +3543,13 @@ Kullanılabilir Alan: {2}</value>
     <value>Tehlikeli Bölge</value>
   </data>
   <data name="ViewPageSettingHutaoPassportGachaLogExpiredAtHeader" xml:space="preserve">
-    <value>Snap.Hutao.Extended Bulutu Dilek Kaydı hizmeti sona erme zamanı</value>
+    <value>Snap Hutao Extended Bulutu Dilek Kaydı hizmeti sona erme zamanı</value>
   </data>
   <data name="ViewPageSettingHutaoPassportHeader" xml:space="preserve">
-    <value>Snap.Hutao.Extended Pasaport Hesabı</value>
+    <value>Snap Hutao Extended Pasaport Hesabı</value>
   </data>
   <data name="ViewPageSettingHutaoPassportLicensedDeveloperDescription" xml:space="preserve">
-    <value>Herhangi bir Snap.Hutao.Extended Bulut özelliğini sınırsızca kullanabilirsiniz</value>
+    <value>Herhangi bir Snap Hutao Extended Bulut özelliğini sınırsızca kullanabilirsiniz</value>
   </data>
   <data name="ViewPageSettingHutaoPassportLicensedDeveloperHeader" xml:space="preserve">
     <value>Sertifikalı Geliştirici</value>
@@ -3558,10 +3564,10 @@ Kullanılabilir Alan: {2}</value>
     <value>Herhangi bir test özelliğini sınırsızca kullanabilirsiniz</value>
   </data>
   <data name="ViewPageSettingHutaoPassportMaintainerHeader" xml:space="preserve">
-    <value>Snap.Hutao.Extended Geliştiricisi / Bakımcısı</value>
+    <value>Snap Hutao Extended Geliştiricisi / Bakımcısı</value>
   </data>
   <data name="ViewPageSettingHutaoPassportRedeemCodeDescription" xml:space="preserve">
-    <value>Bazen bazı kullanıcılara Snap.Hutao.Extended Bulut hediye kodları veriyoruz</value>
+    <value>Bazen bazı kullanıcılara Snap Hutao Extended Bulut hediye kodları veriyoruz</value>
   </data>
   <data name="ViewPageSettingHutaoPassportRedeemCodeHeader" xml:space="preserve">
     <value>Hediye Kodunu Kullan</value>
@@ -3672,7 +3678,7 @@ Kullanılabilir Alan: {2}</value>
     <value>İndirme hızı sınırı</value>
   </data>
   <data name="ViewPageSettingSponsorNavigate" xml:space="preserve">
-    <value>Snap.Hutao.Extended'ya Sponsor Olun</value>
+    <value>Snap Hutao Extended'ya Sponsor Olun</value>
   </data>
   <data name="ViewPageSettingStorageHeader" xml:space="preserve">
     <value>Depolama</value>
@@ -4275,7 +4281,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Uluslararası Sunucu: NA</value>
   </data>
   <data name="WebHutaoServiceUnAvailable" xml:space="preserve">
-    <value>Snap.Hutao.Extended sunucusu bakımda</value>
+    <value>Snap Hutao Extended sunucusu bakımda</value>
   </data>
   <data name="WebIndexOrSpiralAbyssVerificationFailed" xml:space="preserve">
     <value>Doğrulama başarısız oldu, lütfen manuel olarak doğrulayın veya "MiHoYo BBS - Seyahat Araçları - Genshin Etkinlik Notları" sayfasına gidin</value>
@@ -5227,7 +5233,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Resmi Kaynak</value>
   </data>
   <data name="ViewDialogDownloadSourceOfficialDescription" xml:space="preserve">
-    <value>Snap.Hutao.Extended resmi sunucusu üzerinden indir, çoklu iş parçacığı hızlandırmasını destekler</value>
+    <value>Snap Hutao Extended resmi sunucusu üzerinden indir, çoklu iş parçacığı hızlandırmasını destekler</value>
   </data>
   <data name="ViewDialogDownloadSourceMirrorChyan" xml:space="preserve">
     <value>Mirror酱 Kaynağı</value>
@@ -6215,7 +6221,7 @@ Normal başlatma Island sürüm desteğiyle sınırlı değildir; Island gelişt
     <value>Güncellemeyi almak için Microsoft Store açılsın mı? Bu sürüm mağaza üzerinden güncellenir. Yeni sürüm hâlâ incelemede veya kademeli olarak yayınlanıyorsa mağaza güncellemeyi geçici olarak sunmayabilir, lütfen daha sonra tekrar deneyin.</value>
   </data>
   <data name="ServiceUpdateOpenStoreFailed" xml:space="preserve">
-    <value>Microsoft Store veya ürün web sayfası açılamıyor. Lütfen Microsoft Store'da Snap.Hutao.Extended araması yapıp güncellemeleri kontrol edin.</value>
+    <value>Microsoft Store veya ürün web sayfası açılamıyor. Lütfen Microsoft Store'da Snap Hutao Extended araması yapıp güncellemeleri kontrol edin.</value>
   </data>
   <data name="ViewGuideBundledImagesHeader" xml:space="preserve">
     <value>Görsel kaynakları</value>

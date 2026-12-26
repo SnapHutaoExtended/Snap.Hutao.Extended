@@ -118,22 +118,28 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AppDevNameAndVersion" xml:space="preserve">
-    <value>Snap.Hutao.Extended Dev · {0}</value>
+    <value>胡桃延續版 Dev · {0}</value>
   </data>
   <data name="AppElevatedDevNameAndVersion" xml:space="preserve">
-    <value>Snap.Hutao.Extended Dev · {0}</value>
+    <value>胡桃延續版 Dev · {0}</value>
   </data>
   <data name="AppElevatedNameAndVersion" xml:space="preserve">
-    <value>Snap.Hutao.Extended · {0}</value>
+    <value>胡桃延續版 · {0}</value>
+  </data>
+  <data name="AppExceptionTitle" xml:space="preserve">
+    <value>胡桃延續版 · 錯誤報告</value>
+  </data>
+  <data name="AppFullName" xml:space="preserve">
+    <value>胡桃非官方延續版（HutaoUE）</value>
   </data>
   <data name="AppName" xml:space="preserve">
-    <value>Snap.Hutao.Extended</value>
+    <value>胡桃延續版</value>
   </data>
   <data name="AppDevName" xml:space="preserve">
-    <value>Snap.Hutao.Extended Dev</value>
+    <value>胡桃延續版 Dev</value>
   </data>
   <data name="AppNameAndVersion" xml:space="preserve">
-    <value>Snap.Hutao.Extended · {0}</value>
+    <value>胡桃延續版 · {0}</value>
   </data>
   <data name="ViewPageSettingEditionDescription" xml:space="preserve">
     <value>這是由 SnapHutaoExtended 維護的自託管發行版，以 Snap Hutao Remastered 為基礎。</value>
@@ -196,19 +202,19 @@
     <value>啟動遊戲</value>
   </data>
   <data name="CoreWindowingNotifyIconPromotedHint" xml:space="preserve">
-    <value>Snap.Hutao.Extended 已進入背景執行</value>
+    <value>胡桃延續版 已進入背景執行</value>
   </data>
   <data name="CoreWindowingNotifyIconViewLabel" xml:space="preserve">
     <value>視窗</value>
   </data>
   <data name="GuideWindowTitle" xml:space="preserve">
-    <value>歡迎使用 Snap.Hutao.Extended</value>
+    <value>歡迎使用 胡桃延續版</value>
   </data>
   <data name="ViewGuideStepAgreementCopyInstruction" xml:space="preserve">
     <value>抄寫下面的文字</value>
   </data>
   <data name="ViewGuideStepAgreementDownStream" xml:space="preserve">
-    <value>我知道 Snap.Hutao.Extended 是獨立維護的衍生版本，與 DGP Studio 和重製版團隊無隸屬關係。</value>
+    <value>我知道 胡桃延續版 是獨立維護的衍生版本，與 DGP Studio 和重製版團隊無隸屬關係。</value>
   </data>
   <data name="MetadataSpecialNameMetaAvatarSexProInfoPronounBoyGirlD" xml:space="preserve">
     <value>&lt;color=#1E90FF&gt;王子&lt;/color&gt;/&lt;color=#FFB6C1&gt;公主&lt;/color&gt;</value>
@@ -909,7 +915,7 @@
     <value>無背景圖片</value>
   </data>
   <data name="ServiceCloseButtonBehaviorTypeExit" xml:space="preserve">
-    <value>退出 Snap.Hutao.Extended</value>
+    <value>退出 胡桃延續版</value>
   </data>
   <data name="ServiceCloseButtonBehaviorTypeMinimize" xml:space="preserve">
     <value>最小化到通知區域圖示</value>
@@ -1009,7 +1015,7 @@
     <value>HoYoLAB 帳號不支援使用 SToken 重新整理祈願紀錄</value>
   </data>
   <data name="ServiceGachaLogUrlProviderUrlLanguageNotMatchCurrentLocale" xml:space="preserve">
-    <value>URL 中的語言：{0} 與 Snap.Hutao.Extended 的語言：{1} 不對應，請切換到對應語言重試</value>
+    <value>URL 中的語言：{0} 與 胡桃延續版 的語言：{1} 不對應，請切換到對應語言重試</value>
   </data>
   <data name="ServiceGachaStatisticsFactoryItemIdInvalid" xml:space="preserve">
     <value>不支援的 Item Id：{0}</value>
@@ -1066,7 +1072,7 @@
     <value>結束程式失敗</value>
   </data>
   <data name="ServiceGameStopProcessAccessDenied" xml:space="preserve">
-    <value>沒有權限結束遊戲處理程序，請以系統管理員身分執行 Snap.Hutao.Extended 後重試</value>
+    <value>沒有權限結束遊戲處理程序，請以系統管理員身分執行 胡桃延續版 後重試</value>
   </data>
   <data name="ServiceGameLaunchPhaseProcessExited" xml:space="preserve">
     <value>遊戲程式已退出</value>
@@ -1081,7 +1087,7 @@
     <value>目標伺服器與目前遊戲資源匹配，無需轉換</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeClientNotElevated" xml:space="preserve">
-    <value>使用 Embedded Yae 前，需要 Snap.Hutao.Extended 以系統管理員權限執行</value>
+    <value>使用 Embedded Yae 前，需要 胡桃延續版 以系統管理員權限執行</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeErrorSystemIntegrityPolicyViolation" xml:space="preserve">
     <value>注入失敗，可能是由於 Windows Defender 應用程式和瀏覽器控制 &gt; 智慧型應用程式控制原則阻止了操作，請嘗試關閉。</value>
@@ -1194,7 +1200,7 @@
     <value>後設資料校驗檔案解析失敗</value>
   </data>
   <data name="ServiceMetadataVersionNotSupported" xml:space="preserve">
-    <value>你的 Snap.Hutao.Extended 版本過低，請盡快升級</value>
+    <value>你的 胡桃延續版 版本過低，請盡快升級</value>
   </data>
   <data name="ServicePackageAdvancedExecuteOperationCanceledTitle" xml:space="preserve">
     <value>遊戲資源操作已取消</value>
@@ -1413,7 +1419,7 @@
     <value>稍後可以在設定中修改此行為</value>
   </data>
   <data name="ViewDialogCloseButtonBehaviorSetDialogHint" xml:space="preserve">
-    <value>即時便箋自動重新整理等功能需要 Snap.Hutao.Extended 保持背景執行</value>
+    <value>即時便箋自動重新整理等功能需要 胡桃延續版 保持背景執行</value>
   </data>
   <data name="ViewDialogCloseButtonBehaviorSetDialogTitle" xml:space="preserve">
     <value>關閉視窗</value>
@@ -1638,7 +1644,7 @@
     <value>選擇安裝路徑</value>
   </data>
   <data name="ViewDialogLaunchGamePackageConvertHint" xml:space="preserve">
-    <value>轉換可能需要花費一段時間，請勿關閉 Snap.Hutao.Extended</value>
+    <value>轉換可能需要花費一段時間，請勿關閉 胡桃延續版</value>
   </data>
   <data name="ViewDialogLaunchGamePackageConvertTitle" xml:space="preserve">
     <value>正在轉換用戶端</value>
@@ -1647,7 +1653,7 @@
     <value>使用 HoYoLAB 掃描 QR 碼</value>
   </data>
   <data name="ViewDialogReconfirmHint" xml:space="preserve">
-    <value>為了確保功能的啟用者有獨立的判斷能力，我們將不定期更新這些功能的啟用條件，如果您是一位內容創造者，在創作 Snap.Hutao.Extended 相關的內容時請不要向你的受眾介紹具體的啟用方法。</value>
+    <value>為了確保功能的啟用者有獨立的判斷能力，我們將不定期更新這些功能的啟用條件，如果您是一位內容創造者，在創作 胡桃延續版 相關的內容時請不要向你的受眾介紹具體的啟用方法。</value>
   </data>
   <data name="ViewDialogReconfirmTextHeader" xml:space="preserve">
     <value>為防止你在無意間啟用，請輸入正在啟用的功能開關的&lt;b&gt;標題名稱&lt;/b&gt;</value>
@@ -1737,7 +1743,7 @@
     <value>問題報告方式與流程</value>
   </data>
   <data name="ViewGuideStepAgreementOpenSourceLicense" xml:space="preserve">
-    <value>Snap.Hutao.Extended 開源許可</value>
+    <value>胡桃延續版 開源許可</value>
   </data>
   <data name="ViewGuideStepAgreementPrivacyPolicy" xml:space="preserve">
     <value>使用者資料與隱私權益</value>
@@ -1761,7 +1767,7 @@
     <value>環境</value>
   </data>
   <data name="ViewGuideStepEnvironmentAfterInstallDescription" xml:space="preserve">
-    <value>安裝完成後重新啟動 Snap.Hutao.Extended 以查看是否正常生效</value>
+    <value>安裝完成後重新啟動 胡桃延續版 以查看是否正常生效</value>
   </data>
   <data name="ViewGuideStepEnvironmentFontDescription1" xml:space="preserve">
     <value>如果上方的圖示中存在亂碼或方塊字，請前往</value>
@@ -1797,7 +1803,7 @@
     <value>圖像資源設定</value>
   </data>
   <data name="ViewGuideStepStaticResourceSettingHint" xml:space="preserve">
-    <value>* 除非你卸載並重新安裝 Snap.Hutao.Extended，否則你將無法更改這些設定</value>
+    <value>* 除非你卸載並重新安裝 胡桃延續版，否則你將無法更改這些設定</value>
   </data>
   <data name="ViewGuideStepStaticResourceSettingMinimumHeader" xml:space="preserve">
     <value>圖片資源包體</value>
@@ -2253,7 +2259,7 @@
     <value>切換帳號失敗</value>
   </data>
   <data name="ViewModelNotifyIconRestartAsElevatedErrorHint" xml:space="preserve">
-    <value>在重新啟動 Snap.Hutao.Extended 時遇到問題，請手動重新啟動</value>
+    <value>在重新啟動 胡桃延續版 時遇到問題，請手動重新啟動</value>
   </data>
   <data name="ViewModelOverlayCatalogHotKeyDisplayName" xml:space="preserve">
     <value>鍵盤快速鍵提示</value>
@@ -2427,7 +2433,7 @@
     <value>Embedded Yae 需要系統管理員權限以啟動並注入到遊戲</value>
   </data>
   <data name="ViewModelYaeProcessNotElevatedTitle" xml:space="preserve">
-    <value>Snap.Hutao.Extended 程序權限不足</value>
+    <value>胡桃延續版 程序權限不足</value>
   </data>
   <data name="ViewOverlayDisableShowDamageTextToolTip" xml:space="preserve">
     <value>移除戰鬥傷害跳字</value>
@@ -2679,7 +2685,7 @@
     <value>通知設定</value>
   </data>
   <data name="ViewPageDailyNoteNotificationUnavailableHint" xml:space="preserve">
-    <value>Snap.Hutao.Extended 的通知權限已被關閉</value>
+    <value>胡桃延續版 的通知權限已被關閉</value>
   </data>
   <data name="ViewPageDailyNoteRefresh" xml:space="preserve">
     <value>立即重新整理</value>
@@ -2784,7 +2790,7 @@
     <value>開發者帳號無視服務到期時間</value>
   </data>
   <data name="ViewPageGachaLogHutaoCloudNoEntryHint" xml:space="preserve">
-    <value>無 Snap.Hutao.Extended 雲端記錄</value>
+    <value>無 胡桃延續版 雲端記錄</value>
   </data>
   <data name="ViewPageGachaLogHutaoCloudNotAllowed" xml:space="preserve">
     <value>Hutao Cloud 服務時長不足</value>
@@ -2880,10 +2886,10 @@
     <value>戰鬥時間</value>
   </data>
   <data name="ViewPageHomeGreetingTextCommon1" xml:space="preserve">
-    <value>Snap.Hutao.Extended 已經為你啟動了 {0} 次遊戲</value>
+    <value>胡桃延續版 已經為你啟動了 {0} 次遊戲</value>
   </data>
   <data name="ViewPageHomeGreetingTextCommon2" xml:space="preserve">
-    <value>你已經啟動了 Snap.Hutao.Extended {0} 次</value>
+    <value>你已經啟動了 胡桃延續版 {0} 次</value>
   </data>
   <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
     <value>旅行者，歡迎來到提瓦特大陸！</value>
@@ -2964,7 +2970,7 @@
     <value>隊伍出場</value>
   </data>
   <data name="ViewPageHutaoPassportCDNCloudDescription" xml:space="preserve">
-    <value>獲得時長後您將能夠在 Snap.Hutao.Extended 版本更新時選擇中國國內的 CDN 鏡像，以獲得更好的更新體驗。</value>
+    <value>獲得時長後您將能夠在 胡桃延續版 版本更新時選擇中國國內的 CDN 鏡像，以獲得更好的更新體驗。</value>
   </data>
   <data name="ViewPageHutaoPassportCDNCloudHeader" xml:space="preserve">
     <value>Hutao Cloud CDN 服務</value>
@@ -3304,7 +3310,7 @@
     <value>關閉按鈕行為</value>
   </data>
   <data name="ViewPageSettingAppearanceNotifyIconBackgroundHintDescription" xml:space="preserve">
-    <value>關閉視窗進入背景執行時，顯示「Snap.Hutao.Extended 已進入背景執行」系統通知</value>
+    <value>關閉視窗進入背景執行時，顯示「胡桃延續版 已進入背景執行」系統通知</value>
   </data>
   <data name="ViewPageSettingAppearanceNotifyIconBackgroundHintHeader" xml:space="preserve">
     <value>進入背景執行通知</value>
@@ -3334,7 +3340,7 @@
     <value>圖片版權資訊</value>
   </data>
   <data name="ViewPageSettingBackgroundImageDescription" xml:space="preserve">
-    <value>更改視窗的背景圖片來源，重新啟動 Snap.Hutao.Extended 以盡快生效</value>
+    <value>更改視窗的背景圖片來源，重新啟動 胡桃延續版 以盡快生效</value>
   </data>
   <data name="ViewPageSettingBackgroundImageHeader" xml:space="preserve">
     <value>背景圖片</value>
@@ -3559,7 +3565,7 @@
     <value>您可以無限制地使用任何測試功能</value>
   </data>
   <data name="ViewPageSettingHutaoPassportMaintainerHeader" xml:space="preserve">
-    <value>Snap.Hutao.Extended 開發 / 營運</value>
+    <value>胡桃延續版 開發 / 營運</value>
   </data>
   <data name="ViewPageSettingHutaoPassportRedeemCodeDescription" xml:space="preserve">
     <value>我們有時會向某些使用者贈送 Hutao Cloud 兌換碼</value>
@@ -3616,7 +3622,7 @@
     <value>對不同的功能設定相同的快速鍵可能會導致非預期的結果，且需要額外的操作或重新啟動應用程式才能恢復正常</value>
   </data>
   <data name="ViewPageSettingLaunchCloseWhenGameStartedDescription" xml:space="preserve">
-    <value>啟動遊戲後自動關閉 Snap.Hutao.Extended 視窗，節省記憶體佔用</value>
+    <value>啟動遊戲後自動關閉 胡桃延續版 視窗，節省記憶體佔用</value>
   </data>
   <data name="ViewPageSettingLaunchCloseWhenGameStartedHeader" xml:space="preserve">
     <value>啟動遊戲後關閉視窗</value>
@@ -3943,7 +3949,7 @@
     <value>正在初始化後設資料</value>
   </data>
   <data name="ViewTitleUpdatePackageAvailableTitle" xml:space="preserve">
-    <value>Snap.Hutao.Extended {0} 版本現已可用</value>
+    <value>胡桃延續版 {0} 版本現已可用</value>
   </data>
   <data name="ViewTitleUpdatePackageSkipVersionButtonText" xml:space="preserve">
     <value>跳過此版本</value>
@@ -4312,7 +4318,7 @@
     <value>設定將在應用以後的啟動時生效，建議開啟自啟動以免啟動時反復UAC彈窗打擾</value>
   </data>
   <data name="ViewPageSettingAutoRestartAsAdminDescription" xml:space="preserve">
-    <value>啟用後，如果 Snap.Hutao.Extended 不是以系統管理員身份執行，將在啟動時自動重新啟動並要求系統管理員權限</value>
+    <value>啟用後，如果 胡桃延續版 不是以系統管理員身份執行，將在啟動時自動重新啟動並要求系統管理員權限</value>
   </data>
   <data name="ViewPageSettingAutoStartDescription" xml:space="preserve">
     <value>程式將在當前用戶登錄時啟動（修改需以管理員身份運行，且與始終以管理員身份運行一起勾選將始終保持管理員狀態）</value>
@@ -5228,7 +5234,7 @@
     <value>官方來源</value>
   </data>
   <data name="ViewDialogDownloadSourceOfficialDescription" xml:space="preserve">
-    <value>透過 Snap.Hutao.Extended 官方伺服器下載，支援多執行緒加速</value>
+    <value>透過 胡桃延續版 官方伺服器下載，支援多執行緒加速</value>
   </data>
   <data name="ViewDialogDownloadSourceMirrorChyan" xml:space="preserve">
     <value>Mirror醬來源</value>
@@ -6216,7 +6222,7 @@
     <value>是否開啟 Microsoft Store 取得更新？此版本透過商店更新。如果新版仍在審核或分批發布，商店可能暫時不提供更新，請稍後重試。</value>
   </data>
   <data name="ServiceUpdateOpenStoreFailed" xml:space="preserve">
-    <value>無法開啟 Microsoft Store 或產品網頁。請在 Microsoft Store 中搜尋 Snap.Hutao.Extended 並檢查更新。</value>
+    <value>無法開啟 Microsoft Store 或產品網頁。請在 Microsoft Store 中搜尋 胡桃延續版 並檢查更新。</value>
   </data>
   <data name="ViewGuideBundledImagesHeader" xml:space="preserve">
     <value>圖片資源</value>

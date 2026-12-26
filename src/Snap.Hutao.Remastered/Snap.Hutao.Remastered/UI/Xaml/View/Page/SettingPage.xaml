@@ -112,7 +112,7 @@
 
                                 <cwc:SettingsCard
                                     Description="{shuxm:ResourceString Name=ViewPageSettingEditionDescription}"
-                                    Header="{shuxm:ResourceString Name=AppName}">
+                                    Header="{shuxm:ResourceString Name=AppFullName}">
                                     <wl:LiquidGlassHyperlinkButton
                                         shuxcth:ControlMaterialState.IsManaged="True"
                                         Content="hutao.dakang233.com"
@@ -267,7 +267,7 @@
 
                                 <cwc:SettingsCard
                                     Description="{shuxm:ResourceString Name=ViewPageSettingEditionDescription}"
-                                    Header="{shuxm:ResourceString Name=AppName}">
+                                    Header="{shuxm:ResourceString Name=AppFullName}">
                                     <wl:LiquidGlassHyperlinkButton
                                         shuxcth:ControlMaterialState.IsManaged="True"
                                         Content="hutao.dakang233.com"

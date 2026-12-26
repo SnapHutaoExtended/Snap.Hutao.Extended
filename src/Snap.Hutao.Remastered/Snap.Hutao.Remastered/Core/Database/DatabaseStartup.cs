@@ -97,7 +97,7 @@ internal static class DatabaseStartup
                 string message = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh"
                     ? "无法安全打开 Userdata.db，启动已停止。请关闭其他版本的胡桃，检查数据库和目录是否可用后重试。未使用空数据库。"
                     : "Cannot safely open Userdata.db. Close other copies of Snap Hutao, check the original folder and try again. No empty database was substituted.";
-                HutaoNative.Instance.ShowErrorMessage("Snap.Hutao.Extended", $"{message}\n\n{ex.Message}");
+                HutaoNative.Instance.ShowErrorMessage(SH.AppName, $"{message}\n\n{ex.Message}");
             }
 
             return false;

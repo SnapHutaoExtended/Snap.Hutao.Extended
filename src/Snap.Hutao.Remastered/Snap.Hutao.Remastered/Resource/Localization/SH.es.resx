@@ -118,22 +118,28 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AppDevNameAndVersion" xml:space="preserve">
-    <value>Snap.Hutao.Extended Dev · {0}</value>
+    <value>Snap Hutao Extended Dev · {0}</value>
   </data>
   <data name="AppElevatedDevNameAndVersion" xml:space="preserve">
-    <value>Snap.Hutao.Extended Dev · {0}</value>
+    <value>Snap Hutao Extended Dev · {0}</value>
   </data>
   <data name="AppElevatedNameAndVersion" xml:space="preserve">
-    <value>Snap.Hutao.Extended · {0}</value>
+    <value>Snap Hutao Extended · {0}</value>
+  </data>
+  <data name="AppExceptionTitle" xml:space="preserve">
+    <value>Snap Hutao Extended · Error Report</value>
+  </data>
+  <data name="AppFullName" xml:space="preserve">
+    <value>Snap Hutao Unofficial Extended (HutaoUE)</value>
   </data>
   <data name="AppName" xml:space="preserve">
-    <value>Snap.Hutao.Extended</value>
+    <value>Snap Hutao Extended</value>
   </data>
   <data name="AppDevName" xml:space="preserve">
-    <value>Snap.Hutao.Extended Dev</value>
+    <value>Snap Hutao Extended Dev</value>
   </data>
   <data name="AppNameAndVersion" xml:space="preserve">
-    <value>Snap.Hutao.Extended · {0}</value>
+    <value>Snap Hutao Extended · {0}</value>
   </data>
   <data name="ViewPageSettingEditionDescription" xml:space="preserve">
     <value>Una distribución autoalojada basada en Snap Hutao Remastered y mantenida por SnapHutaoExtended.</value>
@@ -196,19 +202,19 @@
     <value>Iniciar juego</value>
   </data>
   <data name="CoreWindowingNotifyIconPromotedHint" xml:space="preserve">
-    <value>Snap.Hutao.Extended se está ejecutando en segundo plano</value>
+    <value>Snap Hutao Extended se está ejecutando en segundo plano</value>
   </data>
   <data name="CoreWindowingNotifyIconViewLabel" xml:space="preserve">
     <value>Ventana</value>
   </data>
   <data name="GuideWindowTitle" xml:space="preserve">
-    <value>Bienvenido a Snap.Hutao.Extended</value>
+    <value>Bienvenido a Snap Hutao Extended</value>
   </data>
   <data name="ViewGuideStepAgreementCopyInstruction" xml:space="preserve">
     <value>Copie el texto a continuación</value>
   </data>
   <data name="ViewGuideStepAgreementDownStream" xml:space="preserve">
-    <value>Entiendo que Snap.Hutao.Extended es una versión independiente sin relación con DGP Studio ni con el equipo de Remastered.</value>
+    <value>Entiendo que Snap Hutao Extended es una versión independiente sin relación con DGP Studio ni con el equipo de Remastered.</value>
   </data>
   <data name="MetadataSpecialNameMetaAvatarSexProInfoPronounBoyGirlD" xml:space="preserve">
     <value>&lt;color=#1E90FF&gt;Príncipe&lt;/color&gt;/&lt;color=#FFB6C1&gt;Princesa&lt;/color&gt;</value>
@@ -615,13 +621,13 @@
     <value>Se eliminaron {1} registros de gachapón del UID: {0}</value>
   </data>
   <data name="ServerGachaLogServiceInsufficientRecordSlot" xml:space="preserve">
-    <value>El número de archivos de registro de deseos guardados en Snap.Hutao.Extended Cloud ha alcanzado el límite actual de la cuenta</value>
+    <value>El número de archivos de registro de deseos guardados en Snap Hutao Extended Cloud ha alcanzado el límite actual de la cuenta</value>
   </data>
   <data name="ServerGachaLogServiceInsufficientTime" xml:space="preserve">
     <value>Servicio de carga de historial de deseos no activado o caducado</value>
   </data>
   <data name="ServerGachaLogServiceInvalidGachaLogData" xml:space="preserve">
-    <value>Los datos de deseos contienen objetos no válidos, no se pueden guardar en Snap.Hutao.Extended Cloud</value>
+    <value>Los datos de deseos contienen objetos no válidos, no se pueden guardar en Snap Hutao Extended Cloud</value>
   </data>
   <data name="ServerGachaLogServiceServerDatabaseError" xml:space="preserve">
     <value>Se encontraron datos anómalos, no se pueden guardar en la nube. Por favor, no cargues datos entre cuentas o intentes eliminar los datos de la nube y vuelve a intentarlo.</value>
@@ -633,7 +639,7 @@
     <value>El ID del dispositivo no puede estar vacío</value>
   </data>
   <data name="ServerPassportLoginRequired" xml:space="preserve">
-    <value>Por favor, inicia sesión o regístrate en una cuenta de Snap.Hutao.Extended primero</value>
+    <value>Por favor, inicia sesión o regístrate en una cuenta de Snap Hutao Extended primero</value>
   </data>
   <data name="ServerPassportLoginSucceed" xml:space="preserve">
     <value>Sesión iniciada correctamente</value>
@@ -897,7 +903,7 @@
     <value>Imagen diaria de Bing</value>
   </data>
   <data name="ServiceBackgroundImageTypeDaily" xml:space="preserve">
-    <value>Imagen diaria de Snap.Hutao.Extended</value>
+    <value>Imagen diaria de Snap Hutao Extended</value>
   </data>
   <data name="ServiceBackgroundImageTypeLauncher" xml:space="preserve">
     <value>Fondo del lanzador oficial</value>
@@ -909,7 +915,7 @@
     <value>Sin imagen de fondo</value>
   </data>
   <data name="ServiceCloseButtonBehaviorTypeExit" xml:space="preserve">
-    <value>Salir de Snap.Hutao.Extended</value>
+    <value>Salir de Snap Hutao Extended</value>
   </data>
   <data name="ServiceCloseButtonBehaviorTypeMinimize" xml:space="preserve">
     <value>Minimizar a la bandeja del sistema</value>
@@ -1009,7 +1015,7 @@
     <value>La cuenta de HoYoLab no admite la actualización del historial de deseos mediante SToken</value>
   </data>
   <data name="ServiceGachaLogUrlProviderUrlLanguageNotMatchCurrentLocale" xml:space="preserve">
-    <value>El idioma de la URL: {0} no coincide con el idioma de Snap.Hutao.Extended: {1}. Cambie al idioma correspondiente e inténtelo de nuevo.</value>
+    <value>El idioma de la URL: {0} no coincide con el idioma de Snap Hutao Extended: {1}. Cambie al idioma correspondiente e inténtelo de nuevo.</value>
   </data>
   <data name="ServiceGachaStatisticsFactoryItemIdInvalid" xml:space="preserve">
     <value>Id de objeto no compatible: {0}</value>
@@ -1081,7 +1087,7 @@
     <value>El servidor objetivo coincide con los recursos actuales del juego local, no se necesita conversión</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeClientNotElevated" xml:space="preserve">
-    <value>Antes de usar Embedded Yae, se requiere que Snap.Hutao.Extended se ejecute con privilegios de administrador</value>
+    <value>Antes de usar Embedded Yae, se requiere que Snap Hutao Extended se ejecute con privilegios de administrador</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeErrorSystemIntegrityPolicyViolation" xml:space="preserve">
     <value>Error de inyección, posiblemente debido a que Windows Defender y el control de aplicaciones y navegador > la política de control de aplicaciones inteligentes bloqueó la operación, intente desactivarla.</value>
@@ -1194,7 +1200,7 @@ Espacio disponible: {2}</value>
     <value>Error al analizar el archivo de validación de metadatos</value>
   </data>
   <data name="ServiceMetadataVersionNotSupported" xml:space="preserve">
-    <value>Tu versión de Snap.Hutao.Extended es demasiado antigua, actualiza lo antes posible</value>
+    <value>Tu versión de Snap Hutao Extended es demasiado antigua, actualiza lo antes posible</value>
   </data>
   <data name="ServicePackageAdvancedExecuteOperationCanceledTitle" xml:space="preserve">
     <value>Operación de recursos del juego cancelada</value>
@@ -1413,7 +1419,7 @@ Espacio disponible: {2}</value>
     <value>Puedes cambiar este comportamiento más tarde en la configuración</value>
   </data>
   <data name="ViewDialogCloseButtonBehaviorSetDialogHint" xml:space="preserve">
-    <value>Funciones como la actualización automática de notas en tiempo real requieren que Snap.Hutao.Extended se ejecute en segundo plano</value>
+    <value>Funciones como la actualización automática de notas en tiempo real requieren que Snap Hutao Extended se ejecute en segundo plano</value>
   </data>
   <data name="ViewDialogCloseButtonBehaviorSetDialogTitle" xml:space="preserve">
     <value>Cerrar ventana</value>
@@ -1638,7 +1644,7 @@ Espacio disponible: {2}</value>
     <value>Seleccionar ruta de instalación</value>
   </data>
   <data name="ViewDialogLaunchGamePackageConvertHint" xml:space="preserve">
-    <value>El cambio puede tardar un tiempo. No cierres Snap.Hutao.Extended.</value>
+    <value>El cambio puede tardar un tiempo. No cierres Snap Hutao Extended.</value>
   </data>
   <data name="ViewDialogLaunchGamePackageConvertTitle" xml:space="preserve">
     <value>Convirtiendo el cliente del juego</value>
@@ -1656,7 +1662,7 @@ Espacio disponible: {2}</value>
     <value>Estás habilitando una función peligrosa</value>
   </data>
   <data name="ViewDialogSpiralAbyssUploadRecordHomaNotLoginHint" xml:space="preserve">
-    <value>No has iniciado sesión en la cuenta de Hutao. Cargar los datos del Abismo no te otorgará tiempo de Snap.Hutao.Extended Cloud</value>
+    <value>No has iniciado sesión en la cuenta de Hutao. Cargar los datos del Abismo no te otorgará tiempo de Snap Hutao Extended Cloud</value>
   </data>
   <data name="ViewDialogSpiralAbyssUploadRecordHomaNotLoginPrimaryButtonText" xml:space="preserve">
     <value>Iniciar sesión ahora</value>
@@ -1737,7 +1743,7 @@ Espacio disponible: {2}</value>
     <value>Forma y proceso de reporte de problemas</value>
   </data>
   <data name="ViewGuideStepAgreementOpenSourceLicense" xml:space="preserve">
-    <value>Licencia de código abierto de Snap.Hutao.Extended</value>
+    <value>Licencia de código abierto de Snap Hutao Extended</value>
   </data>
   <data name="ViewGuideStepAgreementPrivacyPolicy" xml:space="preserve">
     <value>Datos de usuario y política de privacidad</value>
@@ -1761,7 +1767,7 @@ Espacio disponible: {2}</value>
     <value>Entornos</value>
   </data>
   <data name="ViewGuideStepEnvironmentAfterInstallDescription" xml:space="preserve">
-    <value>Reinicia Snap.Hutao.Extended después de la instalación para comprobar si funciona</value>
+    <value>Reinicia Snap Hutao Extended después de la instalación para comprobar si funciona</value>
   </data>
   <data name="ViewGuideStepEnvironmentFontDescription1" xml:space="preserve">
     <value>Si los iconos de arriba muestran caracteres ilegibles o cuadrados, visita</value>
@@ -1797,7 +1803,7 @@ Espacio disponible: {2}</value>
     <value>Configuración de recursos de imagen</value>
   </data>
   <data name="ViewGuideStepStaticResourceSettingHint" xml:space="preserve">
-    <value>* A menos que desinstales y vuelvas a instalar Snap.Hutao.Extended, no podrás cambiar esta configuración</value>
+    <value>* A menos que desinstales y vuelvas a instalar Snap Hutao Extended, no podrás cambiar esta configuración</value>
   </data>
   <data name="ViewGuideStepStaticResourceSettingMinimumHeader" xml:space="preserve">
     <value>Paquete de recursos de imagen</value>
@@ -2091,13 +2097,13 @@ Espacio disponible: {2}</value>
     <value>¿Estás seguro de que quieres eliminar el archivo {0}?</value>
   </data>
   <data name="ViewModelGachaLogRetrieveFromHutaoCloudProgress" xml:space="preserve">
-    <value>Sincronizando el historial de deseos desde el servicio en la nube de Snap.Hutao.Extended</value>
+    <value>Sincronizando el historial de deseos desde el servicio en la nube de Snap Hutao Extended</value>
   </data>
   <data name="ViewModelGachaLogUIGFExportPickerTitle" xml:space="preserve">
     <value>Exportar archivo JSON UIGF a la ruta seleccionada</value>
   </data>
   <data name="ViewModelGachaLogUploadToHutaoCloudProgress" xml:space="preserve">
-    <value>Subiendo al servicio en la nube de Snap.Hutao.Extended</value>
+    <value>Subiendo al servicio en la nube de Snap Hutao Extended</value>
   </data>
   <data name="ViewModelGachaLogDeleteHutaoCloudTitle" xml:space="preserve">
     <value>Eliminar archivo en la nube de Hutao</value>
@@ -2253,7 +2259,7 @@ Espacio disponible: {2}</value>
     <value>Error al cambiar de cuenta</value>
   </data>
   <data name="ViewModelNotifyIconRestartAsElevatedErrorHint" xml:space="preserve">
-    <value>Encontró un problema al reiniciar Snap.Hutao.Extended, por favor reinicie manualmente</value>
+    <value>Encontró un problema al reiniciar Snap Hutao Extended, por favor reinicie manualmente</value>
   </data>
   <data name="ViewModelOverlayCatalogHotKeyDisplayName" xml:space="preserve">
     <value>Sugerencias de teclas de acceso rápido</value>
@@ -2427,7 +2433,7 @@ Espacio disponible: {2}</value>
     <value>Embedded Yae necesita permisos de administrador para iniciarse e inyectarse en el juego</value>
   </data>
   <data name="ViewModelYaeProcessNotElevatedTitle" xml:space="preserve">
-    <value>Permisos insuficientes para el proceso de Snap.Hutao.Extended</value>
+    <value>Permisos insuficientes para el proceso de Snap Hutao Extended</value>
   </data>
   <data name="ViewOverlayDisableShowDamageTextToolTip" xml:space="preserve">
     <value>Eliminar texto de daño de combate flotante</value>
@@ -2679,7 +2685,7 @@ Espacio disponible: {2}</value>
     <value>Configuración de notificaciones</value>
   </data>
   <data name="ViewPageDailyNoteNotificationUnavailableHint" xml:space="preserve">
-    <value>El permiso de notificaciones de Snap.Hutao.Extended ha sido deshabilitado</value>
+    <value>El permiso de notificaciones de Snap Hutao Extended ha sido deshabilitado</value>
   </data>
   <data name="ViewPageDailyNoteRefresh" xml:space="preserve">
     <value>Actualizar ahora</value>
@@ -2757,10 +2763,10 @@ Espacio disponible: {2}</value>
     <value>No hay resultados de búsqueda</value>
   </data>
   <data name="ViewPageFeedbackServerStatusDescription" xml:space="preserve">
-    <value>Monitor de disponibilidad del servicio Snap.Hutao.Extended</value>
+    <value>Monitor de disponibilidad del servicio Snap Hutao Extended</value>
   </data>
   <data name="ViewPageFeedbackServerStatusHeader" xml:space="preserve">
-    <value>Servicios de Snap.Hutao.Extended</value>
+    <value>Servicios de Snap Hutao Extended</value>
   </data>
   <data name="ViewPageGachaLogAggressiveRefresh" xml:space="preserve">
     <value>Actualización completa</value>
@@ -2880,10 +2886,10 @@ Espacio disponible: {2}</value>
     <value>Tiempo de combate</value>
   </data>
   <data name="ViewPageHomeGreetingTextCommon1" xml:space="preserve">
-    <value>Snap.Hutao.Extended ha iniciado el juego {0} veces por ti</value>
+    <value>Snap Hutao Extended ha iniciado el juego {0} veces por ti</value>
   </data>
   <data name="ViewPageHomeGreetingTextCommon2" xml:space="preserve">
-    <value>Has iniciado Snap.Hutao.Extended {0} veces</value>
+    <value>Has iniciado Snap Hutao Extended {0} veces</value>
   </data>
   <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
     <value>¡Viajero, bienvenido a Teyvat!</value>
@@ -2964,7 +2970,7 @@ Espacio disponible: {2}</value>
     <value>Apariciones de equipo</value>
   </data>
   <data name="ViewPageHutaoPassportCDNCloudDescription" xml:space="preserve">
-    <value>Después de obtener la duración, podrá seleccionar el mirror CDN chino al actualizar la versión de Snap.Hutao.Extended para una mejor experiencia.</value>
+    <value>Después de obtener la duración, podrá seleccionar el mirror CDN chino al actualizar la versión de Snap Hutao Extended para una mejor experiencia.</value>
   </data>
   <data name="ViewPageHutaoPassportCDNCloudHeader" xml:space="preserve">
     <value>Servicio CDN de Hutao Cloud</value>
@@ -3165,7 +3171,7 @@ Espacio disponible: {2}</value>
     <value>Reparar juego</value>
   </data>
   <data name="ViewPageLaunchGamePlayTimeDescription" xml:space="preserve">
-    <value>Intentar iniciar Snap.Hutao.Extended después de iniciar el juego para las estadísticas de duración de juego</value>
+    <value>Intentar iniciar Snap Hutao Extended después de iniciar el juego para las estadísticas de duración de juego</value>
   </data>
   <data name="ViewPageLaunchGamePlayTimeHeader" xml:space="preserve">
     <value>Registro de horas de juego</value>
@@ -3333,7 +3339,7 @@ Espacio disponible: {2}</value>
     <value>Información de derechos de autor de la imagen</value>
   </data>
   <data name="ViewPageSettingBackgroundImageDescription" xml:space="preserve">
-    <value>Cambia la fuente de la imagen de fondo de la ventana, reinicia Snap.Hutao.Extended para que los cambios surtan efecto.</value>
+    <value>Cambia la fuente de la imagen de fondo de la ventana, reinicia Snap Hutao Extended para que los cambios surtan efecto.</value>
   </data>
   <data name="ViewPageSettingBackgroundImageHeader" xml:space="preserve">
     <value>Imagen de fondo</value>
@@ -3528,7 +3534,7 @@ Espacio disponible: {2}</value>
     <value>Inicio</value>
   </data>
   <data name="ViewPageSettingHutaoPassportCdnExpiredAtHeader" xml:space="preserve">
-    <value>Caducidad del CDN de la nube de Snap.Hutao.Extended</value>
+    <value>Caducidad del CDN de la nube de Snap Hutao Extended</value>
   </data>
   <data name="ViewPageSettingHutaoPassportDangerZoneDescription" xml:space="preserve">
     <value>Proceder con precaución</value>
@@ -3537,13 +3543,13 @@ Espacio disponible: {2}</value>
     <value>Zona de peligro</value>
   </data>
   <data name="ViewPageSettingHutaoPassportGachaLogExpiredAtHeader" xml:space="preserve">
-    <value>Caducidad del servicio del historial de deseos en la nube de Snap.Hutao.Extended</value>
+    <value>Caducidad del servicio del historial de deseos en la nube de Snap Hutao Extended</value>
   </data>
   <data name="ViewPageSettingHutaoPassportHeader" xml:space="preserve">
-    <value>Cuenta de Snap.Hutao.Extended Passport</value>
+    <value>Cuenta de Snap Hutao Extended Passport</value>
   </data>
   <data name="ViewPageSettingHutaoPassportLicensedDeveloperDescription" xml:space="preserve">
-    <value>Tiene acceso ilimitado a todas las funciones de Snap.Hutao.Extended Cloud</value>
+    <value>Tiene acceso ilimitado a todas las funciones de Snap Hutao Extended Cloud</value>
   </data>
   <data name="ViewPageSettingHutaoPassportLicensedDeveloperHeader" xml:space="preserve">
     <value>Desarrollador certificado</value>
@@ -3558,10 +3564,10 @@ Espacio disponible: {2}</value>
     <value>Tiene acceso ilimitado a todas las funciones de prueba</value>
   </data>
   <data name="ViewPageSettingHutaoPassportMaintainerHeader" xml:space="preserve">
-    <value>Desarrollador/Mantenedor de Snap.Hutao.Extended</value>
+    <value>Desarrollador/Mantenedor de Snap Hutao Extended</value>
   </data>
   <data name="ViewPageSettingHutaoPassportRedeemCodeDescription" xml:space="preserve">
-    <value>A veces regalamos códigos de canje de Snap.Hutao.Extended Cloud a algunos usuarios</value>
+    <value>A veces regalamos códigos de canje de Snap Hutao Extended Cloud a algunos usuarios</value>
   </data>
   <data name="ViewPageSettingHutaoPassportRedeemCodeHeader" xml:space="preserve">
     <value>Usar código de canje</value>
@@ -3672,7 +3678,7 @@ Espacio disponible: {2}</value>
     <value>Límite de velocidad de descarga</value>
   </data>
   <data name="ViewPageSettingSponsorNavigate" xml:space="preserve">
-    <value>Patrocina Snap.Hutao.Extended</value>
+    <value>Patrocina Snap Hutao Extended</value>
   </data>
   <data name="ViewPageSettingStorageHeader" xml:space="preserve">
     <value>Almacenamiento</value>
@@ -4275,7 +4281,7 @@ Espacio disponible: {2}</value>
     <value>Servidor internacional: NA</value>
   </data>
   <data name="WebHutaoServiceUnAvailable" xml:space="preserve">
-    <value>El servidor de Snap.Hutao.Extended está en mantenimiento</value>
+    <value>El servidor de Snap Hutao Extended está en mantenimiento</value>
   </data>
   <data name="WebIndexOrSpiralAbyssVerificationFailed" xml:space="preserve">
     <value>Falló la verificación. Verifica manualmente o consulta la página de «miHoYo BBS - Crónica de batalla»</value>
@@ -4311,7 +4317,7 @@ Espacio disponible: {2}</value>
     <value>Se aplicará al iniciar la aplicación manualmente, se recomienda habilitar el inicio automático y el inicio automático como administrador para evitar posibles interrupciones por ventanas de UAC al iniciar varias funciones</value>
   </data>
   <data name="ViewPageSettingAutoRestartAsAdminDescription" xml:space="preserve">
-    <value>Al habilitar, si Snap.Hutao.Extended no se está ejecutando como administrador, se reiniciará automáticamente y solicitará privilegios de administrador al iniciar</value>
+    <value>Al habilitar, si Snap Hutao Extended no se está ejecutando como administrador, se reiniciará automáticamente y solicitará privilegios de administrador al iniciar</value>
   </data>
   <data name="ViewPageSettingAutoStartDescription" xml:space="preserve">
     <value>El programa se iniciará cuando el usuario actual inicie sesión. Si se ejecuta como administrador solo se sincroniza al modificar la opción de modo administrador (la modificación requiere ejecución como administrador)</value>
@@ -5223,7 +5229,7 @@ Espacio disponible: {2}</value>
     <value>Fuente oficial</value>
   </data>
   <data name="ViewDialogDownloadSourceOfficialDescription" xml:space="preserve">
-    <value>Descargar a través del servidor oficial de Snap.Hutao.Extended, compatible con aceleración multihilo</value>
+    <value>Descargar a través del servidor oficial de Snap Hutao Extended, compatible con aceleración multihilo</value>
   </data>
   <data name="ViewDialogDownloadSourceMirrorChyan" xml:space="preserve">
     <value>Fuente Mirror酱</value>
@@ -6211,7 +6217,7 @@ El inicio normal no está limitado por la compatibilidad de versión de Island; 
     <value>¿Abrir Microsoft Store para obtener la actualización? Esta versión se actualiza a través de la tienda. Si la nueva versión aún está en revisión o se está publicando por fases, puede que la tienda no ofrezca la actualización por ahora; vuelve a intentarlo más tarde.</value>
   </data>
   <data name="ServiceUpdateOpenStoreFailed" xml:space="preserve">
-    <value>No se pudo abrir Microsoft Store ni la página web del producto. Busca Snap.Hutao.Extended en Microsoft Store y comprueba las actualizaciones.</value>
+    <value>No se pudo abrir Microsoft Store ni la página web del producto. Busca Snap Hutao Extended en Microsoft Store y comprueba las actualizaciones.</value>
   </data>
   <data name="ViewGuideBundledImagesHeader" xml:space="preserve">
     <value>Recursos de imagen</value>

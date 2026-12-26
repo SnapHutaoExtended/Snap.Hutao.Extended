@@ -34,7 +34,7 @@ public sealed class UIAFInfo
         return new()
         {
             ExportTimestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
-            ExportApp = SH.AppName,
+            ExportApp = "Snap.Hutao.Extended",
             ExportAppVersion = HutaoRuntime.Version.ToString(),
             UIAFVersion = UIAF.CurrentVersion,
         };

@@ -14,10 +14,10 @@
   <Identity
     Name="Snap.Hutao.Extended"
     Publisher="CN=SnapHutaoExtended, OU=SnapHutaoExtended Windows, O=Dakang233"
-    Version="2.1.7.0" />
+    Version="2.1.8.0" />
 
   <Properties>
-    <DisplayName>Snap.Hutao.Extended</DisplayName>
+    <DisplayName>ms-resource:AppDisplayName</DisplayName>
     <PublisherDisplayName>SnapHutaoExtended</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
@@ -30,6 +30,7 @@
   <Resources>
     <Resource Language="en-us"/>
     <Resource Language="zh-cn"/>
+    <Resource Language="zh-tw"/>
   </Resources>
 
   <Applications>
@@ -37,8 +38,8 @@
       Executable="$targetnametoken$.exe"
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="Snap.Hutao.Extended"
-        Description="Snap.Hutao.Extended"
+        DisplayName="ms-resource:AppDisplayName"
+        Description="ms-resource:AppDisplayName"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
@@ -51,14 +52,14 @@
         </desktop:Extension>
         <com:Extension Category="windows.comServer">
           <com:ComServer>
-            <com:ExeServer Executable="Snap.Hutao.Extended.exe" Arguments="----AppNotificationActivated:" DisplayName="Snap.Hutao.Extended Toast Activator">
-              <com:Class Id="5907d3e0-f19f-45cd-b42d-caa5d3686b33" DisplayName="Snap.Hutao.Extended Toast Activator"/>
+            <com:ExeServer Executable="Snap.Hutao.Extended.exe" Arguments="----AppNotificationActivated:" DisplayName="Snap Hutao Extended Toast Activator">
+              <com:Class Id="5907d3e0-f19f-45cd-b42d-caa5d3686b33" DisplayName="Snap Hutao Extended Toast Activator"/>
             </com:ExeServer>
           </com:ComServer>
         </com:Extension>
         <uap:Extension Category="windows.protocol">
           <uap:Protocol Name="snap-hutao-extended">
-            <uap:DisplayName>Snap.Hutao.Extended</uap:DisplayName>
+            <uap:DisplayName>ms-resource:AppDisplayName</uap:DisplayName>
           </uap:Protocol>
         </uap:Extension>
 		<uap3:Extension Category="windows.appExecutionAlias"
