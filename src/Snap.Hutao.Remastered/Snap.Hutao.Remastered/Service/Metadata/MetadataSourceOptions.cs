@@ -20,6 +20,6 @@ public sealed partial class MetadataSourceOptions : DbStoreOptions
     [field: MaybeNull]
     public IObservableProperty<MetadataSourceKind> Source
     {
-        get => field ??= CreateProperty(SettingKeys.MetadataSource, MetadataSourceKind.Git);
+        get => field ??= CreateProperty(SettingKeys.MetadataSource, MetadataSourceKind.Auto);
     }
 }

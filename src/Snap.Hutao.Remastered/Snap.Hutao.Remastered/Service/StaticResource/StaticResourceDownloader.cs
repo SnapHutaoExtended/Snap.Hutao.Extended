@@ -1,6 +1,7 @@
 // Copyright (c) DGP Studio. All rights reserved.
 // Licensed under the MIT license.
 
+using Snap.Hutao.Extended.Net;
 using Snap.Hutao.Remastered.Core.Caching;
 using Snap.Hutao.Remastered.Core.IO;
 using Snap.Hutao.Remastered.Web.Endpoint.Hutao;
@@ -19,17 +20,13 @@ namespace Snap.Hutao.Remastered.Service.StaticResource;
 /// Downloads one static resource archive and stores its entries in the image cache.
 /// </summary>
 /// <remarks>
-/// The type owns the transport policy: the retry budget, the accepted media types and the stall
-/// timeout. It deliberately has no UI dependencies, so the caller decides how to present a
+/// The shared downloader handles retries and stalls. This service accepts archive media types
+/// and unpacks complete downloads. The caller decides how to present a
 /// <see cref="StaticResourceDownloadResult"/>.
 /// </remarks>
 [Service(ServiceLifetime.Transient)]
 public sealed class StaticResourceDownloader
 {
-    private const int MaxAttempts = 3;
-
-    private static readonly TimeSpan StallTimeout = TimeSpan.FromSeconds(10);
-
     private static readonly FrozenSet<string?> AllowedMediaTypes =
     [
         MediaTypeNames.Application.Octet,
@@ -80,40 +77,25 @@ public sealed class StaticResourceDownloader
         {
             await builder.PrepareForRetryAsync(token).ConfigureAwait(false);
 
-            for (int attempt = 1; attempt <= MaxAttempts; attempt++)
+            using TempFileStream tempStream = new(FileMode.Create, FileAccess.ReadWrite);
+            bool accepted = await ResumableDownload.CopyAsync(
+                httpClient,
+                () => builder.RecreateRequest().HttpRequestMessage,
+                tempStream,
+                (delta, position, total) => progress.Report(new StreamCopyStatus(delta, position, total)),
+                AllowedMediaTypes.Contains,
+                token).ConfigureAwait(false);
+            if (!accepted)
             {
-                token.ThrowIfCancellationRequested();
-
-                builder.RecreateRequest();
-
-                TimeSpan retryDelay = default;
-                using (HttpRequestMessage request = builder.HttpRequestMessage)
-                using (HttpResponseMessage response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false))
-                {
-                    response.EnsureSuccessStatusCode();
-
-                    if (!AllowedMediaTypes.Contains(response.Content.Headers.ContentType?.MediaType))
-                    {
-                        if (attempt == MaxAttempts)
-                        {
-                            return StaticResourceDownloadResult.UnsupportedContent;
-                        }
-
-                        retryDelay = response.Headers.RetryAfter?.Delta ?? default;
-                    }
-                    else
-                    {
-                        await DownloadAndExtractCoreAsync(response, fileName, progress, token).ConfigureAwait(false);
-                        return StaticResourceDownloadResult.Success;
-                    }
-                }
-
-                await Task.Delay(retryDelay, token).ConfigureAwait(false);
+                return StaticResourceDownloadResult.UnsupportedContent;
             }
 
-            return StaticResourceDownloadResult.UnsupportedContent;
+            token.ThrowIfCancellationRequested();
+            tempStream.Position = 0;
+            await ExtractFilesAsync(fileName, tempStream, token).ConfigureAwait(false);
+            return StaticResourceDownloadResult.Success;
         }
-        catch (StallDetectedException)
+        catch (TimeoutException)
         {
             return StaticResourceDownloadResult.Stalled;
         }
@@ -125,27 +107,6 @@ public sealed class StaticResourceDownloader
         {
             return CreateFailure(builder, exception);
         }
-    }
-
-    private async ValueTask DownloadAndExtractCoreAsync(
-        HttpResponseMessage response,
-        string fileName,
-        IProgress<StreamCopyStatus> progress,
-        CancellationToken token)
-    {
-        long contentLength = response.Content.Headers.ContentLength ?? 0;
-
-        using Stream content = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
-        using TempFileStream tempStream = new(FileMode.OpenOrCreate, FileAccess.ReadWrite);
-
-        using (StreamCopyWorker worker = new(new StallGuardStream(content, StallTimeout), tempStream, contentLength))
-        {
-            await worker.CopyAsync(progress, token).ConfigureAwait(false);
-        }
-
-        token.ThrowIfCancellationRequested();
-
-        await ExtractFilesAsync(fileName, tempStream, token).ConfigureAwait(false);
     }
 
     private async ValueTask ExtractFilesAsync(string fileName, Stream stream, CancellationToken token)

@@ -12,8 +12,6 @@ namespace Snap.Hutao.Remastered.UI.Xaml.View.Window.WebView2;
 
 public sealed class UpdateLogContentProvider : IWebView2ContentProvider
 {
-    private string? languageCode;
-
     public ElementTheme ActualTheme { get; set; }
 
     public CoreWebView2? CoreWebView2 { get; set; }
@@ -22,14 +20,10 @@ public sealed class UpdateLogContentProvider : IWebView2ContentProvider
 
     public ValueTask InitializeAsync(IServiceProvider serviceProvider, CancellationToken token)
     {
-        languageCode = serviceProvider.GetRequiredService<CultureOptions>().LanguageCode;
-        string rootDomain = serviceProvider.GetRequiredService<IServerDomainService>().GetRootDomain();
-
+        string locale = serviceProvider.GetRequiredService<CultureOptions>().LocaleName;
         ArgumentNullException.ThrowIfNull(CoreWebView2);
-        string updateLogUrl = $"{rootDomain}/docs/statements/latest.html";
-        CoreWebView2.AddWebResourceRequestedFilter(updateLogUrl, CoreWebView2WebResourceContext.Document);
+        string updateLogUrl = PublicContent.LatestNotes(locale);
         CoreWebView2.NewWindowRequested += OnNewWindowRequested;
-        CoreWebView2.WebResourceRequested += OnWebResourceRequested;
         CoreWebView2.Navigate(updateLogUrl);
         return ValueTask.CompletedTask;
     }
@@ -44,7 +38,6 @@ public sealed class UpdateLogContentProvider : IWebView2ContentProvider
         if (CoreWebView2 is not null)
         {
             CoreWebView2.NewWindowRequested -= OnNewWindowRequested;
-            CoreWebView2.WebResourceRequested -= OnWebResourceRequested;
         }
     }
 
@@ -52,10 +45,5 @@ public sealed class UpdateLogContentProvider : IWebView2ContentProvider
     {
         e.Handled = true;
         _ = Launcher.LaunchUriAsync(e.Uri.ToUri());
-    }
-
-    private void OnWebResourceRequested(CoreWebView2 coreWebView2, CoreWebView2WebResourceRequestedEventArgs args)
-    {
-        args.Request.Headers.SetHeader("Accept-Language", languageCode);
     }
 }

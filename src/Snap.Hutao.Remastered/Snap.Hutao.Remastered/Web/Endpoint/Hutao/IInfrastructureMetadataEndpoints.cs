@@ -7,6 +7,6 @@ public interface IInfrastructureMetadataEndpoints : IInfrastructureRootAccess
 {
     string MetadataBundle(string locale)
     {
-        return $"{Root}/static/metadata/GenshinMetadata.{locale}.hutaobin";
+        return $"{PublicContent.Static}/static/metadata/GenshinMetadata.{locale}.hutaobin";
     }
 }

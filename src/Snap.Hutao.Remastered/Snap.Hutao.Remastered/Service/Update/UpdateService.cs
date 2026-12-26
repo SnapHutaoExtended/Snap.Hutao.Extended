@@ -23,7 +23,6 @@ namespace Snap.Hutao.Remastered.Service.Update;
 [Service(ServiceLifetime.Singleton, typeof(IUpdateService))]
 public sealed partial class UpdateService : IUpdateService
 {
-    private const string AppInstallerPath = "/_assets/Snap.Hutao.Extended.appinstaller";
     private const string PublishPackageName = "Snap.Hutao.Extended";
 
     // Avoid injecting services directly
@@ -252,7 +251,7 @@ public sealed partial class UpdateService : IUpdateService
 
     private static bool IsPublishPackage() => string.Equals(Package.Current.Id.Name, PublishPackageName, StringComparison.Ordinal);
 
-    private static Uri GetAppInstallerUri() => new($"{ServerDomainService.Origin}{AppInstallerPath}");
+    private static Uri GetAppInstallerUri() => new(PublicContent.Descriptor);
 
     private static Uri? GetPackagedAppInstallerUri() => IsPublishPackage() ? GetAppInstallerUri() : null;
 

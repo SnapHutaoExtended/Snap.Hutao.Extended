@@ -4,6 +4,7 @@
 using Microsoft.UI.Xaml;
 using Snap.Hutao.Remastered.Core.IO;
 using Snap.Hutao.Remastered.Core.IO.Hashing;
+using Snap.Hutao.Remastered.Web;
 using System.IO;
 using System.Security.Cryptography;
 
@@ -49,7 +50,7 @@ public sealed class ImageCacheFile
 
     public static string GetHashedFileName(string url)
     {
-        return Hash.ToHexString(HashAlgorithmName.SHA1, url);
+        return Hash.ToHexString(HashAlgorithmName.SHA1, PublicContent.ImageCacheIdentity(url));
     }
 
     public ValueFile GetThemedFile(ElementTheme theme)

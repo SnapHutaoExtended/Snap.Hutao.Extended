@@ -281,7 +281,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/statements/tos.html">
+                                        <Hyperlink NavigateUri="https://docs.hutao.dakang233.com/statements/tos.html">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementTermOfService}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -296,7 +296,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/statements/privacy-notice.html">
+                                        <Hyperlink NavigateUri="https://docs.hutao.dakang233.com/statements/privacy-notice.html">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementPrivacyPolicy}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -311,7 +311,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/statements/bug-report.html">
+                                        <Hyperlink NavigateUri="https://docs.hutao.dakang233.com/statements/bug-report.html">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIssueReport}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -326,7 +326,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/LICENSE.txt">
+                                        <Hyperlink NavigateUri="https://docs.hutao.dakang233.com/LICENSE.txt">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementOpenSourceLicense}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -352,7 +352,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/statements/tos.html">
+                                        <Hyperlink NavigateUri="https://docs.hutao.dakang233.com/statements/tos.html">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementTermOfService}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -366,7 +366,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/statements/privacy-notice.html">
+                                        <Hyperlink NavigateUri="https://docs.hutao.dakang233.com/statements/privacy-notice.html">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementPrivacyPolicy}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -380,7 +380,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/statements/bug-report.html">
+                                        <Hyperlink NavigateUri="https://docs.hutao.dakang233.com/statements/bug-report.html">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIssueReport}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -394,7 +394,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/LICENSE.txt">
+                                        <Hyperlink NavigateUri="https://docs.hutao.dakang233.com/LICENSE.txt">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementOpenSourceLicense}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>

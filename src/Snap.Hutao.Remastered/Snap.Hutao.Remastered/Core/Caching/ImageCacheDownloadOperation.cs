@@ -3,6 +3,7 @@
 
 using Snap.Hutao.Remastered.Core.DependencyInjection.Annotation.HttpClient;
 using Snap.Hutao.Remastered.Core.IO;
+using Snap.Hutao.Remastered.Web;
 using Snap.Hutao.Remastered.Web.Endpoint.Hutao;
 using Snap.Hutao.Remastered.Web.Request.Builder;
 using Snap.Hutao.Remastered.Web.Request.Builder.Abstraction;
@@ -41,7 +42,7 @@ public sealed partial class ImageCacheDownloadOperation : IImageCacheDownloadOpe
     {
         HttpRequestMessageBuilder requestMessageBuilder = httpRequestMessageBuilderFactory
             .Create()
-            .SetRequestUri(uri)
+            .SetRequestUri(PublicContent.ImageDownloadUri(uri))
             .SetStaticResourceControlHeadersIfRequired()
             .Get();
 

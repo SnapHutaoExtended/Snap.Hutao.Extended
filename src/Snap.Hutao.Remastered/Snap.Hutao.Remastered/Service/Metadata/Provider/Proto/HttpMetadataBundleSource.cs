@@ -19,7 +19,7 @@ namespace Snap.Hutao.Remastered.Service.Metadata.Provider.Proto;
 
 /// <summary>
 /// Downloads and validates <c>GenshinMetadata.{locale}.hutaobin</c> from
-/// <c>{api}/static/metadata</c>.
+/// <c>{static}/static/metadata</c>.
 /// </summary>
 /// <remarks>
 /// There is no manifest on the producer side yet, so a local bundle is revalidated by the server's

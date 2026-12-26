@@ -83,12 +83,8 @@ public sealed partial class HutaoInfrastructureClient
 
     public async ValueTask<HutaoResponse<ImmutableArray<GitRepository>>> GetGitRepositoryAsync(string name, CancellationToken token = default)
     {
-        HttpRequestMessageBuilder builder = httpRequestMessageBuilderFactory.Create()
-            .SetRequestUri(hutaoEndpointsFactory.Create().GitRepository(name))
-            .Get();
-
-        HutaoResponse<ImmutableArray<GitRepository>>? resp = await builder.SendAsync<HutaoResponse<ImmutableArray<GitRepository>>>(httpClient, token).ConfigureAwait(false);
-        return Web.Response.Response.DefaultIfNull(resp);
+        ImmutableArray<GitRepository> repositories = await GetAllGitRepositoriesAsync(token).ConfigureAwait(false);
+        return new(0, "OK", [.. repositories.Where(repository => string.Equals(repository.Name, name, StringComparison.OrdinalIgnoreCase))], null);
     }
 
     public async Task<ImmutableArray<GitRepository>> GetAllGitRepositoriesAsync(CancellationToken token)
