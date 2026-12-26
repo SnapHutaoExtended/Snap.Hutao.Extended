@@ -108,19 +108,6 @@ public sealed partial class SettingViewModel : Abstraction.ViewModel, INavigatio
 
     public bool IsStartupSettingsEnabled => Environment.IsPrivilegedProcess && !IsStartupUpdating;
 
-    // TODO: Replace with IObservableProperty
-    public NameValue<ServerDomainMode>? SelectedServerDomainMode
-    {
-        get => field ??= AppOptions.ServerDomainModes.Single(t => t.Value == AppOptions.ServerDomainMode.Value);
-        set
-        {
-            if (SetProperty(ref field, value) && value is not null)
-            {
-                AppOptions.ServerDomainMode.Value = value.Value;
-            }
-        }
-    }
-
     public bool AutoRestartAsAdminEnabled
     {
         get => AppOptions?.AutoRestartAsAdmin?.Value ?? false;

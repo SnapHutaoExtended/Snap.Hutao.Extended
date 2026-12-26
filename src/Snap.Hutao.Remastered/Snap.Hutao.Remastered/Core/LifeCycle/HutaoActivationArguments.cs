@@ -70,7 +70,7 @@ public sealed partial class HutaoActivationArguments
                             ? GetFirstUnpackagedArgument(arguments)
                             : arguments;
 
-                        if (RuntimeEnvironment.IsUnpackaged && launchArgument.StartsWith("hutao://", StringComparison.OrdinalIgnoreCase)
+                        if (RuntimeEnvironment.IsUnpackaged && launchArgument.StartsWith("furinachronicle-hutao://", StringComparison.OrdinalIgnoreCase)
                             && Uri.TryCreate(launchArgument, UriKind.Absolute, out Uri? uri))
                         {
                             result.Kind = HutaoActivationKind.Protocol;
@@ -131,7 +131,7 @@ public sealed partial class HutaoActivationArguments
             value = value[(separator + 1)..];
         }
 
-        if (!value.StartsWith("hutao://", StringComparison.OrdinalIgnoreCase))
+        if (!value.StartsWith("furinachronicle-hutao://", StringComparison.OrdinalIgnoreCase))
         {
             return false;
         }

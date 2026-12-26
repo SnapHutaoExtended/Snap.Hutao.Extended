@@ -1,3 +1,11 @@
+# Snap.Furina Client
+
+FurinaChronicle 维护的 Windows 客户端，源自 Snap Hutao Remastered。服务入口为 [hutao.dakang233.com](https://hutao.dakang233.com)，安装包使用独立的 `Snap.Furina.Client` 标识。
+
+在安装了 Windows SDK 与 .NET 11 SDK 的 Windows 主机上，可使用 `dotnet tool restore` 和 `dotnet cake --publishAot=false` 生成未签名的 x64 MSIX。发布使用 Dakang233 Root CA 签发的 FurinaChronicle Windows 代码签名证书，并通过 `/_assets/Snap.Furina.Client.appinstaller` 提供更新。
+
+## 上游项目说明
+
 ﻿<p align="center">
   <img src="https://static.snaphutaorp.org/HutaoBanner.png" alt="Snap Hutao Remastered Banner"/>
 </p>

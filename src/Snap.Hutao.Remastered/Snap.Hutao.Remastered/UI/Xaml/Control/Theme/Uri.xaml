@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!--  DocumentLink  -->
-    <x:String x:Key="DocumentLink_BugReport">https://snaphutaorp.org/statements/bug-report.html</x:String>
+    <x:String x:Key="DocumentLink_BugReport">https://github.com/FurinaChronicle/Snap.Furina.Client/issues</x:String>
     <x:String x:Key="DocumentLink_Home">https://snaphutaorp.org</x:String>
     <x:String x:Key="DocumentLink_MhyAccountSwitch">https://snaphutaorp.org/features/mhy-account-switch.html</x:String>
     <x:String x:Key="DocumentLink_Loopback">https://snaphutaorp.org/advanced/loopback.html</x:String>

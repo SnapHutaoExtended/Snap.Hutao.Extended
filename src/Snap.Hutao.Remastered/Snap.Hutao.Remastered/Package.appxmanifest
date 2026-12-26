@@ -12,13 +12,13 @@
   IgnorableNamespaces="com uap uap3 desktop desktop6 rescap mp">
 
   <Identity
-    Name="E8B6E2B3-D2A0-4435-A81D-2A16AAF405C8"
-    Publisher="CN=SnapHutaoRemasteringProject"
+    Name="Snap.Furina.Client"
+    Publisher="CN=Dakang233, OU=FurinaChronicle Windows, O=Dakang233"
     Version="2.1.0.0" />
 
   <Properties>
-    <DisplayName>Snap Hutao Remastered</DisplayName>
-    <PublisherDisplayName>SnapHutaoRemasteringProject</PublisherDisplayName>
+    <DisplayName>Snap.Furina</DisplayName>
+    <PublisherDisplayName>FurinaChronicle</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
   </Properties>
@@ -37,8 +37,8 @@
       Executable="$targetnametoken$.exe"
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="Snap Hutao Remastered"
-        Description="A Snap Hutao Remastered Software"
+        DisplayName="Snap.Furina"
+        Description="Snap.Furina"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
@@ -47,17 +47,17 @@
       </uap:VisualElements>
       <Extensions>
         <desktop:Extension Category="windows.toastNotificationActivation">
-          <desktop:ToastNotificationActivation ToastActivatorCLSID="5760EC4D-F7E8-4666-A965-9886D7DFFE7D"/>
+          <desktop:ToastNotificationActivation ToastActivatorCLSID="f750762e-0223-4724-a0c1-f09a243b7ce5"/>
         </desktop:Extension>
         <com:Extension Category="windows.comServer">
           <com:ComServer>
-            <com:ExeServer Executable="Snap.Hutao.Remastered.exe" Arguments="----AppNotificationActivated:" DisplayName="Snap Hutao Remastered Toast Activator">
-              <com:Class Id="5760EC4D-F7E8-4666-A965-9886D7DFFE7D" DisplayName="Snap Hutao Toast Activator"/>
+            <com:ExeServer Executable="Snap.Hutao.Remastered.exe" Arguments="----AppNotificationActivated:" DisplayName="Snap.Furina Toast Activator">
+              <com:Class Id="f750762e-0223-4724-a0c1-f09a243b7ce5" DisplayName="Snap Hutao Toast Activator"/>
             </com:ExeServer>
           </com:ComServer>
         </com:Extension>
         <uap:Extension Category="windows.protocol">
-          <uap:Protocol Name="hutao">
+          <uap:Protocol Name="furinachronicle-hutao">
             <uap:DisplayName>胡桃重制版</uap:DisplayName>
           </uap:Protocol>
         </uap:Extension>
@@ -65,7 +65,7 @@
 		  Executable="Snap.Hutao.Remastered.exe"
 		  EntryPoint="Windows.FullTrustApplication">
 		  <uap3:AppExecutionAlias>
-			  <desktop:ExecutionAlias Alias="sh.exe" />
+			  <desktop:ExecutionAlias Alias="furina-hutao.exe" />
 		  </uap3:AppExecutionAlias>
 		</uap3:Extension>
       </Extensions>

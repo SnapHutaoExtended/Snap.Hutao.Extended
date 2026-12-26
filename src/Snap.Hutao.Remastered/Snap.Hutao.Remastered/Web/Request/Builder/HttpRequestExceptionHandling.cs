@@ -30,7 +30,7 @@ public static class HttpRequestExceptionHandling
             return true;
         }
 
-        if (FormatException(messageBuilder, ex, uri?.GetLeftPart(UriPartial.Path), builder.ServiceProvider.GetRequiredService<IServerDomainService>()))
+        if (FormatException(messageBuilder, ex, uri?.GetLeftPart(UriPartial.Path)))
         {
             return true;
         }
@@ -56,7 +56,7 @@ public static class HttpRequestExceptionHandling
         return false;
     }
 
-    public static bool FormatException(StringBuilder builder, Exception ex, string? url, IServerDomainService serverDomain)
+    public static bool FormatException(StringBuilder builder, Exception ex, string? url)
     {
         if (ex is HttpRequestException httpRequestException)
         {
@@ -68,12 +68,6 @@ public static class HttpRequestExceptionHandling
                 builder.AppendLine(networkError.ToString());
                 switch (networkError)
                 {
-                    case NetworkError.ERR_SECURE_CONNECTION_RESET:
-                    case NetworkError.ERR_SECURE_CONNECTION_ERROR:
-                    case NetworkError.ERR_SECURE_CONNECTION_ABORTED:
-                        builder.AppendLine(ex.Message);
-                        serverDomain.TryAutoFallback();
-                        break;
                     case NetworkError.ERR_SECURE_CONNECTION_AUTHENTICATION_ERROR:
                         builder.AppendLine(ex.InnerException?.Message); // AuthenticationException has more details
                         break;

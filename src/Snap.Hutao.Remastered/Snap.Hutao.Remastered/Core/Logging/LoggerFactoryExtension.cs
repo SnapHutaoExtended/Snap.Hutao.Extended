@@ -16,12 +16,7 @@ public static class LoggerFactoryExtension
         {
             options.HttpProxy = HttpProxyUsingSystemProxy.Instance;
 
-#if DEBUG || IS_ALPHA_BUILD || IS_CANARY_BUILD
-            // Alpha and Canary produces noisy events
-            options.Dsn = "https://87c60195ae5a60f0038387547f7cd034@o4510769861820416.ingest.us.sentry.io/4510844382871552";
-#else
-            options.Dsn = "https://87c60195ae5a60f0038387547f7cd034@o4510769861820416.ingest.us.sentry.io/4510844382871552";
-#endif
+            options.Dsn = Environment.GetEnvironmentVariable("FURINACHRONICLE_HUTAO_SENTRY_DSN") ?? string.Empty;
 
 #if DEBUG
             options.Debug = true;

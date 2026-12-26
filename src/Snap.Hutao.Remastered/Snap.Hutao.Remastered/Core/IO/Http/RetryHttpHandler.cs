@@ -2,8 +2,6 @@
 // Licensed under the MIT license.
 
 using Snap.Hutao.Remastered.Core.ExceptionService;
-using Snap.Hutao.Remastered.Web;
-using Snap.Hutao.Remastered.Web.Request.Builder;
 using System.Net.Http;
 using System.Runtime.ExceptionServices;
 
@@ -14,13 +12,6 @@ public sealed partial class RetryHttpHandler : DelegatingHandler
 {
     private const int MaxAttemptCount = 3;
     private const int BaseRetryDelayMilliseconds = 200;
-
-    private readonly IServerDomainService serverDomain;
-
-    public RetryHttpHandler(IServerDomainService serverDomain)
-    {
-        this.serverDomain = serverDomain;
-    }
 
     public static HttpRequestOptionsKey<bool> DisableRetry { get; } = new("DisableRetry");
 
@@ -41,7 +32,6 @@ public sealed partial class RetryHttpHandler : DelegatingHandler
         {
             using HttpRequestMessage? replay = attempt is 0 ? null : snapshot!.CreateRequest();
             HttpRequestMessage current = replay ?? request;
-            current.RequestUri = request.RequestUri;
             HttpResponseMessage? response = null;
             try
             {
@@ -64,8 +54,6 @@ public sealed partial class RetryHttpHandler : DelegatingHandler
                 {
                     break;
                 }
-
-                PrepareForRetry(request, ex);
 
                 // Exponential backoff with jitter: ~200ms, ~400ms
                 await Task.Delay(GetRetryDelay(attempt + 1), cancellationToken).ConfigureAwait(false);
@@ -90,19 +78,5 @@ public sealed partial class RetryHttpHandler : DelegatingHandler
         int backoff = BaseRetryDelayMilliseconds << (retryCount - 1);
         int jitter = System.Random.Shared.Next(BaseRetryDelayMilliseconds);
         return TimeSpan.FromMilliseconds(backoff + jitter);
-    }
-
-    private void PrepareForRetry(HttpRequestMessage request, HttpRequestException exception)
-    {
-        // Detect SSL connection error → auto switch to backup domain + rewrite request URL
-        NetworkError networkError = HttpRequestExceptionHandling.HttpRequestExceptionToNetworkError(exception);
-        if (networkError is NetworkError.ERR_SECURE_CONNECTION_RESET
-                         or NetworkError.ERR_SECURE_CONNECTION_ERROR
-                         or NetworkError.ERR_SECURE_CONNECTION_ABORTED)
-        {
-            serverDomain.TryAutoFallback();
-
-            request.RequestUri = serverDomain.RewriteHostToCurrentMode(request.RequestUri);
-        }
     }
 }

@@ -153,7 +153,7 @@ public sealed partial class App : Application
                     }
                 }
 
-                // The raw command line is authoritative for unpackaged hutao://
+                // The raw command line is authoritative for unpackaged furinachronicle-hutao://
                 // activations, which the SDK can otherwise report as Launch.
                 activationArgs = TryDetectUnpackagedActivation();
                 if (activationArgs is null)
@@ -212,7 +212,7 @@ public sealed partial class App : Application
             return null;
         }
 
-        if (arg.StartsWith("hutao://", StringComparison.OrdinalIgnoreCase))
+        if (arg.StartsWith("furinachronicle-hutao://", StringComparison.OrdinalIgnoreCase))
         {
             return new()
             {

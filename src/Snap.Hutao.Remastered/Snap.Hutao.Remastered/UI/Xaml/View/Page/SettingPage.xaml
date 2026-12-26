@@ -179,12 +179,6 @@
                                     HeaderIcon="{shuxm:FontIcon Glyph=&#xE72D;}"
                                     IsClickEnabled="True"/>
 
-                                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageSettingMirrorChyanLinkHeader}" IsClickEnabled="False">
-                                    <wl:LiquidGlassHyperlinkButton
-                                        shuxcth:ControlMaterialState.IsManaged="True"
-                                        Content="{shuxm:ResourceString Name=ViewPageSettingMirrorChyanLinkHeader}"
-                                        NavigateUri="https://mirrorchyan.com?source=snap_hutao_app_settings"/>
-                                </cwc:SettingsCard>
                             </StackPanel>
                         </ScrollViewer>
                     </Grid>
@@ -544,19 +538,6 @@
                         <Border Padding="16" Style="{ThemeResource AcrylicBorderCardStyle}">
                             <StackPanel Spacing="{ThemeResource SettingsCardSpacing}">
                                 <TextBlock Style="{StaticResource SettingsCardHeaderTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageSettingNetworkHeader}"/>
-                                <cwc:SettingsCard
-                                    Description="{shuxm:ResourceString Name=ViewPageSettingServerDomainModeDescription}"
-                                    Header="{shuxm:ResourceString Name=ViewPageSettingServerDomainModeHeader}"
-                                    HeaderIcon="{shuxm:FontIcon Glyph=&#xE774;}">
-                                    <shuxc:SizeRestrictedContentControl>
-                                        <wl:LiquidGlassComboBox
-                                            shuxcth:ComboBoxPopupLifetime.IsManaged="True"
-                                            shuxcth:ControlMaterialState.IsManaged="True"
-                                            ItemTemplate="{StaticResource NameValueItemTemplate}"
-                                            ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.AppOptions.ServerDomainModes, DataContext.AppOptions.ServerDomainModes.IsDefaultOrEmpty), Mode=OneWay}"
-                                            SelectedItem="{x:Bind DataContext.SelectedServerDomainMode, Mode=TwoWay}"/>
-                                    </shuxc:SizeRestrictedContentControl>
-                                </cwc:SettingsCard>
                                 <!--  Account history charts and API analysis  -->
                                 <cwc:SettingsCard
                                     Command="{x:Bind DataContext.OpenAccountInsightsCommand, Mode=OneWay}"

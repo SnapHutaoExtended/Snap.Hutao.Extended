@@ -146,28 +146,6 @@ public sealed partial class TestViewModel : Abstraction.ViewModel
         }
     }
 
-    public bool AlphaBuildUseCNPatchEndpoint
-    {
-        get => LocalSetting.Get(SettingKeys.AlphaBuildUseCnPatchEndpoint, false);
-        set
-        {
-            if (AlphaBuildUseCNPatchEndpoint == value) return;
-            LocalSetting.Set(SettingKeys.AlphaBuildUseCnPatchEndpoint, value);
-            OnPropertyChanged(nameof(AlphaBuildUseCNPatchEndpoint));
-        }
-    }
-
-    public bool AlphaBuildUseFJPatchEndpoint
-    {
-        get => LocalSetting.Get(SettingKeys.AlphaBuildUseFjPatchEndpoint, false);
-        set
-        {
-            if (AlphaBuildUseFJPatchEndpoint == value) return;
-            LocalSetting.Set(SettingKeys.AlphaBuildUseFjPatchEndpoint, value);
-            OnPropertyChanged(nameof(AlphaBuildUseFJPatchEndpoint));
-        }
-    }
-
     public bool TreatPredownloadAsMain
     {
         get => LocalSetting.Get(SettingKeys.TreatPredownloadAsMain, false);

@@ -96,8 +96,10 @@ else // Local
     repoDir = System.Environment.CurrentDirectory;
     outputPath = System.IO.Path.Combine(repoDir, "src", "output");
 
-    version = System.DateTime.Now.ToString("yyyy.M.d.") + ((int)((System.DateTime.Now - System.DateTime.Today).TotalSeconds / 86400 * 65535)).ToString();
-
+    version = XmlPeek(manifest, "appx:Package/appx:Identity/@Version", new XmlPeekSettings
+    {
+        Namespaces = new Dictionary<string, string> { { "appx", "http://schemas.microsoft.com/appx/manifest/foundation/windows10" } }
+    });
     Information($"Version: {version}");
 }
 
@@ -176,14 +178,8 @@ Task("Generate AppxManifest")
     }
     else
     {
-        Information("Using Local configuration.");
-        content = content
-            .Replace("Snap Hutao Remastered", "Snap Hutao Remastered Local")
-            .Replace("胡桃重制版", "胡桃重制版 Local")
-            .Replace("SnapHutaoRemasteringProject", "SnapHutaoRemasteringProject CI");
-        content = System.Text.RegularExpressions.Regex.Replace(content, "  Name=\"([^\"]*)\"", "  Name=\"E8B6E2B3-D2A0-4435-A81D-2A16AAF405C8\"");
-        content = System.Text.RegularExpressions.Regex.Replace(content, "  Publisher=\"([^\"]*)\"", "  Publisher=\"CN=SnapHutaoRemasteringProject CI\"");
-        content = System.Text.RegularExpressions.Regex.Replace(content, "  Version=\"([0-9\\.]+)\"", $"  Version=\"{version}\"");
+        Information("Using Snap.Furina package manifest.");
+        return;
     }
 
     System.IO.File.WriteAllText(manifest, content);
@@ -335,7 +331,7 @@ Task("Build MSIX")
     }
     else
     {
-        arguments = "pack /d " + binPath + " /p " + System.IO.Path.Combine(outputPath, $"Snap.Hutao.Remastered.Local-{version}.msix");
+        arguments = "pack /d " + binPath + " /p " + System.IO.Path.Combine(outputPath, $"Snap.Furina.Client_{version}_x64.msix");
     }
 
     var makeappxPath = System.IO.Path.Combine(winsdkBinPath, "makeappx.exe");

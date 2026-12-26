@@ -24,7 +24,6 @@ public static class SettingKeys
     public const string AlwaysIsFirstRunAfterUpdate     = "Snap::Hutao::Application::Update::LastVersion::TreatAsFirstRun";
     public const string PendingRefreshAutoStartTaskAfterUpdate = "Snap::Hutao::Application::Update::StartupTask::PendingRefresh";
     public const string OverrideUpdateVersionComparison = "Snap::Hutao::Application::Update::VersionComparison::Override";
-    public const string MirrorChyanCdk = "Snap::Hutao::Application::Update::MirrorChyanCdk";
     public const string SkippedUpdateVersion = "Snap::Hutao::Application::Update::SkippedVersion";
 
     // Globalization
@@ -189,8 +188,6 @@ public static class SettingKeys
     public const string LaunchAdvancedStartDelayedOnGameLaunch           = "Snap::Hutao::Game::AdvancedStart::DelayedOnGameLaunch";
 
     // Web
-    public const string AlphaBuildUseCnPatchEndpoint            = "Snap::Hutao::Web::AlphaBuild::Endpoint::UseCNPatch";
-    public const string AlphaBuildUseFjPatchEndpoint            = "Snap::Hutao::Web::AlphaBuild::Endpoint::UseFJPatch";
     public const string ExcludedAnnouncementIds                 = "Snap::Hutao::Web::Homa::ExcludedAnnouncementIds";
     public const string StaticResourceImageQuality              = "Snap::Hutao::Web::StaticResource::ImageQuality";
     public const string StaticResourceImageArchive              = "Snap::Hutao::Web::StaticResource::ImageArchive";
@@ -198,7 +195,6 @@ public static class SettingKeys
     public const string CompactWebView2WindowInactiveOpacity    = "Snap::Hutao::Web::WebView::Compact::InactiveOpacity";
     public const string CompactWebView2WindowPreviousSourceUrl  = "Snap::Hutao::Web::WebView::Compact::PreviousSourceUrl";
     public const string WebView2VideoFastForwardOrRewindSeconds = "Snap::Hutao::Web::WebView::Video::FastForwardOrRewind::Seconds";
-    public const string ServerDomainMode                        = "Snap::Hutao::Web::ServerDomainMode";
 
     // Game - Launch
     public const string LaunchIsCloseWhenGameStarted            = "Snap::Hutao::Game::Launch::CloseWhenGameStarted";

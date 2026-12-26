@@ -8,7 +8,7 @@ namespace Snap.Hutao.Remastered.Core.LifeCycle.InterProcess;
 
 internal static class StartupPipeName
 {
-    private const string Prefix = "Snap.Hutao.Remastered.Startup.";
+    private const string Prefix = "Snap.Furina.Client.Startup.";
     private const int ProfileHashLength = 24;
 
     public static string ForUser(string userSid, string profileSuffix)

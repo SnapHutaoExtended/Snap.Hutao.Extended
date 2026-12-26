@@ -38,11 +38,11 @@ public static class HutaoRuntime
     /// </summary>
     public static string LocalFolderDirectory { get; } = RuntimeEnvironment.IsPackaged
         ? ApplicationData.Current.LocalFolder.Path
-        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"SnapHutaoRemastered\LocalFolder");
+        : Path.Combine(AppDataPaths.UnpackagedRoot, "LocalFolder");
 
     public static string FamilyName { get; } = RuntimeEnvironment.IsPackaged
         ? Package.Current.Id.FamilyName
-        : "Snap.Hutao.Remastered";
+        : "Snap.Furina.Client";
 
     public static string DeviceId { get; } = InitializeDeviceId();
 
@@ -177,29 +177,12 @@ public static class HutaoRuntime
             return currentDirectory;
         }
 
-        const string FolderName
-#if IS_ALPHA_BUILD
-        = "HutaoAlpha";
-#elif IS_CANARY_BUILD
-        = "HutaoCanary";
-#else
-        = "Hutao";
-#endif
-
-        // Check if the old documents path exists
-        string myDocumentsHutaoDirectory = Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), FolderName));
-        if (Directory.Exists(myDocumentsHutaoDirectory))
-        {
-            LocalSetting.Set(SettingKeys.DataDirectory, myDocumentsHutaoDirectory);
-            return myDocumentsHutaoDirectory;
-        }
-
         // Prefer LocalApplicationData
         string localApplicationData = RuntimeEnvironment.IsPackaged
             ? ApplicationData.Current.LocalFolder.Path
             : Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
 
-        string finalFolderName = RuntimeEnvironment.IsPackaged ? FolderName : "SnapHutaoRemastered";
+        string finalFolderName = RuntimeEnvironment.IsPackaged ? "Hutao" : "Snap.Furina.Client";
         string path = Path.GetFullPath(Path.Combine(localApplicationData, finalFolderName));
         try
         {

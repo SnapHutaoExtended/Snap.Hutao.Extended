@@ -17,14 +17,17 @@ namespace Snap.Hutao.Remastered.Web.Hutao;
 public sealed partial class HutaoPassportClient
 {
     private const string PublicKey = """
-        -----BEGIN RSA PUBLIC KEY-----
-        MIIBCgKCAQEAtjUS4JLsfCVbueTReY1E/kFBzoCQZtbSGW/BatU9BaZbgd1iIHKb
-        CQhs0Uf3POcavhqW2/UVTxBlhi3cfzRVBbd61FZk0Xt5EI+8SvGxVR176yobMvZt
-        7JcpommpY4RvfItiiag5GplLS9jrkOPlKsQiIAZaawgxL1HVpf6cPkHzfZCuzlDO
-        agntlYgP8wkZI+K6E63AHFRgfU7n0YO9jUPhSDPRXvGo5n/5B19L+fiPYbf++e8z
-        ywZVtoJ5ztJ/+6Vp+N7H/C5PEJGy9ZKHWSvTvCs8Curg2ahB8xD1aPd1XEOmkMBf
-        DVuD0wOHnn7I03seIOU7l0w8ojP3E+eG3QIDAQAB
-        -----END RSA PUBLIC KEY-----
+        -----BEGIN PUBLIC KEY-----
+        MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA5s13hskR7jk8LLPcCets
+        55oQBFF64Subl45gXTvUeBaCXuTbHxnypg2UWrqgwaqtqGlIPApjLXOytFKwOX8A
+        87geB6s7emyFr1jc9gchzNRvbp1EdEPNuMekh1i2UoK+WiH4/P8aCGy+YKeRuV20
+        SGQiy97azLIRg6qKumTorgavV88E1c4RQSn35p5a3o9aDsSJDm0AygaG2C7LSPuI
+        AusrTJnLVcjhzgTbsG1RxxRAuJ5kziDT4V/0M5No6wS/wj2yyGrzEdJs3lOLJZd4
+        5lQ5WPSaLRXtYBVXkiBLI1agfHN0jzaZlqPQzzb6jdNWq0L2hhoJ5KGjLbV9BURl
+        8kCDsbW7WZWGkkVBRIP2BW0cJ1782mzfPd1froy8XM1R5eXJ/cWmkI8KhGxBJgK9
+        6JOqzV6XwSQ8frX86Kfg5Grhk9RRlE3QqxNe4A8eJ8lv8/TZYVGQDglKjWJyK/2S
+        kTtD2qqCGsp9S914SxGrPKxz/PISFGLSpshDlmF7X0spAgMBAAE=
+        -----END PUBLIC KEY-----
         """;
 
     private readonly IHttpRequestMessageBuilderFactory httpRequestMessageBuilderFactory;

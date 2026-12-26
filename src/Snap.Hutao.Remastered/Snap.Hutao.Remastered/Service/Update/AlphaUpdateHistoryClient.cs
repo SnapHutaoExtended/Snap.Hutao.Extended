@@ -15,8 +15,8 @@ namespace Snap.Hutao.Remastered.Service.Update;
 internal sealed class AlphaUpdateHistoryClient(IHttpClientFactory clients)
 {
     public const string HttpClientName = nameof(AlphaUpdateHistoryClient);
-    public const string RepositoryPath = "repos/SnapHutaoRemasteringProject/Snap.Hutao.Remastered";
-    private const string RepositoryPage = "https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered";
+    public const string RepositoryPath = "repos/FurinaChronicle/Snap.Furina.Client";
+    private const string RepositoryPage = "https://github.com/FurinaChronicle/Snap.Furina.Client";
     private const int MaxDiffBytes = 256 * 1024;
 
     public static string? GetBuildCommit()

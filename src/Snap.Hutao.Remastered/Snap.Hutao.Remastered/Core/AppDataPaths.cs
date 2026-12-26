@@ -15,7 +15,7 @@ internal static class AppDataPaths
     public static string? ProfileRoot { get; } = ResolveProfileRoot();
 
     public static string UnpackagedRoot { get; } = ProfileRoot
-        ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SnapHutaoRemastered");
+        ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Snap.Furina.Client");
 
     public static string DataDirectorySettingKey => ProfileRoot is null ? SettingKeys.DataDirectory : SettingKeys.ProfileDataDirectory;
 

@@ -139,23 +139,6 @@
                     Header="Preview Alpha Update Window"
                     IsClickEnabled="True"/>
 
-                <cwc:SettingsCard Header="Alpha Build Generic API Endpoint">
-                    <StackPanel Orientation="Horizontal" Spacing="{ThemeResource SettingsCardContentControlSpacing}">
-                        <wl:LiquidGlassToggleSwitch
-                            x:Name="GenericApiEndPointToggle"
-                            shuxcth:ControlMaterialState.IsManaged="True"
-                            IsOn="{x:Bind DataContext.AlphaBuildUseCNPatchEndpoint, Mode=TwoWay}"
-                            OffContent="Oversea Endpoints"
-                            OnContent="Chinese Endpoints"/>
-                        <wl:LiquidGlassToggleSwitch
-                            shuxcth:ControlMaterialState.IsManaged="True"
-                            IsEnabled="{x:Bind GenericApiEndPointToggle.IsOn, Mode=OneWay}"
-                            IsOn="{x:Bind DataContext.AlphaBuildUseFJPatchEndpoint, Mode=TwoWay}"
-                            OffContent="No Secondary Endpoints"
-                            OnContent="Fujian Endpoints"/>
-                    </StackPanel>
-                </cwc:SettingsCard>
-
                 <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="Hutao Cloud"/>
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.CompensationGachaLogServiceTimeCommand, Mode=OneWay}"

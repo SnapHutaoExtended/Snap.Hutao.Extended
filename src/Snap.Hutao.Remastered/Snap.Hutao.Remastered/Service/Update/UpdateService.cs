@@ -7,10 +7,8 @@ using Snap.Hutao.Remastered.Core.Diagnostics;
 using Snap.Hutao.Remastered.Core.LifeCycle;
 using Snap.Hutao.Remastered.Core.Setting;
 using Snap.Hutao.Remastered.Factory.ContentDialog;
-using Snap.Hutao.Remastered.Factory.Process;
-using Snap.Hutao.Remastered.Service.Hutao;
 using Snap.Hutao.Remastered.Service.Notification;
-using Snap.Hutao.Remastered.UI.Xaml.View.Dialog;
+using Snap.Hutao.Remastered.Web;
 using Snap.Hutao.Remastered.Web.Hutao;
 using Snap.Hutao.Remastered.Web.Hutao.Response;
 using Snap.Hutao.Remastered.Web.Response;
@@ -25,10 +23,8 @@ namespace Snap.Hutao.Remastered.Service.Update;
 [Service(ServiceLifetime.Singleton, typeof(IUpdateService))]
 public sealed partial class UpdateService : IUpdateService
 {
-    private const string AppInstallerHost = "package.snaphutaorp.org";
-    private const string PublishPackageName = "E8B6E2B3-D2A0-4435-A81D-2A16AAF405C8";
-    private const string AlphaPackageName = "7f0db578-026f-4e0b-a75b-d5d06bb0a74c";
-    private const string UpdaterFilename = "Snap.Hutao.Remastered.Deployment.exe";
+    private const string AppInstallerPath = "/_assets/Snap.Furina.Client.appinstaller";
+    private const string PublishPackageName = "Snap.Furina.Client";
 
     // Avoid injecting services directly
     private readonly IServiceProvider serviceProvider;
@@ -69,16 +65,6 @@ public sealed partial class UpdateService : IUpdateService
                         || (ex is OperationCanceledException && !token.IsCancellationRequested))
                     {
                         SentrySdk.CaptureException(ex);
-                    }
-
-                    if (IsAlphaPackage() && (remoteVersion is null || remoteVersion <= HutaoRuntime.Version))
-                    {
-                        Version? mirrorVersion = await TryGetMirrorAlphaVersionAsync(token).ConfigureAwait(false);
-                        if (mirrorVersion is not null && (remoteVersion is null || mirrorVersion > remoteVersion))
-                        {
-                            remoteVersion = mirrorVersion;
-                            checkUpdateResult.IsMirrorChyanOnly = true;
-                        }
                     }
 
                     if (remoteVersion is not null)
@@ -207,63 +193,7 @@ public sealed partial class UpdateService : IUpdateService
                     return;
                 }
 
-                bool isAlphaPackage = !isUnpackaged && IsAlphaPackage();
-                // Canary packages only have their own App Installer feed.
-                if (!isUnpackaged && !isAlphaPackage && !IsPublishPackage())
-                {
-                    await InstallFromFeedAsync(descriptorUri!, updateProgress).ConfigureAwait(false);
-                    return;
-                }
-
-                DownloadSourceDialog sourceDialog = await contentDialogFactory
-                    .CreateInstanceAsync<DownloadSourceDialog>(scope.ServiceProvider)
-                    .ConfigureAwait(false);
-                (bool confirmed, DownloadSourceKind source) = await sourceDialog
-                    .GetDownloadSourceAsync(offerPackaged: isUnpackaged, offerOfficial: !result.IsMirrorChyanOnly)
-                    .ConfigureAwait(false);
-                if (!confirmed)
-                {
-                    return;
-                }
-
-                if (source is DownloadSourceKind.AppInstaller && isUnpackaged)
-                {
-                    await InstallFromFeedAsync(GetAppInstallerUri("Publish"), updateProgress).ConfigureAwait(false);
-                    return;
-                }
-
-                if (source is DownloadSourceKind.Official && !isUnpackaged)
-                {
-                    await InstallFromFeedAsync(descriptorUri!, updateProgress).ConfigureAwait(false);
-                    return;
-                }
-
-                if (source is DownloadSourceKind.MirrorChyan)
-                {
-                    MirrorChyanCdkDialog cdkDialog = await contentDialogFactory
-                        .CreateInstanceAsync<MirrorChyanCdkDialog>(scope.ServiceProvider)
-                        .ConfigureAwait(false);
-                    (bool accepted, string cdk) = await cdkDialog.GetCdkAsync().ConfigureAwait(false);
-                    if (!accepted)
-                    {
-                        return;
-                    }
-
-                    LocalSetting.Set(SettingKeys.MirrorChyanCdk, cdk);
-                    if (!isUnpackaged)
-                    {
-                        await updateProgress.RunAsync(progress =>
-                            InstallMirrorMsixAsync(cdk, isAlphaPackage, result.PackageInformation?.Version, progress, token)).ConfigureAwait(false);
-                        return;
-                    }
-                }
-                else if (source is not DownloadSourceKind.Official || result.PackageInformation?.Validation is not { Length: > 0 })
-                {
-                    messenger.Send(InfoBarMessage.Error(SH.ViewModelSettingCheckUpdateFailed));
-                    return;
-                }
-
-                await LaunchUnpackagedUpdaterAsync(source).ConfigureAwait(false);
+                await InstallFromFeedAsync(descriptorUri ?? GetAppInstallerUri(), updateProgress).ConfigureAwait(false);
             }
             catch (OperationCanceledException) when (token.IsCancellationRequested)
             {
@@ -322,20 +252,9 @@ public sealed partial class UpdateService : IUpdateService
 
     private static bool IsPublishPackage() => string.Equals(Package.Current.Id.Name, PublishPackageName, StringComparison.Ordinal);
 
-    private static bool IsAlphaPackage() => string.Equals(Package.Current.Id.Name, AlphaPackageName, StringComparison.OrdinalIgnoreCase);
+    private static Uri GetAppInstallerUri() => new($"{ServerDomainService.Origin}{AppInstallerPath}");
 
-    private static Uri GetAppInstallerUri(string channel) => new($"https://{AppInstallerHost}/{channel}/Snap.Hutao.Remastered.{channel}.x64.appinstaller");
-
-    private static Uri? GetPackagedAppInstallerUri()
-    {
-        return Package.Current.Id.Name switch
-        {
-            PublishPackageName => GetAppInstallerUri("Publish"),
-            AlphaPackageName => GetAppInstallerUri("Alpha"),
-            "52127695-c6a7-406e-916a-693b905e8ba7" => GetAppInstallerUri("Canary"),
-            _ => null,
-        };
-    }
+    private static Uri? GetPackagedAppInstallerUri() => IsPublishPackage() ? GetAppInstallerUri() : null;
 
     private static ValueTask InstallFromFeedAsync(Uri descriptorUri, MsixUpdateProgress updateProgress)
     {
@@ -370,50 +289,5 @@ public sealed partial class UpdateService : IUpdateService
         }
 
         return systemVolume;
-    }
-
-    private async ValueTask LaunchUnpackagedUpdaterAsync(DownloadSourceKind downloadSource)
-    {
-        using SentrySpanScope span = SentrySpanScope.StartChild("update.launch_updater", $"{downloadSource}");
-        string updaterTargetPath = HutaoRuntime.GetDataUpdateCacheDirectoryFile(UpdaterFilename);
-        InstalledLocation.CopyFileFromApplicationUri($"ms-appx:///{UpdaterFilename}", updaterTargetPath);
-
-        using (IServiceScope scope = serviceProvider.CreateScope())
-        {
-            HutaoUserOptions hutaoUserOptions = scope.ServiceProvider.GetRequiredService<HutaoUserOptions>();
-
-            CommandLineBuilder commandLineBuilder = new();
-            commandLineBuilder.Append("--update");
-            commandLineBuilder.Append("--installer-kind", "Installer");
-            if (hutaoUserOptions.IsLoggedIn)
-            {
-                commandLineBuilder.Append("--api-key", await hutaoUserOptions.GetAccessTokenAsync().ConfigureAwait(false));
-            }
-
-            commandLineBuilder.Append("--source", downloadSource.ToString());
-
-            if (downloadSource is DownloadSourceKind.MirrorChyan)
-            {
-                string cdk = LocalSetting.Get(SettingKeys.MirrorChyanCdk, string.Empty);
-                if (!string.IsNullOrEmpty(cdk))
-                {
-                    commandLineBuilder.Append("--cdk", cdk);
-                }
-
-                commandLineBuilder.Append("--res-id", "SnapHutaoRemastered");
-            }
-
-            // The updater will request UAC permissions itself
-            ProcessFactory.StartUsingShellExecute(commandLineBuilder.ToString(), updaterTargetPath);
-
-            // The EXE installer needs the running executable files to be released.
-            ITaskContext taskContext = scope.ServiceProvider.GetRequiredService<ITaskContext>();
-            App app = serviceProvider.GetRequiredService<App>();
-            taskContext.InvokeOnMainThread(app.Exit);
-
-            // base.Exit() may leave the unpackaged process running.
-            SentrySdk.Flush();
-            Environment.Exit(0);
-        }
     }
 }

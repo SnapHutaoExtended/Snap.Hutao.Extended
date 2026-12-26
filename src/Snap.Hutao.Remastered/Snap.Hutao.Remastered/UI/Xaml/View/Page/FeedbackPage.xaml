@@ -109,7 +109,7 @@
                                             IsClickEnabled="True"/>
                                         <cwc:SettingsCard
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://status.snaphutaorp.org/status/all"
+                                            CommandParameter="https://hutao.dakang233.com/ip"
                                             Description="{shuxm:ResourceString Name=ViewPageFeedbackServerStatusDescription}"
                                             Header="{shuxm:ResourceString Name=ViewPageFeedbackServerStatusHeader}"
                                             IsClickEnabled="True"/>
