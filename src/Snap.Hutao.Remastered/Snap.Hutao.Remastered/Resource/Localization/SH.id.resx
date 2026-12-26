@@ -1755,7 +1755,7 @@ Ruang Tersedia: {2}</value>
     <value>Folder data digunakan untuk menyimpan semua data yang dihasilkan oleh operasi pengguna, wallpaper yang disesuaikan, metadata, tembolok peralihan server, tembolok pembaruan, dan berkas lainnya</value>
   </data>
   <data name="ViewGuideStepDataFolderHint" xml:space="preserve">
-    <value>* Folder data default akan dihapus saat pencopotan pemasangan, nanti dapat diubah di pengaturan</value>
+    <value>Folder bawaan Dokumen\Hutao tetap ada setelah aplikasi dihapus. Basis data permanen tetap di lokasi semula.</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>Lingkungan</value>
@@ -6248,27 +6248,45 @@ Peluncuran biasa tidak dibatasi oleh dukungan versi Island; kompatibilitas akan 
     <value>Pilih folder…</value>
   </data>
   <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
-    <value>Impor data lama</value>
+    <value>Gunakan basis data lain</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
-    <value>Salin catatan dari Userdata.db tanpa mengubah berkas asli. Masuk kembali dan atur ulang Catatan Waktu Nyata.</value>
+    <value>Userdata.db dicadangkan lebih dahulu. Akun, catatan, permohonan, dan pengaturan dipertahankan. Basis data yang kompatibel dibuka langsung, skema lama diperbarui jika perlu.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
     <value>Ini folder saat ini. Pilih folder lama.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
-    <value>Saat dimulai ulang, basis data saat ini akan dicadangkan sebagai Userdata.before-import-*.db lalu diganti tanpa digabung. Lanjutkan?</value>
+    <value>Mulai ulang dengan basis data ini? Berkas saat ini dipertahankan tanpa digabung atau ditimpa. Basis data dalam paket disalin ke Dokumen\Hutao.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
     <value>Folder ini tidak berisi Userdata.db.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
-    <value>Data akan diimpor saat dimulai ulang.</value>
+    <value>Basis data yang dipilih akan dibuka setelah aplikasi dimulai ulang.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
-    <value>Impor gagal. {0}</value>
+    <value>Tidak dapat beralih basis data. {0}</value>
+  </data>
+  <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
+    <value>Pilih folder di luar paket. Basis data dan jurnal yang ada tidak akan ditimpa.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
-    <value>Basis data saat ini tetap digunakan. Impor akan dicoba lagi saat aplikasi dibuka. {0}</value>
+    <value>Tidak dapat beralih basis data. {0}</value>
+  </data>
+  <data name="DatabaseChoiceTitle" xml:space="preserve">
+    <value>Pilih basis data Snap Hutao</value>
+  </data>
+  <data name="DatabaseChoiceLast" xml:space="preserve">
+    <value>Terakhir digunakan</value>
+  </data>
+  <data name="DatabaseChoiceCancel" xml:space="preserve">
+    <value>Batal akan menutup aplikasi. Basis data lain tidak diubah.</value>
+  </data>
+  <data name="DatabaseChoiceMore" xml:space="preserve">
+    <value>Basis data lain</value>
+  </data>
+  <data name="DatabaseChoiceFirst" xml:space="preserve">
+    <value>Halaman pertama</value>
   </data>
 </root>

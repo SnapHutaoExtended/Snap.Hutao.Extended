@@ -10,6 +10,8 @@ public static class SettingKeys
     // Application
     public const string LowWindowsVersionWarningShown   = "Snap::Hutao::Application::LowWindowsVersionWarningShown";
     public const string DataDirectory                   = "Snap::Hutao::Application::DataFolderPath";
+    public const string SelectedDatabase                = "Snap::Hutao::Extended::SelectedDatabaseV1";
+    public const string RequestedDatabase               = "Snap::Hutao::Extended::RequestedDatabase";
     public const string ProfileDataDirectory            = "Snap::Hutao::Application::ProfileDataFolderPath";
     public const string IsUnpackagedNotificationRegistered = "Snap::Hutao::Application::Notification::Unpackaged::Registered";
     public const string OverrideElevationRequirement    = "Snap::Hutao::Application::Elevation::Override";

@@ -1755,7 +1755,7 @@ Spazio disponibile: {2}</value>
     <value>La cartella dati viene utilizzata per archiviare tutti i dati generati dalle operazioni dell'utente, gli sfondi personalizzati, i metadati, la cache di cambio server, la cache di aggiornamento e altri file</value>
   </data>
   <data name="ViewGuideStepDataFolderHint" xml:space="preserve">
-    <value>* La cartella dati predefinita verrà eliminata durante la disinstallazione, è possibile modificarla in seguito nelle impostazioni</value>
+    <value>Documenti\Hutao rimane dopo la disinstallazione. I database esterni restano nella posizione originale.</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>Ambiente</value>
@@ -6244,27 +6244,45 @@ L'avvio normale non è soggetto ai limiti di supporto della versione di Island; 
     <value>Scegli cartella…</value>
   </data>
   <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
-    <value>Importa dati precedenti</value>
+    <value>Usa un altro database</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
-    <value>Copia i dati da Userdata.db mantenendo l’originale. Accedi di nuovo e riconfigura le note in tempo reale.</value>
+    <value>Prima viene salvata una copia di Userdata.db. Account, note, desideri e impostazioni vengono conservati. I file compatibili si aprono direttamente e gli schemi precedenti si aggiornano solo se necessario.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
     <value>Questa è la cartella attuale. Scegli quella precedente.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
-    <value>Al riavvio il database attuale sarà salvato come Userdata.before-import-*.db e sostituito senza unire i dati. Continuare?</value>
+    <value>Riavviare con questo database? Il file attuale rimane intatto, senza unioni né sovrascritture. I database del pacchetto vengono copiati in Documenti\Hutao.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
     <value>Userdata.db non trovato nella cartella.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
-    <value>Importazione al riavvio.</value>
+    <value>Il database scelto si aprirà al riavvio.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
-    <value>Importazione non riuscita. {0}</value>
+    <value>Impossibile cambiare database. {0}</value>
+  </data>
+  <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
+    <value>Scegli una cartella esterna al pacchetto. I database e i registri esistenti non saranno sovrascritti.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
-    <value>Verrà usato il database attuale. Nuovo tentativo al prossimo avvio. {0}</value>
+    <value>Impossibile cambiare database. {0}</value>
+  </data>
+  <data name="DatabaseChoiceTitle" xml:space="preserve">
+    <value>Scegli un database Snap Hutao</value>
+  </data>
+  <data name="DatabaseChoiceLast" xml:space="preserve">
+    <value>Ultimo utilizzo</value>
+  </data>
+  <data name="DatabaseChoiceCancel" xml:space="preserve">
+    <value>Annulla chiude l’app. Gli altri database restano invariati.</value>
+  </data>
+  <data name="DatabaseChoiceMore" xml:space="preserve">
+    <value>Altri database</value>
+  </data>
+  <data name="DatabaseChoiceFirst" xml:space="preserve">
+    <value>Prima pagina</value>
   </data>
 </root>

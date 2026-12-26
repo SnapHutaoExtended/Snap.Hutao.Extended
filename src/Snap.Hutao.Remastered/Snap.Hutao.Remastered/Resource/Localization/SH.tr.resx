@@ -1755,7 +1755,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Veri klasörü, kullanıcı işlemleri tarafından üretilen tüm verileri, özelleştirilmiş duvar kağıtlarını, meta verileri, sunucu değiştirme önbelleğini, güncelleme önbelleğini vb. saklamak için kullanılır</value>
   </data>
   <data name="ViewGuideStepDataFolderHint" xml:space="preserve">
-    <value>* Varsayılan veri klasörü kaldırma sırasında silinecektir, daha sonra ayarlardan değiştirebilirsiniz</value>
+    <value>Belgeler\Hutao klasörü uygulama kaldırıldıktan sonra da kalır. Harici veritabanları yerinde kullanılır.</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>Ortamlar</value>
@@ -6248,27 +6248,45 @@ Normal başlatma Island sürüm desteğiyle sınırlı değildir; Island gelişt
     <value>Klasör seç…</value>
   </data>
   <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
-    <value>Önceki verileri içe aktar</value>
+    <value>Başka bir veritabanı kullan</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
-    <value>Userdata.db kayıtlarını asıl dosyayı değiştirmeden kopyalar. Tekrar oturum açın ve gerçek zamanlı notları yeniden ayarlayın.</value>
+    <value>Önce Userdata.db yedeklenir. Hesaplar, notlar, dilekler ve ayarlar korunur. Uyumlu dosyalar doğrudan açılır, eski şemalar yalnızca gerekirse yükseltilir.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
     <value>Bu geçerli klasör. Önceki klasörü seçin.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
-    <value>Yeniden başlatıldığında geçerli veritabanı Userdata.before-import-*.db olarak yedeklenip birleştirilmeden değiştirilecek. Devam edilsin mi?</value>
+    <value>Bu veritabanıyla yeniden başlatılsın mı? Geçerli dosya birleştirilmeden veya üzerine yazılmadan korunur. Paketteki veritabanları Belgeler\Hutao klasörüne kopyalanır.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
     <value>Klasörde Userdata.db bulunamadı.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
-    <value>Yeniden başlatıldığında içe aktarılacak.</value>
+    <value>Seçilen veritabanı yeniden başlatıldığında açılacak.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
-    <value>İçe aktarılamadı. {0}</value>
+    <value>Veritabanı değiştirilemedi. {0}</value>
+  </data>
+  <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
+    <value>Paket dışında bir klasör seçin. Mevcut veritabanlarının ve günlüklerin üzerine yazılmaz.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
-    <value>Geçerli veritabanı kullanılacak. Sonraki açılışta yeniden denenecek. {0}</value>
+    <value>Veritabanı değiştirilemedi. {0}</value>
+  </data>
+  <data name="DatabaseChoiceTitle" xml:space="preserve">
+    <value>Snap Hutao veritabanını seçin</value>
+  </data>
+  <data name="DatabaseChoiceLast" xml:space="preserve">
+    <value>Son kullanılan</value>
+  </data>
+  <data name="DatabaseChoiceCancel" xml:space="preserve">
+    <value>İptal uygulamayı kapatır. Diğer veritabanları değişmez.</value>
+  </data>
+  <data name="DatabaseChoiceMore" xml:space="preserve">
+    <value>Diğer veritabanları</value>
+  </data>
+  <data name="DatabaseChoiceFirst" xml:space="preserve">
+    <value>İlk sayfa</value>
   </data>
 </root>

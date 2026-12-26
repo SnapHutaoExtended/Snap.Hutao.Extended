@@ -1755,7 +1755,7 @@
     <value>資料資料夾用於儲存所有由使用者操作產生的資料、自定義桌布、後設資料、切換伺服器快取、更新快取等檔案</value>
   </data>
   <data name="ViewGuideStepDataFolderHint" xml:space="preserve">
-    <value>* 預設的資料資料夾會在卸載時一同刪除，稍後可以在設定中修改</value>
+    <value>預設使用「文件\Hutao」，解除安裝後仍保留。既有的持久資料庫繼續在原處使用。</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>環境</value>
@@ -6249,27 +6249,45 @@
     <value>手動選取資料夾…</value>
   </data>
   <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
-    <value>匯入舊版資料</value>
+    <value>使用其他資料庫</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
-    <value>從 Userdata.db 複製記錄，保留原檔。匯入後需重新登入並重新設定即時便箋。</value>
+    <value>先備份 Userdata.db，保留帳號、便箋、祈願與設定。相容的資料庫會直接開啟，舊結構依需要升級。</value>
   </data>
   <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
     <value>這是目前的資料夾，請選擇舊版資料夾。</value>
   </data>
   <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
-    <value>重新啟動後將取代目前的資料庫，記錄不會合併。目前的資料庫將備份為 Userdata.before-import-*.db。要繼續嗎？</value>
+    <value>重新啟動後使用所選資料庫，保留目前資料庫，不合併或覆寫。應用程式套件內的資料庫會轉存到「文件\Hutao」。要繼續嗎？</value>
   </data>
   <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
     <value>此資料夾沒有 Userdata.db。</value>
   </data>
   <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
-    <value>重新啟動後即會匯入。</value>
+    <value>重新啟動後將開啟所選資料庫。</value>
   </data>
   <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
-    <value>匯入失敗。{0}</value>
+    <value>無法切換資料庫。{0}</value>
+  </data>
+  <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
+    <value>請選擇套件以外的資料夾。既有資料庫或日誌不會被覆寫。</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
-    <value>目前仍使用現有資料庫，下次啟動會重新嘗試匯入。{0}</value>
+    <value>無法切換資料庫。{0}</value>
+  </data>
+  <data name="DatabaseChoiceTitle" xml:space="preserve">
+    <value>選擇要繼續使用的胡桃資料庫</value>
+  </data>
+  <data name="DatabaseChoiceLast" xml:space="preserve">
+    <value>上次使用</value>
+  </data>
+  <data name="DatabaseChoiceCancel" xml:space="preserve">
+    <value>取消會結束程式，其他資料庫保持不變。</value>
+  </data>
+  <data name="DatabaseChoiceMore" xml:space="preserve">
+    <value>更多資料庫</value>
+  </data>
+  <data name="DatabaseChoiceFirst" xml:space="preserve">
+    <value>回到第一頁</value>
   </data>
 </root>

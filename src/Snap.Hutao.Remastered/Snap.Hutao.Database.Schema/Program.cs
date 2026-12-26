@@ -76,7 +76,33 @@ internal static class Program
             files[id + ".sql"] = sql;
             catalog.Append($"        new(\"{id}\", \"Hutao.Database.Schema.{id}.sql\", \"{hash}\"),\n");
         }
-        catalog.Append("    ];\n}\n");
+        catalog.Append("    ];\n\n");
+        // Generate a read-only compatibility probe. A compatible file can be used
+        // directly even if an older client no longer has its EF history table.
+        using (Microsoft.Data.Sqlite.SqliteConnection layout = new("Data Source=:memory:;Foreign Keys=False;Pooling=False"))
+        {
+            layout.Open();
+            using Microsoft.Data.Sqlite.SqliteCommand command = layout.CreateCommand();
+            foreach (string id in migrations)
+            {
+                command.CommandText = "PRAGMA foreign_keys=OFF;\n" + files[id + ".sql"];
+                command.ExecuteNonQuery();
+            }
+
+            command.CommandText = """
+                SELECT t.name || '.' || c.name || ':' || c.type || ':' || c.pk || ':' || c."notnull"
+                FROM sqlite_schema t, pragma_table_info(t.name) c
+                WHERE t.type = 'table' AND t.name NOT LIKE 'sqlite_%' AND t.name NOT LIKE '__EFMigrations%'
+                ORDER BY t.name, c.name
+                """;
+            using Microsoft.Data.Sqlite.SqliteDataReader columns = command.ExecuteReader();
+            catalog.Append("    public static readonly string[] RequiredColumns =\n    [\n");
+            while (columns.Read())
+            {
+                catalog.Append($"        \"{columns.GetString(0)}\",\n");
+            }
+            catalog.Append("    ];\n}\n");
+        }
         files["DatabaseMigrations.g.cs"] = catalog.ToString();
 
         if (!check)

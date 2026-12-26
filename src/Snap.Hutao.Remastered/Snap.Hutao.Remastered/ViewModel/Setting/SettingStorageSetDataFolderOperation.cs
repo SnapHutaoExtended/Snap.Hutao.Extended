@@ -3,6 +3,7 @@
 
 using Microsoft.UI.Xaml.Controls;
 using Snap.Hutao.Remastered.Core;
+using Snap.Hutao.Remastered.Core.Database;
 using Snap.Hutao.Remastered.Core.IO;
 using Snap.Hutao.Remastered.Core.Setting;
 using Snap.Hutao.Remastered.Factory.ContentDialog;
@@ -32,6 +33,37 @@ public sealed class SettingStorageSetDataFolderOperation
 
         string oldFolderPath = Path.GetFullPath(HutaoRuntime.DataDirectory);
         newFolderPath = Path.TrimEndingDirectorySeparator(Path.GetFullPath(newFolderPath));
+        if (UserDatabaseStore.Same(oldFolderPath, newFolderPath))
+        {
+            return false;
+        }
+
+        try
+        {
+            if (UserDatabaseStore.Exists(UserDatabaseStore.Database(newFolderPath)))
+            {
+                if (await ContentDialogFactory.CreateForConfirmCancelAsync(SH.ViewGuideImportUserDatabaseHeader,
+                    $"{newFolderPath}\n\n{SH.ViewGuideImportUserDatabaseReplaceConfirmation}").ConfigureAwait(false) is not ContentDialogResult.Primary)
+                {
+                    return false;
+                }
+
+                DatabaseStartup.RequestSwitch(newFolderPath);
+                return true;
+            }
+
+            if (DatabaseStartup.IsPackageFolder(newFolderPath) || UserDatabaseStore.Occupied(newFolderPath))
+            {
+                Messenger.Send(InfoBarMessage.Warning(SH.ViewModelSettingStorageSetDataFolderHasDatabase));
+                return false;
+            }
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            Messenger.Send(InfoBarMessage.Error(error));
+            return false;
+        }
+
         if (UrlPath.IsEqualOrSubdirectory(oldFolderPath, newFolderPath)
             || UrlPath.IsEqualOrSubdirectory(newFolderPath, oldFolderPath))
         {
@@ -86,7 +118,7 @@ public sealed class SettingStorageSetDataFolderOperation
                 await ContentDialogFactory.TaskContext.SwitchToBackgroundAsync();
                 Directory.CreateDirectory(newFolderPath);
                 UserDataTransfer.CopyToDataFolder(oldFolderPath, newFolderPath, replaceExisting, progress);
-                LocalSetting.Set(AppDataPaths.DataDirectorySettingKey, newFolderPath);
+                DatabaseStartup.RequestSwitch(newFolderPath);
             }
         }
         catch (Exception ex)

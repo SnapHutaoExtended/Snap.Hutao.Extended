@@ -1755,7 +1755,7 @@ Espace disponible : {2}</value>
     <value>Le dossier de données stocke toutes les données générées par l'utilisateur, les fonds d'écran personnalisés, les métadonnées, le cache de changement de serveur, le cache de mise à jour, etc.</value>
   </data>
   <data name="ViewGuideStepDataFolderHint" xml:space="preserve">
-    <value>* Le dossier de données par défaut sera supprimé lors de la désinstallation, modifiable ultérieurement dans les paramètres</value>
+    <value>Le dossier Documents\Hutao est conservé après la désinstallation. Les bases externes restent à leur emplacement.</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>Environnement</value>
@@ -6244,27 +6244,45 @@ Le lancement normal n'est pas limité par la prise en charge des versions d'Isla
     <value>Choisir un dossier…</value>
   </data>
   <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
-    <value>Importer les données</value>
+    <value>Utiliser une autre base</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
-    <value>Copiez les données de Userdata.db en conservant l’original. Reconnectez-vous et reconfigurez les notes en temps réel.</value>
+    <value>Une sauvegarde de Userdata.db est créée au préalable. Comptes, notes, vœux et réglages sont conservés. Les bases compatibles sont ouvertes directement. Les anciens schémas sont mis à jour si nécessaire.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
     <value>C’est le dossier actuel. Choisissez le précédent.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
-    <value>Au redémarrage, la base actuelle sera sauvegardée sous Userdata.before-import-*.db puis remplacée sans fusion. Continuer ?</value>
+    <value>Redémarrer avec cette base ? Le fichier actuel est conservé sans fusion ni écrasement. Les bases du paquet sont copiées dans Documents\Hutao.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
     <value>Userdata.db est introuvable dans ce dossier.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
-    <value>Importation au redémarrage.</value>
+    <value>La base choisie sera ouverte au redémarrage.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
-    <value>Échec de l’importation. {0}</value>
+    <value>Impossible de changer de base. {0}</value>
+  </data>
+  <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
+    <value>Choisissez un dossier hors du paquet. Les bases et journaux existants seront conservés.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
-    <value>La base actuelle reste active. Nouvel essai au prochain démarrage. {0}</value>
+    <value>Impossible de changer de base. {0}</value>
+  </data>
+  <data name="DatabaseChoiceTitle" xml:space="preserve">
+    <value>Choisir une base Snap Hutao</value>
+  </data>
+  <data name="DatabaseChoiceLast" xml:space="preserve">
+    <value>Dernière utilisation</value>
+  </data>
+  <data name="DatabaseChoiceCancel" xml:space="preserve">
+    <value>Annuler ferme l’application. Les autres bases restent intactes.</value>
+  </data>
+  <data name="DatabaseChoiceMore" xml:space="preserve">
+    <value>Autres bases</value>
+  </data>
+  <data name="DatabaseChoiceFirst" xml:space="preserve">
+    <value>Première page</value>
   </data>
 </root>

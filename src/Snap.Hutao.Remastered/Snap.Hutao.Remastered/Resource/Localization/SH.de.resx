@@ -1755,7 +1755,7 @@ Verfügbarer Speicherplatz: {2}</value>
     <value>Der Datenordner dient zum Speichern aller durch Benutzeraktionen erzeugten Daten, benutzerdefinierten Hintergrundbilder, Metadaten, Serverwechsel-Cache, Update-Cache usw</value>
   </data>
   <data name="ViewGuideStepDataFolderHint" xml:space="preserve">
-    <value>* Der Standarddatenordner wird bei der Deinstallation gelöscht. Du kannst ihn später in den Einstellungen ändern.</value>
+    <value>Dokumente\Hutao bleibt nach der Deinstallation erhalten. Bestehende externe Datenbanken bleiben an ihrem Speicherort.</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>Umgebungen</value>
@@ -6244,27 +6244,45 @@ Der normale Start ist nicht durch die Island-Versionsunterstützung eingeschrän
     <value>Ordner wählen…</value>
   </data>
   <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
-    <value>Daten importieren</value>
+    <value>Andere Datenbank verwenden</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
-    <value>Einträge aus Userdata.db kopieren. Das Original bleibt erhalten. Danach erneut anmelden und Echtzeitnotizen einrichten.</value>
+    <value>Zuerst wird Userdata.db gesichert. Konten, Notizen, Gebete und Einstellungen bleiben erhalten. Kompatible Dateien öffnen sich direkt, ältere Schemas werden bei Bedarf aktualisiert.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
     <value>Das ist der aktuelle Ordner. Bitte den früheren wählen.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
-    <value>Beim Neustart wird die aktuelle Datenbank als Userdata.before-import-*.db gesichert und ohne Zusammenführung ersetzt. Fortfahren?</value>
+    <value>Nach dem Neustart diese Datenbank verwenden? Die aktuelle Datei bleibt ohne Zusammenführen oder Überschreiben erhalten. Paketdatenbanken werden nach Dokumente\Hutao kopiert.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
     <value>Keine Userdata.db in diesem Ordner gefunden.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
-    <value>Import beim nächsten Start.</value>
+    <value>Nach dem Neustart öffnet sich die gewählte Datenbank.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
-    <value>Import fehlgeschlagen. {0}</value>
+    <value>Wechsel der Datenbank fehlgeschlagen. {0}</value>
+  </data>
+  <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
+    <value>Wähle einen Ordner außerhalb des Pakets. Datenbanken und Journale werden nicht überschrieben.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
-    <value>Die aktuelle Datenbank bleibt aktiv. Neuer Versuch beim nächsten Start. {0}</value>
+    <value>Wechsel der Datenbank fehlgeschlagen. {0}</value>
+  </data>
+  <data name="DatabaseChoiceTitle" xml:space="preserve">
+    <value>Snap-Hutao-Datenbank auswählen</value>
+  </data>
+  <data name="DatabaseChoiceLast" xml:space="preserve">
+    <value>Zuletzt verwendet</value>
+  </data>
+  <data name="DatabaseChoiceCancel" xml:space="preserve">
+    <value>Abbrechen beendet die App. Andere Datenbanken bleiben unverändert.</value>
+  </data>
+  <data name="DatabaseChoiceMore" xml:space="preserve">
+    <value>Weitere Datenbanken</value>
+  </data>
+  <data name="DatabaseChoiceFirst" xml:space="preserve">
+    <value>Erste Seite</value>
   </data>
 </root>

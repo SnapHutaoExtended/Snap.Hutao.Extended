@@ -129,7 +129,7 @@ public sealed partial class GuideViewModel : Abstraction.ViewModel
 
     public bool HasLegacySources => legacySources.Count > 0;
 
-    public List<object?> LegacySourceLabels => [.. legacySources.Select(source => $"{source.Edition} · {source.Folder}"), SH.ViewGuideImportBrowse];
+    public List<object?> LegacySourceLabels => [.. legacySources.Select(source => source.Description.Replace('\n', ' ')), SH.ViewGuideImportBrowse];
 
     [ObservableProperty]
     public partial int LegacySourceIndex { get; set; }
@@ -417,25 +417,16 @@ public sealed partial class GuideViewModel : Abstraction.ViewModel
                 return;
             }
 
-            string confirmation = DatabaseSchema.HasUserDatabase(destination)
-                ? SH.ViewGuideImportUserDatabaseReplaceConfirmation
-                : SH.ViewGuideImportUserDatabaseDescription;
             if (await contentDialogFactory.CreateForConfirmCancelAsync(
                 SH.ViewGuideImportUserDatabaseHeader,
-                $"{source}\n\n{confirmation}").ConfigureAwait(false) is not ContentDialogResult.Primary)
+                $"{source}\n\n{SH.ViewGuideImportUserDatabaseReplaceConfirmation}").ConfigureAwait(false) is not ContentDialogResult.Primary)
             {
                 return;
             }
 
-            ContentDialog dialog = await contentDialogFactory
-                .CreateForIndeterminateProgressAsync(SH.ViewGuideImportUserDatabaseHeader)
-                .ConfigureAwait(false);
-            using (await contentDialogFactory.BlockAsync(dialog).ConfigureAwait(false))
-            {
-                await taskContext.SwitchToBackgroundAsync();
-                DatabaseSchema.StageUserDatabaseImport(source, destination);
-            }
-
+            // The current DbContext remains bound to its original file until
+            // process shutdown. Startup performs the backup and compatibility check.
+            DatabaseStartup.RequestSwitch(source);
             messenger.Send(InfoBarMessage.Success(SH.ViewGuideImportUserDatabaseSuccess));
             await taskContext.SwitchToMainThreadAsync();
             AppInstance.Restart(string.Empty);

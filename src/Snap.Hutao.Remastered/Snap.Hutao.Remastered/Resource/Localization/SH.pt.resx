@@ -1755,7 +1755,7 @@ Espaço disponível: {2}</value>
     <value>A pasta de dados é usada para armazenar todos os dados gerados pelas operações do utilizador, papéis de parede personalizados, metadados, cache de mudança de servidor, cache de atualização e outros arquivos</value>
   </data>
   <data name="ViewGuideStepDataFolderHint" xml:space="preserve">
-    <value>* A pasta de dados padrão será excluída ao desinstalar. Mais tarde, você pode modificar isso nas configurações</value>
+    <value>Documentos\Hutao permanece após a desinstalação. Bancos de dados externos ficam no local original.</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>Ambientes</value>
@@ -6244,27 +6244,45 @@ A inicialização normal não é limitada pelo suporte de versão do Island; a c
     <value>Escolher pasta…</value>
   </data>
   <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
-    <value>Importar dados anteriores</value>
+    <value>Usar outro banco de dados</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
-    <value>Copie os registros de Userdata.db sem alterar o original. Entre novamente e configure as notas em tempo real.</value>
+    <value>Primeiro é criada uma cópia de Userdata.db. Contas, notas, orações e configurações são preservadas. Arquivos compatíveis abrem diretamente. Esquemas antigos são atualizados apenas quando necessário.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
     <value>Esta é a pasta atual. Escolha a anterior.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
-    <value>Ao reiniciar, o banco atual será salvo como Userdata.before-import-*.db e substituído sem mesclar os dados. Continuar?</value>
+    <value>Reiniciar com este banco? O arquivo atual será mantido sem mesclar ou sobrescrever dados. Os bancos do pacote serão copiados para Documentos\Hutao.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
     <value>Userdata.db não encontrado na pasta.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
-    <value>Os dados serão importados ao reiniciar.</value>
+    <value>O banco selecionado abrirá ao reiniciar.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
-    <value>Falha na importação. {0}</value>
+    <value>Não foi possível trocar de banco de dados. {0}</value>
+  </data>
+  <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
+    <value>Escolha uma pasta fora do pacote. Bancos e diários existentes não serão sobrescritos.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
-    <value>O banco atual será usado. Nova tentativa na próxima inicialização. {0}</value>
+    <value>Não foi possível trocar de banco de dados. {0}</value>
+  </data>
+  <data name="DatabaseChoiceTitle" xml:space="preserve">
+    <value>Escolha um banco de dados do Snap Hutao</value>
+  </data>
+  <data name="DatabaseChoiceLast" xml:space="preserve">
+    <value>Último uso</value>
+  </data>
+  <data name="DatabaseChoiceCancel" xml:space="preserve">
+    <value>Cancelar fecha o aplicativo. Os demais bancos não serão alterados.</value>
+  </data>
+  <data name="DatabaseChoiceMore" xml:space="preserve">
+    <value>Mais bancos de dados</value>
+  </data>
+  <data name="DatabaseChoiceFirst" xml:space="preserve">
+    <value>Primeira página</value>
   </data>
 </root>

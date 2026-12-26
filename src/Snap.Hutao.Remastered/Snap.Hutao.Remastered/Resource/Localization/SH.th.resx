@@ -1755,7 +1755,7 @@
     <value>โฟลเดอร์ข้อมูลใช้สำหรับจัดเก็บข้อมูลทั้งหมดที่เกิดจากการดำเนินการของผู้ใช้, วอลเปเปอร์ที่กำหนดเอง, ข้อมูลเมตา, แคชการสลับเซิร์ฟเวอร์, แคชการอัปเดต และไฟล์อื่นๆ</value>
   </data>
   <data name="ViewGuideStepDataFolderHint" xml:space="preserve">
-    <value>* โฟลเดอร์ข้อมูลเริ่มต้นจะถูกลบเมื่อถอนการติดตั้ง สามารถแก้ไขได้ภายหลังในการตั้งค่า</value>
+    <value>โฟลเดอร์เริ่มต้น เอกสาร\Hutao จะยังอยู่หลังถอนการติดตั้ง ฐานข้อมูลภายนอกยังคงใช้จากตำแหน่งเดิม</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>สภาพแวดล้อม</value>
@@ -6244,27 +6244,45 @@
     <value>เลือกโฟลเดอร์…</value>
   </data>
   <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
-    <value>นำเข้าข้อมูลเดิม</value>
+    <value>ใช้ฐานข้อมูลอื่น</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
-    <value>คัดลอกบันทึกจาก Userdata.db โดยเก็บต้นฉบับไว้ โปรดเข้าสู่ระบบและตั้งค่าบันทึกเรียลไทม์อีกครั้ง</value>
+    <value>สำรอง Userdata.db ก่อน โดยเก็บบัญชี บันทึก การอธิษฐาน และการตั้งค่าไว้ เปิดไฟล์ที่เข้ากันได้โดยตรง และอัปเกรดโครงสร้างเก่าเมื่อจำเป็นเท่านั้น</value>
   </data>
   <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
     <value>นี่คือโฟลเดอร์ปัจจุบัน โปรดเลือกโฟลเดอร์เดิม</value>
   </data>
   <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
-    <value>เมื่อเริ่มใหม่ ระบบจะสำรองฐานข้อมูลปัจจุบันเป็น Userdata.before-import-*.db แล้วแทนที่โดยไม่รวมข้อมูล ดำเนินการต่อไหม</value>
+    <value>เริ่มใหม่โดยใช้ฐานข้อมูลนี้หรือไม่ ไฟล์ปัจจุบันจะไม่ถูกผสานหรือเขียนทับ ฐานข้อมูลในแพ็กเกจจะถูกคัดลอกไปยัง เอกสาร\Hutao</value>
   </data>
   <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
     <value>ไม่พบ Userdata.db ในโฟลเดอร์นี้</value>
   </data>
   <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
-    <value>จะนำเข้าเมื่อเริ่มใหม่</value>
+    <value>จะเปิดฐานข้อมูลที่เลือกเมื่อเริ่มใหม่</value>
   </data>
   <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
-    <value>นำเข้าไม่สำเร็จ {0}</value>
+    <value>เปลี่ยนฐานข้อมูลไม่ได้ {0}</value>
+  </data>
+  <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
+    <value>เลือกโฟลเดอร์นอกแพ็กเกจ จะไม่เขียนทับฐานข้อมูลหรือไฟล์บันทึกเดิม</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
-    <value>ใช้ฐานข้อมูลปัจจุบันและลองนำเข้าอีกครั้งเมื่อเปิดครั้งถัดไป {0}</value>
+    <value>เปลี่ยนฐานข้อมูลไม่ได้ {0}</value>
+  </data>
+  <data name="DatabaseChoiceTitle" xml:space="preserve">
+    <value>เลือกฐานข้อมูล Snap Hutao</value>
+  </data>
+  <data name="DatabaseChoiceLast" xml:space="preserve">
+    <value>ใช้ล่าสุด</value>
+  </data>
+  <data name="DatabaseChoiceCancel" xml:space="preserve">
+    <value>กดยกเลิกเพื่อออก ฐานข้อมูลอื่นจะไม่เปลี่ยนแปลง</value>
+  </data>
+  <data name="DatabaseChoiceMore" xml:space="preserve">
+    <value>ฐานข้อมูลเพิ่มเติม</value>
+  </data>
+  <data name="DatabaseChoiceFirst" xml:space="preserve">
+    <value>หน้าแรก</value>
   </data>
 </root>

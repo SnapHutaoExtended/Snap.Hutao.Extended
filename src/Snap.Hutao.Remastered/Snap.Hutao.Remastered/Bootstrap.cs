@@ -3,6 +3,7 @@
 
 using Microsoft.UI.Xaml;
 using Snap.Hutao.Remastered.Core;
+using Snap.Hutao.Remastered.Core.Database;
 using Snap.Hutao.Remastered.Core.LifeCycle;
 using Snap.Hutao.Remastered.Core.LifeCycle.InterProcess;
 using Snap.Hutao.Remastered.Core.LifeCycle.Startup;
@@ -114,7 +115,10 @@ public static partial class Bootstrap
             StartupPreconditions.ConfigureProcessEnvironment();
             StartupPreconditions.WarnIfWindowsVersionUnsupported();
 
-            RunApplication();
+            if (DatabaseStartup.TryInitialize(interactive: true))
+            {
+                RunApplication();
+            }
         }
         finally
         {

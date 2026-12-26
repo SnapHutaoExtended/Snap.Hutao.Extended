@@ -35,6 +35,9 @@ internal static class BackpackMigrationVerification
                 Execute(connectionString, "UPDATE backpack_items SET EquippedAvatarId=NULL WHERE ItemId=100;");
             }
 
+            string dbFile = new SqliteConnectionStringBuilder(connectionString).DataSource;
+            Require(DatabaseSchema.IsCurrent(dbFile, verifyIntegrity: true) == (variant != "released-not-null"),
+                variant + " preflight compatibility detection");
             string items = Items(connectionString);
             string archives = Rows(connectionString, "SELECT * FROM backpack_archives ORDER BY InnerId;");
             string history = Rows(connectionString, "SELECT MigrationId,ProductVersion FROM __EFMigrationsHistory WHERE MigrationId!='" + Repair + "' ORDER BY MigrationId;");

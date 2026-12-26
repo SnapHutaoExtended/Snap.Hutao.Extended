@@ -12,6 +12,7 @@
 		<Compile Include="../Snap.Hutao.Remastered/Migrations/*.cs" Link="Migrations/%(Filename)%(Extension)" />
 		<Compile Include="../Snap.Hutao.Remastered/Core/Database/DatabaseSchema.cs" Link="Production/DatabaseSchema.cs" />
 		<Compile Include="../Snap.Hutao.Remastered/Core/Database/LegacyDataSource.cs" Link="Production/LegacyDataSource.cs" />
+		<Compile Include="../Snap.Hutao.Remastered/Core/Database/UserDatabaseStore.cs" Link="Production/UserDatabaseStore.cs" />
 		<Compile Include="../Snap.Hutao.Remastered/Core/Database/Schema/DatabaseMigrations.g.cs" Link="Production/DatabaseMigrations.g.cs" />
 	</ItemGroup>
 	<ItemGroup>

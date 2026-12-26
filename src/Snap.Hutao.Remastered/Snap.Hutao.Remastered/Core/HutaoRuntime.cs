@@ -4,7 +4,7 @@
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Win32;
 using Microsoft.Windows.AppNotifications;
-using Snap.Hutao.Remastered.Core.ExceptionService;
+using Snap.Hutao.Remastered.Core.Database;
 using Snap.Hutao.Remastered.Core.IO;
 using Snap.Hutao.Remastered.Core.IO.Hashing;
 using Snap.Hutao.Remastered.Core.Setting;
@@ -23,7 +23,7 @@ public static class HutaoRuntime
 
     public static string UserAgent { get; } = $"Snap Hutao/{Version}";
 
-    public static string DataDirectory { get; } = InitializeDataDirectory();
+    public static string DataDirectory => DatabaseStartup.CurrentFolder;
 
     public static string LocalCacheDirectory { get; } = RuntimeEnvironment.IsPackaged
         ? ApplicationData.Current.LocalCacheFolder.Path
@@ -50,8 +50,25 @@ public static class HutaoRuntime
 
     public static bool IsProcessElevated { get; } = LocalSetting.Get(SettingKeys.OverrideElevationRequirement, false) || Environment.IsPrivilegedProcess;
 
-    // Requires main thread
-    public static bool IsAppNotificationEnabled { get; } = AppNotificationManager.Default.Setting is AppNotificationSetting.Enabled or AppNotificationSetting.Unsupported;
+    // Query the optional notification provider only once XAML is ready. WinRT
+    // activation can be temporarily unavailable just after an MSIX upgrade.
+    public static bool IsAppNotificationEnabled { get; private set; }
+
+    internal static void InitializeNotificationSetting()
+    {
+        try
+        {
+            IsAppNotificationEnabled = AppNotificationManager.Default.Setting is AppNotificationSetting.Enabled or AppNotificationSetting.Unsupported;
+        }
+        catch (Exception error) when (IsNotificationUnavailable(error))
+        {
+            IsAppNotificationEnabled = false;
+        }
+    }
+
+    internal static bool IsNotificationUnavailable(Exception error) => error is UnauthorizedAccessException
+        or System.Runtime.InteropServices.COMException or TypeInitializationException or InvalidOperationException
+        or NotSupportedException or FileNotFoundException or TypeLoadException;
 
     public static string? GetDisplayName()
     {
@@ -142,61 +159,6 @@ public static class HutaoRuntime
         string directory = Path.Combine(DataDirectory, "WebView2");
         Directory.CreateDirectory(directory);
         return directory;
-    }
-
-    private static string InitializeDataDirectory()
-    {
-        if (AppDataPaths.ProfileRoot is { } profileRoot)
-        {
-            string directory = LocalSetting.Get(AppDataPaths.DataDirectorySettingKey, profileRoot);
-            Directory.CreateDirectory(directory);
-            return directory;
-        }
-
-        // Delete the previous data folder if it exists
-        try
-        {
-            string previousDirectory = LocalSetting.Get(SettingKeys.PreviousDataDirectoryToDelete, string.Empty);
-            if (!string.IsNullOrEmpty(previousDirectory) && Directory.Exists(previousDirectory))
-            {
-                Directory.SetReadOnly(previousDirectory, false);
-                Directory.Delete(previousDirectory, true);
-            }
-        }
-        finally
-        {
-            LocalSetting.Set(SettingKeys.PreviousDataDirectoryToDelete, string.Empty);
-        }
-
-        // Check if the preferred path is set
-        string currentDirectory = LocalSetting.Get(SettingKeys.DataDirectory, string.Empty);
-
-        if (!string.IsNullOrEmpty(currentDirectory))
-        {
-            Directory.CreateDirectory(currentDirectory);
-            return currentDirectory;
-        }
-
-        // Prefer LocalApplicationData
-        string localApplicationData = RuntimeEnvironment.IsPackaged
-            ? ApplicationData.Current.LocalFolder.Path
-            : Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-
-        string finalFolderName = RuntimeEnvironment.IsPackaged ? "Hutao" : "Snap.Hutao.Extended";
-        string path = Path.GetFullPath(Path.Combine(localApplicationData, finalFolderName));
-        try
-        {
-            Directory.CreateDirectory(path);
-        }
-        catch (Exception ex)
-        {
-            // FileNotFoundException | UnauthorizedAccessException
-            // We don't have enough permission
-            HutaoException.InvalidOperation($"Failed to create data folder: {path}", ex);
-        }
-
-        LocalSetting.Set(SettingKeys.DataDirectory, path);
-        return path;
     }
 
     private static string InitializeDeviceId()

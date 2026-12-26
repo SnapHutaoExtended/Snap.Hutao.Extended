@@ -1755,7 +1755,7 @@
     <value>Папка данных используется для хранения всех данных, созданных в результате действий пользователя, пользовательских фоновых рисунков, метаданных, кэша переключения серверов, кэша обновлений и т. д.</value>
   </data>
   <data name="ViewGuideStepDataFolderHint" xml:space="preserve">
-    <value>* Папка данных по умолчанию будет удалена при удалении программы, позже ее можно будет изменить в настройках</value>
+    <value>Папка Документы\Hutao сохраняется после удаления программы. Внешние базы остаются на месте.</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>Environments</value>
@@ -6250,27 +6250,45 @@
     <value>Выбрать папку…</value>
   </data>
   <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
-    <value>Импортировать данные</value>
+    <value>Использовать другую базу</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
-    <value>Записи будут скопированы из Userdata.db без изменения оригинала. Войдите заново и настройте заметки в реальном времени.</value>
+    <value>Сначала создаётся копия Userdata.db. Аккаунты, заметки, молитвы и настройки сохраняются. Совместимая база открывается сразу, старая схема обновляется при необходимости.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
     <value>Это текущая папка. Выберите прежнюю.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
-    <value>При перезапуске текущая база будет сохранена как Userdata.before-import-*.db и заменена без объединения. Продолжить?</value>
+    <value>Перезапустить программу с выбранной базой? Текущая база сохранится без слияния или перезаписи. База из пакета копируется в Документы\Hutao.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
     <value>В папке нет Userdata.db.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
-    <value>Импорт начнётся при перезапуске.</value>
+    <value>Выбранная база откроется после перезапуска.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
-    <value>Ошибка импорта. {0}</value>
+    <value>Не удалось сменить базу. {0}</value>
+  </data>
+  <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
+    <value>Выберите папку вне пакета. Базы и журналы не будут перезаписаны.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
-    <value>Используется текущая база. Повтор при следующем запуске. {0}</value>
+    <value>Не удалось сменить базу. {0}</value>
+  </data>
+  <data name="DatabaseChoiceTitle" xml:space="preserve">
+    <value>Выберите базу Snap Hutao</value>
+  </data>
+  <data name="DatabaseChoiceLast" xml:space="preserve">
+    <value>Последний выбор</value>
+  </data>
+  <data name="DatabaseChoiceCancel" xml:space="preserve">
+    <value>Отмена закрывает программу. Другие базы останутся без изменений.</value>
+  </data>
+  <data name="DatabaseChoiceMore" xml:space="preserve">
+    <value>Другие базы</value>
+  </data>
+  <data name="DatabaseChoiceFirst" xml:space="preserve">
+    <value>Первая страница</value>
   </data>
 </root>

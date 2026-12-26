@@ -2,6 +2,7 @@
 // Licensed under the MIT license.
 
 using Microsoft.Windows.AppLifecycle;
+using Snap.Hutao.Remastered.Core.Database;
 using Snap.Hutao.Remastered.Service.DailyNote;
 using System.Globalization;
 using System.IO;
@@ -54,6 +55,12 @@ internal static class TileRefreshActivation
             // 刻意不用 using 释放容器：AppNotificationLifeTime.Dispose 会清空用户的全部系统通知。
             // 进程随即退出，资源交给操作系统回收。
             // 类型全限定：命名空间与静态类同名会产生二义。
+            if (!DatabaseStartup.TryInitialize(interactive: false))
+            {
+                WriteResult(resultFileName, 0, "skipped: open the desktop app to select a database first");
+                return;
+            }
+
             ServiceProvider serviceProvider = Core.DependencyInjection.DependencyInjection.Initialize();
             ITileRefreshRunner runner = serviceProvider.GetRequiredService<ITileRefreshRunner>();
 

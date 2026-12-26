@@ -1803,31 +1803,28 @@
     <value>数据文件夹用于存储所有由用户操作产生的数据、自定义壁纸、元数据、切换服务器缓存、更新缓存等文件</value>
   </data>
   <data name="ViewGuideStepDataFolderHint" xml:space="preserve">
-    <value>* 默认的数据文件夹会在卸载时一同删除，稍后可以在设置中修改</value>
+    <value>默认使用“文档\Hutao”，卸载后仍保留。已有持久目录中的数据库继续在原处使用。</value>
   </data>
   <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
-    <value>导入旧版数据</value>
+    <value>使用其他数据库</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
-    <value>从 Userdata.db 复制记录，原文件保持不变。导入后需重新登录并重新绑定实时便笺。</value>
+    <value>先备份 Userdata.db，保留账号、便笺、祈愿和设置。兼容的库直接打开，旧结构按需升级。</value>
   </data>
   <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
     <value>这是当前数据文件夹，请选择旧版目录。</value>
   </data>
   <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
-    <value>重启后将替换当前数据库，不会合并记录。当前数据库将备份为 Userdata.before-import-*.db。继续导入？</value>
+    <value>重启后使用所选数据库。当前数据库会保留，不合并或覆盖。应用包内的库会转存到“文档\Hutao”。是否继续？</value>
   </data>
   <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
     <value>所选文件夹中没有 Userdata.db。</value>
   </data>
   <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
-    <value>已准备好导入，重启后生效。</value>
+    <value>重启后将打开所选数据库。</value>
   </data>
   <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
-    <value>导入失败。{0}</value>
-  </data>
-  <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
-    <value>本次仍使用当前数据库。下次启动将重试导入。{0}</value>
+    <value>无法切换数据库。{0}</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>环境</value>
@@ -2436,7 +2433,7 @@
     <value>选择的文件夹'{0}'不为空，将会覆盖已存在的文件</value>
   </data>
   <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
-    <value>当前文件夹没有可迁移的数据库，所选文件夹已有旧数据库。请在首次启动引导中导入旧版数据。</value>
+    <value>请选择应用包以外的文件夹。已有数据库或日志不会被覆盖。</value>
   </data>
   <data name="ViewModelSettingStorageMigrationProgress" xml:space="preserve">
     <value>正在迁移数据</value>
@@ -6709,5 +6706,23 @@
   </data>
   <data name="ViewGuideImportBrowse" xml:space="preserve">
     <value>手动选择文件夹…</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
+    <value>无法切换数据库。{0}</value>
+  </data>
+  <data name="DatabaseChoiceTitle" xml:space="preserve">
+    <value>选择要继续使用的胡桃数据库</value>
+  </data>
+  <data name="DatabaseChoiceLast" xml:space="preserve">
+    <value>上次使用</value>
+  </data>
+  <data name="DatabaseChoiceCancel" xml:space="preserve">
+    <value>取消将退出，其他数据库保持不变。</value>
+  </data>
+  <data name="DatabaseChoiceMore" xml:space="preserve">
+    <value>更多数据库</value>
+  </data>
+  <data name="DatabaseChoiceFirst" xml:space="preserve">
+    <value>返回第一页</value>
   </data>
 </root>

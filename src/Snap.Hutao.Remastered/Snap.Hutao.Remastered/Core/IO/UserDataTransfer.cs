@@ -32,6 +32,11 @@ internal static class UserDataTransfer
 
     public static void CopyToDataFolder(string sourcePath, string destinationPath, bool replaceExisting, IProgress<(UserDataMigrationStage Stage, double? Percentage)> progress)
     {
+        if (UserDatabaseStore.Occupied(destinationPath))
+        {
+            throw new IOException(SH.ViewModelSettingStorageSetDataFolderHasDatabase);
+        }
+
         progress.Report((UserDataMigrationStage.Compress, null));
         FileSystemInfo[] entries = GetDataEntries(sourcePath);
         if (RuntimeEnvironment.IsUnpackaged
@@ -243,6 +248,15 @@ internal static class UserDataTransfer
                     continue;
                 }
 
+                // Selection and independent libraries belong to this Windows
+                // user. Never copy or replace them as part of moving one library.
+                if (string.Equals(entry.Name, UserDatabaseStore.SelectionFile, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(entry.Name, UserDatabaseStore.LibraryFolder, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(entry.Name, UserDatabaseStore.BackupFolder, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
                 if (entry is DirectoryInfo child)
                 {
                     // Keep temporary files and rollback copies out of new archives.
@@ -278,14 +292,10 @@ internal static class UserDataTransfer
     {
         FileSystemInfo[] entries = new DirectoryInfo(stagingPath).GetFileSystemInfos();
         List<string> targetNames = entries.Select(entry => entry.Name).ToList();
-        if (File.Exists(Path.Combine(stagingPath, DatabaseSchema.UserDatabaseFileName)))
-        {
-            targetNames.Add(DatabaseSchema.UserDatabaseFileName + "-wal");
-            targetNames.Add(DatabaseSchema.UserDatabaseFileName + "-shm");
-            targetNames.Add(DatabaseSchema.UserDatabaseFileName + "-journal");
-            targetNames.Add(DatabaseSchema.PendingUserDatabaseFileName);
-        }
-        else if (DatabaseSchema.HasUserDatabase(destinationPath))
+        // Recheck at publication time. A database may have appeared while the
+        // transfer was running. Never replace it even after a file-conflict prompt.
+        if (UserDatabaseStore.Occupied(destinationPath) ||
+            !File.Exists(Path.Combine(stagingPath, DatabaseSchema.UserDatabaseFileName)))
         {
             throw new IOException(SH.ViewModelSettingStorageSetDataFolderHasDatabase);
         }
@@ -305,6 +315,13 @@ internal static class UserDataTransfer
         {
             foreach (string name in conflicts)
             {
+                string conflict = Path.Combine(destinationPath, name);
+                if (name.StartsWith("Userdata.", StringComparison.OrdinalIgnoreCase)
+                    || (Directory.Exists(conflict) && ContainsDatabase(conflict)))
+                {
+                    throw new IOException(SH.ViewModelSettingStorageSetDataFolderHasDatabase);
+                }
+
                 string source = Path.Combine(destinationPath, name);
                 string destination = Path.Combine(backupPath!, name);
                 MoveEntry(source, destination);
@@ -341,6 +358,17 @@ internal static class UserDataTransfer
 
             throw;
         }
+    }
+
+    private static bool ContainsDatabase(string directory)
+    {
+        EnumerationOptions options = new()
+        {
+            RecurseSubdirectories = true,
+            IgnoreInaccessible = false,
+            AttributesToSkip = FileAttributes.ReparsePoint,
+        };
+        return Directory.EnumerateFiles(directory, "Userdata*.db*", options).Any();
     }
 
     private static void MoveEntry(string sourcePath, string destinationPath)

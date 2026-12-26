@@ -1758,31 +1758,28 @@ Space Available: {2}</value>
     <value>Data folder is used to store the data produced by user, costumed wallpaper, metadata, server switching cache, update cache, etc</value>
   </data>
   <data name="ViewGuideStepDataFolderHint" xml:space="preserve">
-    <value>* The default data folder will be deleted during uninstallation, you can change it in settings later</value>
+    <value>The default Documents\Hutao folder survives uninstall. Existing databases outside app packages stay in place.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
-    <value>Import previous data</value>
+    <value>Use another database</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
-    <value>Copy records from Userdata.db and leave the original untouched. Sign in again and set up Real-Time Notes after importing.</value>
+    <value>Snap.Hutao.Extended backs up Userdata.db first and keeps accounts, notes, wishes and settings. Compatible files open directly. Older schemas are upgraded only when needed.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
     <value>This is the current data folder. Choose the previous one.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
-    <value>Restarting replaces the current database without merging. A backup will be saved as Userdata.before-import-*.db. Continue?</value>
+    <value>Restart to use this database? The current file stays intact. Records are never merged or overwritten. Package databases are copied to Documents\Hutao.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
     <value>No Userdata.db was found in this folder.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
-    <value>Your records will be imported on restart.</value>
+    <value>The selected database will open after restart.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
-    <value>Import failed. {0}</value>
-  </data>
-  <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
-    <value>Using the current database. Import will retry on the next launch. {0}</value>
+    <value>Could not switch databases. {0}</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>Environments</value>
@@ -2355,7 +2352,7 @@ Space Available: {2}</value>
     <value>The selected folder '{0}' is not empty. Existing files will be overwritten.</value>
   </data>
   <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
-    <value>The current folder has no database to move, and the selected folder contains an existing database. Use Import data from an older version in the setup guide.</value>
+    <value>Choose a folder outside the package. Existing databases and journals will not be overwritten.</value>
   </data>
   <data name="ViewModelSettingStorageMigrationProgress" xml:space="preserve">
     <value>Moving data to a new folder</value>
@@ -6324,5 +6321,23 @@ Ordinary launch does not require Island support. Compatibility is checked separa
   </data>
   <data name="ViewGuideImportBrowse" xml:space="preserve">
     <value>Browse for a folder…</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
+    <value>Could not switch databases. {0}</value>
+  </data>
+  <data name="DatabaseChoiceTitle" xml:space="preserve">
+    <value>Choose a Snap Hutao database</value>
+  </data>
+  <data name="DatabaseChoiceLast" xml:space="preserve">
+    <value>Last used</value>
+  </data>
+  <data name="DatabaseChoiceCancel" xml:space="preserve">
+    <value>Cancel to exit. Other databases stay unchanged.</value>
+  </data>
+  <data name="DatabaseChoiceMore" xml:space="preserve">
+    <value>More databases</value>
+  </data>
+  <data name="DatabaseChoiceFirst" xml:space="preserve">
+    <value>First page</value>
   </data>
 </root>

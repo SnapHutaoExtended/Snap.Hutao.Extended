@@ -111,8 +111,15 @@ public sealed partial class App : Application
             {
                 // Register before reading AppInstance activation arguments so the SDK
                 // correctly identifies packaged app-notification activations.
-                AppNotificationManager.Default.NotificationInvoked += activation.NotificationInvoked;
-                AppNotificationManager.Default.Register();
+                try
+                {
+                    AppNotificationManager.Default.NotificationInvoked += activation.NotificationInvoked;
+                    AppNotificationManager.Default.Register();
+                }
+                catch (Exception error) when (HutaoRuntime.IsNotificationUnavailable(error))
+                {
+                    logger.LogWarning(error, "The Windows notification service is unavailable during startup.");
+                }
 
                 try
                 {
@@ -169,6 +176,7 @@ public sealed partial class App : Application
                 }
             }
 
+            HutaoRuntime.InitializeNotificationSetting();
             activationArgs ??= new() { Kind = HutaoActivationKind.Launch, LaunchActivatedArguments = string.Empty };
             activationArgs.IsRedirectTo = false;
 

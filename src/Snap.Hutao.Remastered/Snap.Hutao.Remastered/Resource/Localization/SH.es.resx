@@ -1755,7 +1755,7 @@ Espacio disponible: {2}</value>
     <value>La carpeta de datos se utiliza para almacenar todos los datos generados por las acciones del usuario, fondos de pantalla personalizados, metadatos, caché de cambio de servidor, caché de actualizaciones, etc.</value>
   </data>
   <data name="ViewGuideStepDataFolderHint" xml:space="preserve">
-    <value>* La carpeta de datos predeterminada se eliminará durante la desinstalación; puedes cambiarla en los ajustes más adelante</value>
+    <value>Documentos\Hutao se conserva al desinstalar. Las bases de datos externas se siguen usando en su ubicación actual.</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>Entornos</value>
@@ -6244,27 +6244,45 @@ El inicio normal no está limitado por la compatibilidad de versión de Island; 
     <value>Elegir carpeta…</value>
   </data>
   <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
-    <value>Importar datos anteriores</value>
+    <value>Usar otra base de datos</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
-    <value>Copia los registros de Userdata.db y conserva el original. Vuelve a iniciar sesión y configura las notas en tiempo real.</value>
+    <value>Primero se hace una copia de Userdata.db. Se conservan las cuentas, notas, deseos y ajustes. Los archivos compatibles se abren directamente y los esquemas antiguos solo se actualizan si hace falta.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
     <value>Es la carpeta actual. Elige la anterior.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
-    <value>Al reiniciar se guardará la base actual como Userdata.before-import-*.db y se sustituirá sin combinar los datos. ¿Continuar?</value>
+    <value>¿Reiniciar con esta base de datos? Se conserva el archivo actual sin combinar ni sobrescribir datos. Las bases del paquete se copian a Documentos\Hutao.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
     <value>Falta Userdata.db en esta carpeta.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
-    <value>Se importará al reiniciar.</value>
+    <value>La base seleccionada se abrirá al reiniciar.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
-    <value>Error de importación. {0}</value>
+    <value>No se pudo cambiar la base de datos. {0}</value>
+  </data>
+  <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
+    <value>Elige una carpeta fuera del paquete. No se sobrescribirán bases de datos ni registros.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
-    <value>Se usará la base actual. Se volverá a intentar al iniciar. {0}</value>
+    <value>No se pudo cambiar la base de datos. {0}</value>
+  </data>
+  <data name="DatabaseChoiceTitle" xml:space="preserve">
+    <value>Elige una base de datos de Snap Hutao</value>
+  </data>
+  <data name="DatabaseChoiceLast" xml:space="preserve">
+    <value>Último uso</value>
+  </data>
+  <data name="DatabaseChoiceCancel" xml:space="preserve">
+    <value>Cancelar cierra la aplicación. Las demás bases no cambian.</value>
+  </data>
+  <data name="DatabaseChoiceMore" xml:space="preserve">
+    <value>Más bases de datos</value>
+  </data>
+  <data name="DatabaseChoiceFirst" xml:space="preserve">
+    <value>Primera página</value>
   </data>
 </root>

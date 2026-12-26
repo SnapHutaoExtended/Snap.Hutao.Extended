@@ -45,6 +45,15 @@ internal static class SchemaVerifier
                 {
                     existingSeedId = ReadSeedId(legacy);
                 }
+                string originalFile = new SqliteConnectionStringBuilder(legacy).DataSource;
+                if (!DatabaseSchema.IsCurrent(originalFile, verifyIntegrity: true))
+                {
+                    DatabaseSchema.UpgradeExisting(originalFile);
+                }
+
+                // A legacy build may already have the final layout without the
+                // final repair stamp. The standalone migration runner must still
+                // be idempotent and equivalent to EF for every historical prefix.
                 DatabaseSchema.Upgrade(legacy);
                 if (DescribeSchema(legacy) != expected)
                 {
