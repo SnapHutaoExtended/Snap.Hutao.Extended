@@ -54,7 +54,7 @@ public sealed partial class BackpackRepository : IBackpackRepository
         return this.WithDatabase(context => AppDbQueries.BackpackArchiveByName(context, name));
     }
 
-    public void ReplaceBackpackItemRangeByArchiveId(Guid archiveId, IEnumerable<BackpackItem> items)
+    public void ReplaceBackpackItemRangeByArchiveId(Guid archiveId, IEnumerable<BackpackItem> items, bool retainEquipmentOwners = false)
     {
         List<BackpackItem> itemList = [.. items];
         using SentrySpanScope span = SentrySpanScope.StartOperation("db.replace_backpack", "db");
@@ -66,6 +66,24 @@ public sealed partial class BackpackRepository : IBackpackRepository
 
             using (IDbContextTransaction transaction = appDbContext.Database.BeginTransaction())
             {
+                if (retainEquipmentOwners)
+                {
+                    // Only carry over an unambiguous owner of the same instance in this archive.
+                    // New items stay unknown until a refresh includes equipment ownership.
+                    var owners = AppDbQueries.BackpackItemsByArchive(appDbContext, archiveId)
+                        .Where(static item => item.Guid != 0)
+                        .GroupBy(static item => (item.ItemId, item.Guid))
+                        .Where(static group => group.Count() == 1 && group.First().EquippedAvatarId is > 0)
+                        .ToDictionary(static group => group.Key, static group => group.First().EquippedAvatarId);
+                    foreach (BackpackItem item in itemList)
+                    {
+                        if (item.ArchiveId == archiveId && item.Guid != 0)
+                        {
+                            item.EquippedAvatarId ??= owners.GetValueOrDefault((item.ItemId, item.Guid));
+                        }
+                    }
+                }
+
                 AppDbQueries.DeleteBackpackItemsByArchive(appDbContext, archiveId);
 
                 appDbContext.BackpackItems.AddRange(itemList);

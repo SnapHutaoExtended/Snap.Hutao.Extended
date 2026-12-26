@@ -109,6 +109,23 @@ internal static partial class DatabaseVerification
         transaction.Rollback();
     }
 
+    private static void VerifyBackpackOwnership(BackpackRepository repository, Guid archiveId)
+    {
+        BackpackItem Equipment(uint itemId, ulong guid, uint? owner = null) =>
+            new() { ArchiveId = archiveId, ItemId = itemId, Guid = guid, Count = 1, EquippedAvatarId = owner };
+
+        repository.ReplaceBackpackItemRangeByArchiveId(archiveId,
+            [Equipment(1, 100, 11), Equipment(2, 101, 12), Equipment(3, 102, 0), Equipment(4, 0, 13)]);
+        repository.ReplaceBackpackItemRangeByArchiveId(archiveId,
+            [Equipment(1, 100), Equipment(1, 200), Equipment(5, 101), Equipment(3, 102), Equipment(4, 0)],
+            retainEquipmentOwners: true);
+        var refreshed = repository.GetBackpackItemImmutableArrayByArchiveId(archiveId);
+        Require(refreshed.Length == 5 && refreshed.Single(row => row.Guid == 100).EquippedAvatarId == 11, "Retain previous owner of matching equipment");
+        Require(refreshed.Where(row => row.Guid != 100).All(row => row.EquippedAvatarId is null), "Different, missing or unowned equipment stays unknown");
+        repository.ReplaceBackpackItemRangeByArchiveId(archiveId, [Equipment(1, 100, 0)]);
+        Require(repository.GetBackpackItemImmutableArrayByArchiveId(archiveId).Single().EquippedAvatarId == 0, "A fresh unequipped state replaces the previous owner");
+    }
+
     private static void VerifyRepositories(string connectionString, BackpackArchive archive, GachaArchive gachaArchive, CultivateProject project)
     {
         ServiceCollection services = new();
@@ -128,6 +145,7 @@ internal static partial class DatabaseVerification
         {
             Require(backpack.GetBackpackItemImmutableArrayByArchiveId(archive.InnerId).Single().Count == 5, "Failed replacement rolls back original backpack");
         }
+        VerifyBackpackOwnership(backpack, archive.InnerId);
         Require(cultivation.GetCultivateEntryImmutableArrayIncludingLevelInformationByProjectId(project.InnerId).Single().LevelInformation!.AvatarLevelTo == 90, "Real cultivate Include");
         Require(gacha.GetNewestGachaItemIdByArchiveIdAndQueryType(gachaArchive.InnerId, default) == 123 && gacha.GetNewestGachaItemIdByArchiveIdAndQueryType(Guid.NewGuid(), default) == 0 && gacha.GetOldestGachaItemIdByArchiveId(Guid.NewGuid()) == long.MaxValue, "Gacha missing sentinels");
         BackpackReliquaryScoreConfig config = new() { InnerId = Guid.NewGuid(), Name = "AOT repository config", IsActive = true, CritWeight = 2.5 };

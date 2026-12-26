@@ -158,7 +158,7 @@ public sealed partial class YaeService : IYaeService
                 }
             }
 
-            if (uiif is null)
+            if (uiif is null || uiif.List.IsDefaultOrEmpty)
             {
                 return default;
             }
@@ -267,7 +267,7 @@ public sealed partial class YaeService : IYaeService
                     config = TargetNativeConfiguration.Create(fieldId.NativeConfig, isOversea);
                     YaeDataRequest request = new()
                     {
-                        PacketCmdIds = [config.StoreCmdId, config.AvatarCmdId],
+                        PacketCmdIds = config.GetBackpackCommandIds(),
                         PlayerPropTypes = YaeDataRequest.AllPlayerPropTypes,
                     };
 

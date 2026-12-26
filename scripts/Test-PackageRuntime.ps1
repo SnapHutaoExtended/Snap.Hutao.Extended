@@ -6,6 +6,17 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $publish = (Resolve-Path -LiteralPath $PublishDirectory).Path
+# The standalone exporter and the embedded library use different version numbers.
+# Reject a stale native payload even when the managed assembly was rebuilt.
+$packages = [xml](Get-Content -LiteralPath (Join-Path $PSScriptRoot '../Directory.Packages.props') -Raw)
+$yaeVersion = $packages.SelectSingleNode("//PackageVersion[@Include='Yae.Lib']").Version
+$yaeLibrary = Get-Item -LiteralPath (Join-Path $publish 'YaeAchievementLib.dll')
+$actualVersion = ($yaeLibrary.VersionInfo.ProductVersion -split '\+', 2)[0]
+if (-not $yaeVersion -or $actualVersion -ne $yaeVersion) {
+    throw "Published YaeAchievementLib.dll is $actualVersion, expected Yae.Lib $yaeVersion."
+}
+Write-Output "PASS: published Yae.Lib $actualVersion matches the project."
+
 # A non-default PublishDir must carry the same physical files as the layout in bin.
 $source = Join-Path $PSScriptRoot '../src/Snap.Hutao.Remastered/Snap.Hutao.Remastered'
 foreach ($folder in 'Assets', 'Resource') {

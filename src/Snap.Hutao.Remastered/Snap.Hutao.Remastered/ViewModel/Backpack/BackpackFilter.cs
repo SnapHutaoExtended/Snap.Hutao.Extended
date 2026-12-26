@@ -68,8 +68,8 @@ public static class BackpackFilter
                         ? SH.ViewPageBackpackFilterMarked
                         : SH.ViewPageBackpackFilterUnmarked)),
 
-                SearchTokenKind.BackpackEquippedState => tokens.Contains(
-                    item.Entity.EquippedAvatarId is > 0
+                SearchTokenKind.BackpackEquippedState => item.Entity.EquippedAvatarId is uint owner && tokens.Contains(
+                    owner > 0
                         ? SH.ViewPageBackpackFilterEquipped
                         : SH.ViewPageBackpackFilterUnequipped),
 

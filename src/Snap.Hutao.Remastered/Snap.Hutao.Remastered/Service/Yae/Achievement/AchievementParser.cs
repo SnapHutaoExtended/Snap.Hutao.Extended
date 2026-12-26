@@ -22,6 +22,7 @@ public static class AchievementParser
                 {
                     if (WireFormat.GetTagWireType(tag) is not WireFormat.WireType.LengthDelimited)
                     {
+                        stream.SkipLastField();
                         continue;
                     }
 
@@ -59,6 +60,9 @@ public static class AchievementParser
             }
             catch (InvalidProtocolBufferException)
             {
+                // The inner reader already tolerates the optional reward list. A broken
+                // outer message must never turn its readable prefix into a replacement archive.
+                return default;
             }
 
             if (dataList.Count > 20)

@@ -16,6 +16,17 @@
   <ItemGroup>
     <Compile Include="../Snap.Hutao.Remastered/Core/Graphics/Imaging/MemoryBufferByteAccess.cs" Link="Production/MemoryBufferByteAccess.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Core/LifeCycle/InterProcess/StartupPipeName.cs" Link="Production/StartupPipeName.cs" />
+    <!-- Exercise the actual Yae configuration and parsers without starting a game or loading a native library. -->
+    <Compile Include="../Snap.Hutao.Remastered/Service/Yae/Achievement/*.cs" Link="Production/Yae/%(Filename)%(Extension)" />
+    <Compile Include="../Snap.Hutao.Remastered/Service/Yae/PlayerStore/StoreData.cs" Link="Production/Yae/StoreData.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Service/Yae/PlayerStore/PlayerStoreParser.cs" Link="Production/Yae/PlayerStoreParser.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Core/Protobuf/CodedInputStreamMarshal.cs" Link="Production/Yae/CodedInputStreamMarshal.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Extension/EnumerableExtension.cs" Link="Production/Yae/EnumerableExtension.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Extension/DictionaryExtension.cs" Link="Production/Yae/DictionaryExtension.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Model/Intrinsic/AchievementStatus.cs" Link="Production/Yae/AchievementStatus.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Model/Entity/BackpackItem.cs" Link="Production/Yae/BackpackItem.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Model/InterChange/Achievement/UIAF.cs" Link="Production/Yae/UIAF.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Model/InterChange/Achievement/UIAFItem.cs" Link="Production/Yae/UIAFItem.cs" />
     <Compile Include="../Snap.Hutao.Remastered/UI/Xaml/ItemsSourceHelper.cs" Link="Production/ItemsSourceHelper.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Web/Hoyolab/Takumi/GameRecord/WorldExploration.cs" Link="Production/Http/WorldExploration.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Web/Hoyolab/Takumi/GameRecord/WorldExplorationType.cs" Link="Production/Http/WorldExplorationType.cs" />

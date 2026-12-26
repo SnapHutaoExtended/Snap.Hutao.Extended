@@ -13,7 +13,7 @@ public interface IBackpackService
 {
     ValueTask<IAdvancedDbCollectionView<BackpackArchive>> GetArchiveCollectionAsync();
 
-    bool RefreshByEmbeddedYae(BackpackArchive archive, PlayerStoreResult storeResult);
+    BackpackRefreshResult RefreshByEmbeddedYae(BackpackArchive archive, PlayerStoreResult storeResult);
 
     void RemoveArchive(BackpackArchive archive);
 

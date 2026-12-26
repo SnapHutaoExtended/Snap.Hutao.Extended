@@ -41,7 +41,7 @@ public static class PlayerStoreParser
 
         // A real bag always has entries, so an empty result means the packet layout changed and
         // nothing matched, not that the player owns nothing.
-        if (items.Count is 0)
+        if (items.Count is 0 || items.Any(static item => item.ItemId == 0))
         {
             return false;
         }
@@ -51,13 +51,16 @@ public static class PlayerStoreParser
         {
             if (ConvertToBackpackItem(item, archiveId) is { } backpackItem)
             {
-                backpackItem.EquippedAvatarId = equippedItemOwners.GetValueOrDefault(backpackItem.Guid);
+                // Zero means explicitly unequipped. A missing avatar response cannot establish that.
+                backpackItem.EquippedAvatarId = equippedItemOwners.IsEmpty || backpackItem.Guid == 0
+                    ? null
+                    : equippedItemOwners.GetValueOrDefault(backpackItem.Guid);
                 builder.Add(backpackItem);
             }
         }
 
         backpackItems = builder.ToImmutable();
-        return true;
+        return !backpackItems.IsEmpty;
     }
 
     private static bool TryParseItems(ByteString bytes, [NotNullWhen(true)] out List<Item>? items)

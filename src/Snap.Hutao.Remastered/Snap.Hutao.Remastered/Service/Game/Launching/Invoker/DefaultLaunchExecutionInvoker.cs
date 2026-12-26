@@ -16,6 +16,7 @@ public sealed class DefaultLaunchExecutionInvoker : AbstractLaunchExecutionInvok
             new LaunchExecutionGameResourceHandler(convertOnly: false),
             new LaunchExecutionGameIdentityHandler(),
             new LaunchExecutionWindowsHDRHandler(),
+            new LaunchExecutionContentDeliveryHandler(),
             new LaunchExecutionGameProcessStartHandler(),
             new LaunchExecutionGameIslandHandler(resume: false),
             new LaunchExecutionOverlayHandler(),

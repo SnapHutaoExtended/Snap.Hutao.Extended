@@ -11,8 +11,9 @@ public sealed class NativeConfiguration
     [JsonPropertyName("achievementCmdId")]
     public required uint AchievementCmdId { get; init; }
 
+    // The shared configuration may only support achievements and inventory.
     [JsonPropertyName("avatarCmdId")]
-    public required uint AvatarCmdId { get; init; }
+    public uint? AvatarCmdId { get; init; }
 
     [JsonPropertyName("methodRva")]
     public required MethodRvaWrapper MethodRva { get; init; }

@@ -44,19 +44,18 @@ public sealed partial class BackpackService : IBackpackService
         return archive;
     }
 
-    public bool RefreshByEmbeddedYae(BackpackArchive archive, PlayerStoreResult storeResult)
+    public BackpackRefreshResult RefreshByEmbeddedYae(BackpackArchive archive, PlayerStoreResult storeResult)
     {
         using SentrySpanScope span = SentrySpanScope.StartOperation("backpack.refresh", "backpack");
-        ArgumentNullException.ThrowIfNull(storeResult.StoreBytes);
 
         ImmutableDictionary<ulong, uint> equippedItemOwners = storeResult.AvatarDataBytes is { } avatarDataBytes
             ? AvatarDataParser.ParseEquippedItemOwners(avatarDataBytes)
             : ImmutableDictionary<ulong, uint>.Empty;
 
-        if (!PlayerStoreParser.TryParseToBackpackItems(storeResult.StoreBytes, archive.InnerId, equippedItemOwners, out ImmutableArray<BackpackItem> items))
+        if (storeResult.StoreBytes is null || !PlayerStoreParser.TryParseToBackpackItems(storeResult.StoreBytes, archive.InnerId, equippedItemOwners, out ImmutableArray<BackpackItem> items))
         {
             span.SetData("backpack.parse_failed", true);
-            return false;
+            return BackpackRefreshResult.Failed;
         }
 
         // Add virtual currency items from player properties
@@ -64,9 +63,9 @@ public sealed partial class BackpackService : IBackpackService
 
         ImmutableArray<BackpackItem> allItems = [.. items, .. virtualItems];
         span.SetData("backpack.items", allItems.Length);
-        backpackRepository.ReplaceBackpackItemRangeByArchiveId(archive.InnerId, allItems);
+        backpackRepository.ReplaceBackpackItemRangeByArchiveId(archive.InnerId, allItems, retainEquipmentOwners: equippedItemOwners.IsEmpty);
 
-        return true;
+        return equippedItemOwners.IsEmpty ? BackpackRefreshResult.ItemsOnly : BackpackRefreshResult.ItemsAndOwners;
     }
 
     public void RemoveArchive(BackpackArchive archive)

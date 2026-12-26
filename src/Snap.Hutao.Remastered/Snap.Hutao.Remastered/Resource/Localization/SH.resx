@@ -2660,6 +2660,9 @@
   <data name="ViewPageBackpackRefreshSuccess" xml:space="preserve">
     <value>背包物品同步成功</value>
   </data>
+  <data name="ViewPageBackpackRefreshItemsOnly" xml:space="preserve">
+    <value>背包物品已同步。本次未获取装备角色，已有的装备角色记录沿用上次结果，新装备的归属未知。</value>
+  </data>
   <data name="ViewPageBackpackRefreshWarning" xml:space="preserve">
     <value>背包物品同步失败</value>
   </data>

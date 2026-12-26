@@ -1,6 +1,8 @@
 // Copyright (c) DGP Studio. All rights reserved.
 // Licensed under the MIT license.
 
+using System.Collections.Immutable;
+
 namespace Snap.Hutao.Remastered.Service.Yae.Achievement;
 
 public sealed class TargetNativeConfiguration
@@ -9,7 +11,7 @@ public sealed class TargetNativeConfiguration
 
     public required uint AchievementCmdId { get; init; }
 
-    public required uint AvatarCmdId { get; init; }
+    public uint? AvatarCmdId { get; init; }
 
     public required uint DoCmd { get; init; }
 
@@ -31,6 +33,11 @@ public sealed class TargetNativeConfiguration
 
     public required uint Decompress { get; init; }
 
+    public ImmutableArray<uint> GetBackpackCommandIds()
+    {
+        return AvatarCmdId is uint avatar ? [StoreCmdId, avatar] : [StoreCmdId];
+    }
+
     public static TargetNativeConfiguration Create(NativeConfiguration config, bool isOversea)
     {
         MethodRva methodRva = isOversea ? config.MethodRva.Oversea : config.MethodRva.Chinese;
@@ -39,7 +46,9 @@ public sealed class TargetNativeConfiguration
         {
             StoreCmdId = config.StoreCmdId,
             AchievementCmdId = config.AchievementCmdId,
-            AvatarCmdId = config.AvatarCmdId,
+            AvatarCmdId = config.AvatarCmdId is > 0 && config.AvatarCmdId != config.StoreCmdId && config.AvatarCmdId != config.AchievementCmdId
+                ? config.AvatarCmdId
+                : null,
 
             // Method RVAs
             DoCmd = methodRva.DoCmd,

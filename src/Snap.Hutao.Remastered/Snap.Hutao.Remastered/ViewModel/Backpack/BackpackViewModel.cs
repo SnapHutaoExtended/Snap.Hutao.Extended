@@ -276,14 +276,14 @@ public sealed partial class BackpackViewModel : Abstraction.ViewModel
             return;
         }
 
-        if (scopeContext.BackpackService.RefreshByEmbeddedYae(archive, storeResult))
+        BackpackRefreshResult result = scopeContext.BackpackService.RefreshByEmbeddedYae(archive, storeResult);
+        InfoBarMessage message = result switch
         {
-            scopeContext.Messenger.Send(InfoBarMessage.Success(SH.ViewPageBackpackRefreshSuccess));
-        }
-        else
-        {
-            scopeContext.Messenger.Send(InfoBarMessage.Warning(SH.ViewPageBackpackRefreshWarning));
-        }
+            BackpackRefreshResult.ItemsAndOwners => InfoBarMessage.Success(SH.ViewPageBackpackRefreshSuccess),
+            BackpackRefreshResult.ItemsOnly => InfoBarMessage.Warning(SH.ViewPageBackpackRefreshItemsOnly),
+            _ => InfoBarMessage.Warning(SH.ViewPageBackpackRefreshWarning),
+        };
+        scopeContext.Messenger.Send(message);
 
         await UpdateItemsAsync(archive, itemsTokenProvider.GetNewToken()).ConfigureAwait(false);
     }

@@ -26,6 +26,15 @@ public sealed class LaunchExecutionYaeNamedPipeHandler : AbstractLaunchExecution
         this.request = request;
     }
 
+    public override ValueTask BeforeAsync(BeforeLaunchExecutionContext context)
+    {
+        // Report unmet prerequisites before creating a game process. The
+        // execution-time checks still protect against settings changing mid-launch.
+        HutaoException.NotSupportedIf(!HutaoRuntime.IsProcessElevated, SH.ServiceGameLaunchingHandlerEmbeddedYaeClientNotElevated);
+        HutaoException.NotSupportedIf(!context.LaunchOptions.IsIslandEnabled.Value, SH.ServiceGameLaunchingHandlerEmbeddedYaeIslandNotEnabled);
+        return ValueTask.CompletedTask;
+    }
+
     public override async ValueTask ExecuteAsync(LaunchExecutionContext context)
     {
         if (!HutaoRuntime.IsProcessElevated)
