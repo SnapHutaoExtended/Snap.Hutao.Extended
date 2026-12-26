@@ -2,6 +2,7 @@
 // Licensed under the MIT license.
 
 using Snap.Hutao.Remastered.Core.ExceptionService;
+using Snap.Hutao.Remastered.Web.Request.Builder;
 using System.Net.Http;
 using System.Runtime.ExceptionServices;
 
