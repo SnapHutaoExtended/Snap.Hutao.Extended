@@ -148,6 +148,22 @@
             </wl:LiquidGlassButton>
         </Grid>
 
-        <shuxc:Loading IsLoading="{x:Bind DataContext.IsInitialized, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}" Style="{ThemeResource DefaultLoadingCardStyle}"/>
+        <Grid Visibility="{x:Bind DataContext.NeedsGamePath, Converter={StaticResource BoolToVisibilityRevertConverter}, Mode=OneWay}">
+            <shuxc:Loading IsLoading="{x:Bind DataContext.IsInitialized, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}" Style="{ThemeResource DefaultLoadingCardStyle}"/>
+        </Grid>
+        <StackPanel
+            Margin="14,8"
+            VerticalAlignment="Center"
+            Spacing="4"
+            Visibility="{x:Bind DataContext.NeedsGamePath, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
+            <Image Width="72" Height="72" Source="ms-appx:///Resource/Navigation/LaunchGame.png"/>
+            <TextBlock HorizontalAlignment="Center" Text="{shuxm:ResourceString Name=ViewLaunchGameHeader}"/>
+            <TextBlock
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Text="{shuxm:ResourceString Name=ViewPageLaunchGameSelectGamePath}"
+                TextAlignment="Center"
+                TextWrapping="Wrap"/>
+        </StackPanel>
     </Grid>
 </shuxcth:MaterialCardButton>

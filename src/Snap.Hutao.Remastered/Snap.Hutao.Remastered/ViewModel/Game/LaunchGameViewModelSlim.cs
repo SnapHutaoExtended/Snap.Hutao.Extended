@@ -45,6 +45,9 @@ public sealed partial class LaunchGameViewModelSlim : Abstraction.ViewModelSlim<
     public LaunchSchemeFilteredGameAccountsView CurrentSchemeFilteredGameAccountsView { get => field ??= new(Property.Create(false), gameService, taskContext, messenger); }
 
     [ObservableProperty]
+    public partial bool NeedsGamePath { get; set; }
+
+    [ObservableProperty]
     public partial UserGameRole? CurrentUserGameRole { get; set; }
 
     LaunchScheme? IViewModelSupportLaunchExecution.TargetScheme { get => CurrentSchemeFilteredGameAccountsView.Scheme; }
@@ -88,10 +91,12 @@ public sealed partial class LaunchGameViewModelSlim : Abstraction.ViewModelSlim<
         if (Shared.GetCurrentLaunchSchemeFromConfigurationFile() is not { } scheme)
         {
             // The scheme is null, user must go to LaunchGamePage to select a proper game path.
-            // And even try to fix the configuration file.
+            IsInitialized = false;
+            NeedsGamePath = true;
             return;
         }
 
+        NeedsGamePath = false;
         await CurrentSchemeFilteredGameAccountsView.SetAsync(scheme).ConfigureAwait(true);
         Shared.ResumeLaunchExecutionAsync(this).SafeForget();
 

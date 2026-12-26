@@ -44,6 +44,9 @@ public sealed partial class SignInViewModel : Abstraction.ViewModelSlim, IRecipi
     public partial string? TotalSignInDaysHint { get; set; }
 
     [ObservableProperty]
+    public partial bool NeedsGameRole { get; set; }
+
+    [ObservableProperty]
     public partial string? CurrentUid { get; set; }
 
     [ObservableProperty]
@@ -68,14 +71,12 @@ public sealed partial class SignInViewModel : Abstraction.ViewModelSlim, IRecipi
 
         if (message.UserAndUid is { } userAndUid)
         {
+            NeedsGameRole = false;
             UpdateSignInInfoAsync(userAndUid).SafeForget();
         }
         else
         {
-            Awards = default;
-            CurrentUid = default;
-            TotalSignInDaysHint = default;
-            IsTodaySigned = false;
+            ShowAccountPrompt();
         }
     }
 
@@ -86,17 +87,27 @@ public sealed partial class SignInViewModel : Abstraction.ViewModelSlim, IRecipi
 
     protected override async Task LoadAsync()
     {
-        if (await userService.GetCurrentUserAndUidAsync().ConfigureAwait(false) is { } userAndUid)
+        UserAndUid? current = await userService.GetCurrentUserAndUidAsync().ConfigureAwait(false);
+        await taskContext.SwitchToMainThreadAsync();
+        if (current is { } userAndUid)
         {
+            NeedsGameRole = false;
             await UpdateSignInInfoAsync(userAndUid).ConfigureAwait(false);
         }
         else
         {
-            Awards = default;
-            CurrentUid = default;
-            TotalSignInDaysHint = default;
-            IsTodaySigned = false;
+            ShowAccountPrompt();
         }
+    }
+
+    private void ShowAccountPrompt()
+    {
+        Awards = default;
+        CurrentUid = default;
+        TotalSignInDaysHint = default;
+        IsTodaySigned = false;
+        IsInitialized = false;
+        NeedsGameRole = true;
     }
 
     private static void InitializeClaimedAwards(ImmutableArray<AwardView> awards, int totalSignDay)
