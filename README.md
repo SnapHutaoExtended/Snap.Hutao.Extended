@@ -1,8 +1,8 @@
-# Snap.Hutao.Extended
+# 胡桃延续版 · Snap Hutao Extended
 
-<img src="src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Assets/InAppLogo.png" alt="Snap.Hutao.Extended" width="120" />
+<img src="src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Assets/InAppLogo.png" alt="胡桃延续版" width="120" />
 
-由 [SnapHutaoExtended](https://github.com/SnapHutaoExtended) 独立维护的 Windows x64 胡桃工具箱，基于 [Snap Hutao Remastered](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered) 和 [Snap Hutao](https://github.com/DGP-Studio/Snap.Hutao)。保留原项目的 MIT 许可、贡献者署名及胡桃主题。
+**胡桃非官方延续版**（Snap Hutao Unofficial Extended，简称 HutaoUE）是由 [SnapHutaoExtended](https://github.com/SnapHutaoExtended) 独立维护的 Windows x64 胡桃工具箱，基于 [Snap Hutao Remastered](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered) 和 [Snap Hutao](https://github.com/DGP-Studio/Snap.Hutao)。保留原项目的 MIT 许可、贡献者署名及胡桃主题。
 
 [下载安装器](https://docs.hutao.dakang233.com/download) · [GitHub 备用下载](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Static/releases/latest) · [使用文档](https://docs.hutao.dakang233.com/) · [云服务](https://hutao.dakang233.com/) · [问题反馈](https://docs.hutao.dakang233.com/statements/bug-report.html)
 
@@ -10,7 +10,11 @@
 
 1. 启动 `Snap.Hutao.Extended.Deployment`。发布者为 `SnapHutaoExtended`，签名链依次经过 Dakang233 Code Signing Issuing CA 01 和 Dakang233 Root CA。
 2. 仅在信任该私有 CA 时确认。安装器会把根证书和中间证书安装到本机证书存储，信任对整台电脑生效。可对照[安装说明](https://docs.hutao.dakang233.com/zh/quick-start)核验根证书 SHA-256。
-3. 在设置中检查更新，或重新运行安装器。此发行版有独立的 [App Installer 清单](https://static-hutao.dakang233.com/_assets/Snap.Hutao.Extended.appinstaller)、`snap-hutao-extended.exe` 别名和 `snap-hutao-extended://` 协议。卸载时请在 Windows 的已安装应用中选中 Snap.Hutao.Extended。
+3. 在设置中检查更新，或重新运行安装器。此发行版有独立的 [App Installer 清单](https://static-hutao.dakang233.com/_assets/Snap.Hutao.Extended.appinstaller)、`snap-hutao-extended.exe` 别名和 `snap-hutao-extended://` 协议。卸载时请在 Windows 的已安装应用中选中「胡桃延续版」或「Snap Hutao Extended」。
+
+## 开发资源
+
+Debug 版可以从可信局域网读取预先校验的安装包、元数据、首启 ZIP 和图片。按[安装器仓库的镜像说明](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Deployment/blob/main/deploy/cdn/README.md)启动服务，再运行客户端。Release 构建不包含此功能，继续使用公网 R2 与 GitHub。
 
 ## 数据库与卸载
 

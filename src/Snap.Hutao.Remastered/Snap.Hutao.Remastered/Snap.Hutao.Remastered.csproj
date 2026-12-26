@@ -59,6 +59,10 @@
     <AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
   </PropertyGroup>
 
+  <ItemGroup Condition="'$(Configuration)' != 'Debug'">
+    <Compile Remove="Web\DevelopmentAssetHandler.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <Compile Remove="App.PluginXaml.MetadataProvider.cs" />
     <UpToDateCheckInput Include="App.PluginXaml.MetadataProvider.cs" />

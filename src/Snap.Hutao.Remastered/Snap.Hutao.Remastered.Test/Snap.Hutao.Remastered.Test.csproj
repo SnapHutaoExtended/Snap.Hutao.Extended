@@ -123,6 +123,7 @@
     <Compile Include="../Snap.Hutao.Remastered/Service/User/IProfilePictureService.cs" Link="Production/IProfilePictureService.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Model/Entity/Extension/UserExtension.cs" Link="Production/UserExtension.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Service/Git/RepositoryCatalogRequest.cs" Link="Production/RepositoryCatalogRequest.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Web/DevelopmentAssetHandler.cs" Link="Production/DevelopmentAssetHandler.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Web/PublicContent.cs" Link="Production/PublicContent.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Web/ResumableDownload.cs" Link="Production/ResumableDownload.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Web/Endpoint/Hutao/IInfrastructureRootAccess.cs" Link="Production/IInfrastructureRootAccess.cs" />

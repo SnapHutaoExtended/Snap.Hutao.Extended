@@ -30,6 +30,9 @@ public static partial class ServiceCollectionExtension
             services
                 .ConfigureHttpClientDefaults(clientBuilder =>
                 {
+#if DEBUG
+                    clientBuilder.AddHttpMessageHandler(() => new Snap.Hutao.Extended.Net.DevelopmentAssetHandler());
+#endif
                     clientBuilder
                         .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler())
                         .ConfigurePrimaryHttpMessageHandler((handler, provider) =>
