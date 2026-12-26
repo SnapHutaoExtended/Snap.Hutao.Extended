@@ -118,22 +118,25 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AppDevNameAndVersion" xml:space="preserve">
-    <value>Snap.Furina Dev · {0}</value>
+    <value>Snap.Hutao.Extended Dev · {0}</value>
   </data>
   <data name="AppElevatedDevNameAndVersion" xml:space="preserve">
-    <value>Snap.Furina Dev · {0}</value>
+    <value>Snap.Hutao.Extended Dev · {0}</value>
   </data>
   <data name="AppElevatedNameAndVersion" xml:space="preserve">
-    <value>Snap.Furina · {0}</value>
+    <value>Snap.Hutao.Extended · {0}</value>
   </data>
   <data name="AppName" xml:space="preserve">
-    <value>Snap.Furina</value>
+    <value>Snap.Hutao.Extended</value>
   </data>
   <data name="AppDevName" xml:space="preserve">
-    <value>Snap.Furina Dev</value>
+    <value>Snap.Hutao.Extended Dev</value>
   </data>
   <data name="AppNameAndVersion" xml:space="preserve">
-    <value>Snap.Furina · {0}</value>
+    <value>Snap.Hutao.Extended · {0}</value>
+  </data>
+  <data name="ViewPageSettingEditionDescription" xml:space="preserve">
+    <value>Bản phân phối dựa trên Snap Hutao Remastered, do SnapHutaoExtended duy trì và tự vận hành máy chủ.</value>
   </data>
   <data name="ContentDialogCancelCloseButtonText" xml:space="preserve">
     <value>Hủy bỏ</value>
@@ -193,19 +196,19 @@
     <value>Khởi chạy trò chơi</value>
   </data>
   <data name="CoreWindowingNotifyIconPromotedHint" xml:space="preserve">
-    <value>Snap Hutao đang chạy ẩn</value>
+    <value>Snap.Hutao.Extended đang chạy ẩn</value>
   </data>
   <data name="CoreWindowingNotifyIconViewLabel" xml:space="preserve">
     <value>Cửa sổ</value>
   </data>
   <data name="GuideWindowTitle" xml:space="preserve">
-    <value>Chào mừng bạn đến với Snap Hutao</value>
+    <value>Chào mừng bạn đến với Snap.Hutao.Extended</value>
   </data>
   <data name="ViewGuideStepAgreementCopyInstruction" xml:space="preserve">
     <value>Hãy chép lại văn bản bên dưới</value>
   </data>
   <data name="ViewGuideStepAgreementDownStream" xml:space="preserve">
-    <value>và không liên kết với DGP Studio hoặc tác giả gốc</value>
+    <value>Tôi hiểu Snap.Hutao.Extended là phiên bản độc lập, không liên kết với DGP Studio hay nhóm Remastered.</value>
   </data>
   <data name="MetadataSpecialNameMetaAvatarSexProInfoPronounBoyGirlD" xml:space="preserve">
     <value>&lt;color=#1E90FF&gt;Hoàng tử&lt;/color&gt;/&lt;color=#FFB6C1&gt;Công chúa&lt;/color&gt;</value>
@@ -612,7 +615,7 @@
     <value>Đã xóa {1} bản ghi cầu nguyện của UID: {0}</value>
   </data>
   <data name="ServerGachaLogServiceInsufficientRecordSlot" xml:space="preserve">
-    <value>Đã đạt đến số lượng lịch sử cầu nguyện tối đa cho phép trên Snap Hutao Cloud</value>
+    <value>Đã đạt đến số lượng lịch sử cầu nguyện tối đa cho phép trên Snap.Hutao.Extended Cloud</value>
   </data>
   <data name="ServerGachaLogServiceInsufficientTime" xml:space="preserve">
     <value>Chưa mở dịch vụ tải lên lịch sử cầu nguyện hoặc đã hết hạn</value>
@@ -630,7 +633,7 @@
     <value>ID thiết bị không thể để trống</value>
   </data>
   <data name="ServerPassportLoginRequired" xml:space="preserve">
-    <value>Vui lòng đăng nhập hoặc đăng ký tài khoản Snap Hutao trước</value>
+    <value>Vui lòng đăng nhập hoặc đăng ký tài khoản Snap.Hutao.Extended trước</value>
   </data>
   <data name="ServerPassportLoginSucceed" xml:space="preserve">
     <value>Đăng nhập thành công</value>
@@ -729,7 +732,7 @@
     <value>Tải lên bản ghi La Hoàn Thâm Cảnh thành công, nhận được ưu đãi thời gian sử dụng dịch vụ tải lên lịch sử cầu nguyện</value>
   </data>
   <data name="ServerRecordUploadSuccessButNoPassport" xml:space="preserve">
-    <value>Tải lên bản ghi La Hoàn Thâm Cảnh thành công, nhưng chưa đăng nhập Snap Hutao Passport, không thể nhận ưu đãi thời gian sử dụng dịch vụ tải lên lịch sử cầu nguyện</value>
+    <value>Tải lên bản ghi La Hoàn Thâm Cảnh thành công, nhưng chưa đăng nhập Snap.Hutao.Extended Passport, không thể nhận ưu đãi thời gian sử dụng dịch vụ tải lên lịch sử cầu nguyện</value>
   </data>
   <data name="ServerRecordUploadSuccessButNoSuchUser" xml:space="preserve">
     <value>Tải lên bản ghi La Hoàn Thâm Cảnh thành công, nhưng không tìm thấy người dùng, không thể nhận ưu đãi thời gian sử dụng dịch vụ tải lên lịch sử cầu nguyện</value>
@@ -906,7 +909,7 @@
     <value>Không có ảnh nền</value>
   </data>
   <data name="ServiceCloseButtonBehaviorTypeExit" xml:space="preserve">
-    <value>Thoát Snap Hutao</value>
+    <value>Thoát Snap.Hutao.Extended</value>
   </data>
   <data name="ServiceCloseButtonBehaviorTypeMinimize" xml:space="preserve">
     <value>Thu nhỏ vào biểu tượng khu vực thông báo</value>
@@ -1006,7 +1009,7 @@
     <value>Làm mới SToken không hỗ trợ tài khoản HoYoLab</value>
   </data>
   <data name="ServiceGachaLogUrlProviderUrlLanguageNotMatchCurrentLocale" xml:space="preserve">
-    <value>Ngôn ngữ của URL: {0} không khớp với ngôn ngữ của Snap Hutao: {1}, vui lòng thử lại sau khi chuyển ngôn ngữ của ứng dụng trùng với ngôn ngữ URL</value>
+    <value>Ngôn ngữ của URL: {0} không khớp với ngôn ngữ của Snap.Hutao.Extended: {1}, vui lòng thử lại sau khi chuyển ngôn ngữ của ứng dụng trùng với ngôn ngữ URL</value>
   </data>
   <data name="ServiceGachaStatisticsFactoryItemIdInvalid" xml:space="preserve">
     <value>id vật phẩm không được hỗ trợ: {0}</value>
@@ -1078,7 +1081,7 @@
     <value>Máy chủ mục tiêu khớp với tài nguyên trò chơi hiện tại, không cần chuyển đổi</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeClientNotElevated" xml:space="preserve">
-    <value>Trước khi sử dụng Embedded Yae, Snap Hutao cần được chạy với quyền quản trị viên</value>
+    <value>Trước khi sử dụng Embedded Yae, Snap.Hutao.Extended cần được chạy với quyền quản trị viên</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeErrorSystemIntegrityPolicyViolation" xml:space="preserve">
     <value>Tiêm thất bại, có thể do Windows Defender ứng dụng và kiểm soát trình duyệt &gt; chính sách kiểm soát ứng dụng thông minh đã chặn thao tác, vui lòng thử tắt.</value>
@@ -1191,7 +1194,7 @@ Dung lượng còn trống: {2}</value>
     <value>Phân tích tệp xác thực siêu dữ liệu thất bại</value>
   </data>
   <data name="ServiceMetadataVersionNotSupported" xml:space="preserve">
-    <value>Phiên bản Snap Hutao của bạn đã quá cũ, vui lòng cập nhật càng sớm càng tốt</value>
+    <value>Phiên bản Snap.Hutao.Extended của bạn đã quá cũ, vui lòng cập nhật càng sớm càng tốt</value>
   </data>
   <data name="ServicePackageAdvancedExecuteOperationCanceledTitle" xml:space="preserve">
     <value>Thao tác tài nguyên trò chơi đã bị hủy</value>
@@ -1410,7 +1413,7 @@ Dung lượng còn trống: {2}</value>
     <value>Bạn có thể thay đổi hành vi này sau trong cài đặt</value>
   </data>
   <data name="ViewDialogCloseButtonBehaviorSetDialogHint" xml:space="preserve">
-    <value>Các tính năng như làm mới tự động ghi chú thời gian thực yêu cầu Snap Hutao chạy trong nền</value>
+    <value>Các tính năng như làm mới tự động ghi chú thời gian thực yêu cầu Snap.Hutao.Extended chạy trong nền</value>
   </data>
   <data name="ViewDialogCloseButtonBehaviorSetDialogTitle" xml:space="preserve">
     <value>Đóng cửa sổ</value>
@@ -1569,7 +1572,7 @@ Dung lượng còn trống: {2}</value>
     <value>Đặt lại mật khẩu Hutao Passport</value>
   </data>
   <data name="ViewDialogHutaoPassportResetUserNameTitle" xml:space="preserve">
-    <value>Đặt lại email của Hộ chiếu Snap Hutao</value>
+    <value>Đặt lại email của Hộ chiếu Snap.Hutao.Extended</value>
   </data>
   <data name="ViewDialogHutaoPassportUnregisterTitle" xml:space="preserve">
     <value>Hủy đăng ký tài khoản Hutao Passport</value>
@@ -1635,7 +1638,7 @@ Dung lượng còn trống: {2}</value>
     <value>Chọn đường dẫn cài đặt</value>
   </data>
   <data name="ViewDialogLaunchGamePackageConvertHint" xml:space="preserve">
-    <value>Quá trình chuyển đổi có thể mất một chút thời gian, vui lòng không đóng Snap Hutao.</value>
+    <value>Quá trình chuyển đổi có thể mất một chút thời gian, vui lòng không đóng Snap.Hutao.Extended.</value>
   </data>
   <data name="ViewDialogLaunchGamePackageConvertTitle" xml:space="preserve">
     <value>Đang chuyển đổi client trò chơi</value>
@@ -1644,7 +1647,7 @@ Dung lượng còn trống: {2}</value>
     <value>Sử dụng ứng dụng MiHoYo BBS để quét mã QR</value>
   </data>
   <data name="ViewDialogReconfirmHint" xml:space="preserve">
-    <value>Để đảm bảo người dùng có khả năng tự đánh giá khi kích hoạt các chức năng, chúng tôi sẽ cập nhật không thường xuyên các điều kiện kích hoạt của các chức năng này. Nếu bạn là một người sáng tạo nội dung, vui lòng không giới thiệu phương pháp kích hoạt cụ thể cho khán giả khi sáng tạo nội dung liên quan đến Snap Hutao.</value>
+    <value>Để đảm bảo người dùng có khả năng tự đánh giá khi kích hoạt các chức năng, chúng tôi sẽ cập nhật không thường xuyên các điều kiện kích hoạt của các chức năng này. Nếu bạn là một người sáng tạo nội dung, vui lòng không giới thiệu phương pháp kích hoạt cụ thể cho khán giả khi sáng tạo nội dung liên quan đến Snap.Hutao.Extended.</value>
   </data>
   <data name="ViewDialogReconfirmTextHeader" xml:space="preserve">
     <value>Để tránh việc vô tình bật, vui lòng nhập &lt;b&gt;tên tiêu đề&lt;/b&gt; của công tắc tính năng bạn đang bật</value>
@@ -1653,7 +1656,7 @@ Dung lượng còn trống: {2}</value>
     <value>Bạn đang bật một tính năng nguy hiểm</value>
   </data>
   <data name="ViewDialogSpiralAbyssUploadRecordHomaNotLoginHint" xml:space="preserve">
-    <value>Hiện tại chưa đăng nhập tài khoản Snap Hutao, việc tải lên dữ liệu Vực Sâu sẽ không được tặng thời gian sử dụng Hutao Cloud</value>
+    <value>Hiện tại chưa đăng nhập tài khoản Snap.Hutao.Extended, việc tải lên dữ liệu Vực Sâu sẽ không được tặng thời gian sử dụng Hutao Cloud</value>
   </data>
   <data name="ViewDialogSpiralAbyssUploadRecordHomaNotLoginPrimaryButtonText" xml:space="preserve">
     <value>Đến trang đăng nhập</value>
@@ -1734,7 +1737,7 @@ Dung lượng còn trống: {2}</value>
     <value>Cách thức và quy trình báo cáo sự cố</value>
   </data>
   <data name="ViewGuideStepAgreementOpenSourceLicense" xml:space="preserve">
-    <value>Giấy phép nguồn mở Snap Hutao</value>
+    <value>Giấy phép nguồn mở Snap.Hutao.Extended</value>
   </data>
   <data name="ViewGuideStepAgreementPrivacyPolicy" xml:space="preserve">
     <value>Dữ liệu người dùng và quyền riêng tư</value>
@@ -1758,7 +1761,7 @@ Dung lượng còn trống: {2}</value>
     <value>Môi trường</value>
   </data>
   <data name="ViewGuideStepEnvironmentAfterInstallDescription" xml:space="preserve">
-    <value>Khởi động lại Snap Hutao sau khi cài đặt để kiểm tra xem nó có hoạt động bình thường không</value>
+    <value>Khởi động lại Snap.Hutao.Extended sau khi cài đặt để kiểm tra xem nó có hoạt động bình thường không</value>
   </data>
   <data name="ViewGuideStepEnvironmentFontDescription1" xml:space="preserve">
     <value>Nếu các biểu tượng phía trên bị lỗi hiển thị hoặc có ký tự vuông, vui lòng truy cập</value>
@@ -1794,7 +1797,7 @@ Dung lượng còn trống: {2}</value>
     <value>Cài đặt tài nguyên hình ảnh</value>
   </data>
   <data name="ViewGuideStepStaticResourceSettingHint" xml:space="preserve">
-    <value>* Bạn sẽ không thể thay đổi các cài đặt này trừ khi bạn gỡ cài đặt và cài đặt lại Snap Hutao</value>
+    <value>* Bạn sẽ không thể thay đổi các cài đặt này trừ khi bạn gỡ cài đặt và cài đặt lại Snap.Hutao.Extended</value>
   </data>
   <data name="ViewGuideStepStaticResourceSettingMinimumHeader" xml:space="preserve">
     <value>Gói tài nguyên hình ảnh</value>
@@ -2088,13 +2091,13 @@ Dung lượng còn trống: {2}</value>
     <value>Bạn có chắc chắn muốn xóa kho lưu trữ {0} không?</value>
   </data>
   <data name="ViewModelGachaLogRetrieveFromHutaoCloudProgress" xml:space="preserve">
-    <value>Đồng bộ nhật ký cầu nguyện từ dịch vụ Snap Hutao Cloud</value>
+    <value>Đồng bộ nhật ký cầu nguyện từ dịch vụ Snap.Hutao.Extended Cloud</value>
   </data>
   <data name="ViewModelGachaLogUIGFExportPickerTitle" xml:space="preserve">
     <value>Xuất tập tin UIGF JSON đến đường dẫn đã chọn</value>
   </data>
   <data name="ViewModelGachaLogUploadToHutaoCloudProgress" xml:space="preserve">
-    <value>Đang tải lên dịch vụ Snap Hutao Cloud</value>
+    <value>Đang tải lên dịch vụ Snap.Hutao.Extended Cloud</value>
   </data>
   <data name="ViewModelGachaLogDeleteHutaoCloudTitle" xml:space="preserve">
     <value>Xóa lưu trữ Hutao Cloud</value>
@@ -2250,7 +2253,7 @@ Dung lượng còn trống: {2}</value>
     <value>Chuyển tài khoản thất bại</value>
   </data>
   <data name="ViewModelNotifyIconRestartAsElevatedErrorHint" xml:space="preserve">
-    <value>Gặp sự cố khi khởi động lại Snap Hutao, vui lòng khởi động lại thủ công</value>
+    <value>Gặp sự cố khi khởi động lại Snap.Hutao.Extended, vui lòng khởi động lại thủ công</value>
   </data>
   <data name="ViewModelOverlayCatalogHotKeyDisplayName" xml:space="preserve">
     <value>Gợi ý phím nóng</value>
@@ -2676,7 +2679,7 @@ Dung lượng còn trống: {2}</value>
     <value>Cài đặt thông báo</value>
   </data>
   <data name="ViewPageDailyNoteNotificationUnavailableHint" xml:space="preserve">
-    <value>Quyền thông báo của Snap Hutao đã bị tắt</value>
+    <value>Quyền thông báo của Snap.Hutao.Extended đã bị tắt</value>
   </data>
   <data name="ViewPageDailyNoteRefresh" xml:space="preserve">
     <value>Làm mới ngay</value>
@@ -2754,10 +2757,10 @@ Dung lượng còn trống: {2}</value>
     <value>Không có kết quả tìm kiếm</value>
   </data>
   <data name="ViewPageFeedbackServerStatusDescription" xml:space="preserve">
-    <value>Giám sát tính khả dụng của dịch vụ Snap Hutao</value>
+    <value>Giám sát tính khả dụng của dịch vụ Snap.Hutao.Extended</value>
   </data>
   <data name="ViewPageFeedbackServerStatusHeader" xml:space="preserve">
-    <value>Dịch vụ Snap Hutao</value>
+    <value>Dịch vụ Snap.Hutao.Extended</value>
   </data>
   <data name="ViewPageGachaLogAggressiveRefresh" xml:space="preserve">
     <value>Làm mới toàn bộ</value>
@@ -2784,7 +2787,7 @@ Dung lượng còn trống: {2}</value>
     <value>Không có bản ghi Hutao Cloud</value>
   </data>
   <data name="ViewPageGachaLogHutaoCloudNotAllowed" xml:space="preserve">
-    <value>Thời gian sử dụng dịch vụ Snap Hutao Cloud không đủ</value>
+    <value>Thời gian sử dụng dịch vụ Snap.Hutao.Extended Cloud không đủ</value>
   </data>
   <data name="ViewPageGachaLogHutaoCloudRetrieve" xml:space="preserve">
     <value>下载此 Uid 的云端存档</value>
@@ -2877,10 +2880,10 @@ Dung lượng còn trống: {2}</value>
     <value>Thời gian chiến đấu</value>
   </data>
   <data name="ViewPageHomeGreetingTextCommon1" xml:space="preserve">
-    <value>Snap Hutao đã khởi chạy game cho bạn {0} lần</value>
+    <value>Snap.Hutao.Extended đã khởi chạy game cho bạn {0} lần</value>
   </data>
   <data name="ViewPageHomeGreetingTextCommon2" xml:space="preserve">
-    <value>Bạn đã khởi chạy Snap Hutao {0} lần</value>
+    <value>Bạn đã khởi chạy Snap.Hutao.Extended {0} lần</value>
   </data>
   <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
     <value>Nhà lữ hành, chào mừng đến với lục địa Teyvat!</value>
@@ -2961,7 +2964,7 @@ Dung lượng còn trống: {2}</value>
     <value>Đội hình xuất hiện</value>
   </data>
   <data name="ViewPageHutaoPassportCDNCloudDescription" xml:space="preserve">
-    <value>Sau khi có thời lượng, bạn sẽ có thể chọn CDN trong nước của Trung Quốc khi cập nhật phiên bản Snap Hutao để có trải nghiệm cập nhật tốt hơn.</value>
+    <value>Sau khi có thời lượng, bạn sẽ có thể chọn CDN trong nước của Trung Quốc khi cập nhật phiên bản Snap.Hutao.Extended để có trải nghiệm cập nhật tốt hơn.</value>
   </data>
   <data name="ViewPageHutaoPassportCDNCloudHeader" xml:space="preserve">
     <value>Dịch vụ Hutao Cloud CDN</value>
@@ -3162,7 +3165,7 @@ Dung lượng còn trống: {2}</value>
     <value>Sửa chữa trò chơi</value>
   </data>
   <data name="ViewPageLaunchGamePlayTimeDescription" xml:space="preserve">
-    <value>Thử khởi động Snap Hutao sau khi game khởi động để thống kê thời gian chơi</value>
+    <value>Thử khởi động Snap.Hutao.Extended sau khi game khởi động để thống kê thời gian chơi</value>
   </data>
   <data name="ViewPageLaunchGamePlayTimeHeader" xml:space="preserve">
     <value>Thống kê thời lượng</value>
@@ -3330,7 +3333,7 @@ Dung lượng còn trống: {2}</value>
     <value>Thông tin bản quyền hình ảnh</value>
   </data>
   <data name="ViewPageSettingBackgroundImageDescription" xml:space="preserve">
-    <value>Thay đổi nguồn ảnh nền của cửa sổ, khởi động lại Snap Hutao để có hiệu lực sớm nhất</value>
+    <value>Thay đổi nguồn ảnh nền của cửa sổ, khởi động lại Snap.Hutao.Extended để có hiệu lực sớm nhất</value>
   </data>
   <data name="ViewPageSettingBackgroundImageHeader" xml:space="preserve">
     <value>Ảnh nền</value>
@@ -3525,7 +3528,7 @@ Dung lượng còn trống: {2}</value>
     <value>Trang chủ</value>
   </data>
   <data name="ViewPageSettingHutaoPassportCdnExpiredAtHeader" xml:space="preserve">
-    <value>Thời gian hết hạn CDN của Snap Hutao Cloud</value>
+    <value>Thời gian hết hạn CDN của Snap.Hutao.Extended Cloud</value>
   </data>
   <data name="ViewPageSettingHutaoPassportDangerZoneDescription" xml:space="preserve">
     <value>Hãy thận trọng</value>
@@ -3534,7 +3537,7 @@ Dung lượng còn trống: {2}</value>
     <value>Khu vực nguy hiểm</value>
   </data>
   <data name="ViewPageSettingHutaoPassportGachaLogExpiredAtHeader" xml:space="preserve">
-    <value>Thời gian hết hạn dịch vụ nhật ký cầu nguyện trên Snap Hutao Cloud</value>
+    <value>Thời gian hết hạn dịch vụ nhật ký cầu nguyện trên Snap.Hutao.Extended Cloud</value>
   </data>
   <data name="ViewPageSettingHutaoPassportHeader" xml:space="preserve">
     <value>Tài khoản Hutao Passport</value>
@@ -3612,7 +3615,7 @@ Dung lượng còn trống: {2}</value>
     <value>Đặt cùng một phím tắt cho các chức năng khác nhau có thể gây ra kết quả không mong muốn và cần thêm thao tác hoặc khởi động lại ứng dụng để khôi phục chức năng bình thường.</value>
   </data>
   <data name="ViewPageSettingLaunchCloseWhenGameStartedDescription" xml:space="preserve">
-    <value>Tự động đóng cửa sổ Snap Hutao sau khi khởi động game để tiết kiệm bộ nhớ sử dụng</value>
+    <value>Tự động đóng cửa sổ Snap.Hutao.Extended sau khi khởi động game để tiết kiệm bộ nhớ sử dụng</value>
   </data>
   <data name="ViewPageSettingLaunchCloseWhenGameStartedHeader" xml:space="preserve">
     <value>Đóng cửa sổ sau khi khởi động game</value>
@@ -3669,7 +3672,7 @@ Dung lượng còn trống: {2}</value>
     <value>Giới hạn tốc độ tải xuống</value>
   </data>
   <data name="ViewPageSettingSponsorNavigate" xml:space="preserve">
-    <value>Tài trợ cho Snap Hutao</value>
+    <value>Tài trợ cho Snap.Hutao.Extended</value>
   </data>
   <data name="ViewPageSettingStorageHeader" xml:space="preserve">
     <value>Dung lượng lưu trữ</value>
@@ -4272,7 +4275,7 @@ Dung lượng còn trống: {2}</value>
     <value>Máy chủ quốc tế: Máy chủ NA</value>
   </data>
   <data name="WebHutaoServiceUnAvailable" xml:space="preserve">
-    <value>Dịch vụ Snap Hutao đang bảo trì</value>
+    <value>Dịch vụ Snap.Hutao.Extended đang bảo trì</value>
   </data>
   <data name="WebIndexOrSpiralAbyssVerificationFailed" xml:space="preserve">
     <value>Xác minh thất bại, vui lòng xác minh thủ công hoặc truy cập trang "MiHoYo BBS - Công cụ du hành - Nhật ký chiến đấu"</value>
@@ -4308,7 +4311,7 @@ Dung lượng còn trống: {2}</value>
     <value>Sẽ có hiệu lực khi khởi động ứng dụng thủ công, bạn nên bật tự khởi động và tự khởi động với quyền quản trị viên để tránh cửa sổ UAC làm phiền khi sử dụng các tính năng</value>
   </data>
   <data name="ViewPageSettingAutoRestartAsAdminDescription" xml:space="preserve">
-    <value>Sau khi bật, nếu Snap Hutao không chạy với quyền quản trị viên, ứng dụng sẽ tự động khởi động lại và yêu cầu quyền quản trị viên khi khởi động</value>
+    <value>Sau khi bật, nếu Snap.Hutao.Extended không chạy với quyền quản trị viên, ứng dụng sẽ tự động khởi động lại và yêu cầu quyền quản trị viên khi khởi động</value>
   </data>
   <data name="ViewPageSettingAutoStartDescription" xml:space="preserve">
     <value>Ứng dụng sẽ khởi động khi người dùng hiện tại đăng nhập. Tùy chọn chạy với quyền quản trị viên chỉ được đồng bộ khi thay đổi (cần chạy với quyền quản trị viên để thay đổi)</value>
@@ -5224,7 +5227,7 @@ Dung lượng còn trống: {2}</value>
     <value>Nguồn chính thức</value>
   </data>
   <data name="ViewDialogDownloadSourceOfficialDescription" xml:space="preserve">
-    <value>Tải xuống qua máy chủ chính thức của Snap Hutao Remastered, hỗ trợ tăng tốc đa luồng</value>
+    <value>Tải xuống qua máy chủ chính thức của Snap.Hutao.Extended, hỗ trợ tăng tốc đa luồng</value>
   </data>
   <data name="ViewDialogDownloadSourceMirrorChyan" xml:space="preserve">
     <value>Nguồn Mirror酱</value>
@@ -6212,7 +6215,7 @@ Khởi động thông thường không bị giới hạn bởi khả năng hỗ 
     <value>Bạn có muốn mở Microsoft Store để nhận bản cập nhật không? Phiên bản này được cập nhật qua cửa hàng. Nếu phiên bản mới vẫn đang được xem xét hoặc phát hành theo từng đợt, cửa hàng có thể tạm thời chưa cung cấp bản cập nhật, vui lòng thử lại sau.</value>
   </data>
   <data name="ServiceUpdateOpenStoreFailed" xml:space="preserve">
-    <value>Không thể mở Microsoft Store hoặc trang sản phẩm. Vui lòng tìm Snap Hutao Remastered trong Microsoft Store và kiểm tra cập nhật.</value>
+    <value>Không thể mở Microsoft Store hoặc trang sản phẩm. Vui lòng tìm Snap.Hutao.Extended trong Microsoft Store và kiểm tra cập nhật.</value>
   </data>
   <data name="ViewGuideBundledImagesHeader" xml:space="preserve">
     <value>Tài nguyên hình ảnh</value>
@@ -6237,5 +6240,35 @@ Khởi động thông thường không bị giới hạn bởi khả năng hỗ 
   </data>
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Tạm thời không thể kết nối dịch vụ kiểm tra tài khoản Island, lần kiểm tra này chưa hoàn thành, game sẽ tiếp tục chạy. Vui lòng thử lại sau khi mạng được khôi phục.</value>
+  </data>
+  <data name="ViewGuideImportSource" xml:space="preserve">
+    <value>Bản cài đặt trước</value>
+  </data>
+  <data name="ViewGuideImportBrowse" xml:space="preserve">
+    <value>Chọn thư mục…</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
+    <value>Nhập dữ liệu cũ</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
+    <value>Sao chép bản ghi từ Userdata.db và giữ nguyên bản gốc. Hãy đăng nhập lại và thiết lập lại ghi chú thời gian thực.</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
+    <value>Đây là thư mục hiện tại. Hãy chọn thư mục cũ.</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
+    <value>Khi khởi động lại, cơ sở dữ liệu hiện tại sẽ được sao lưu thành Userdata.before-import-*.db và thay thế mà không hợp nhất. Tiếp tục?</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
+    <value>Không tìm thấy Userdata.db trong thư mục này.</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
+    <value>Sẽ nhập khi khởi động lại.</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
+    <value>Nhập thất bại. {0}</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
+    <value>Vẫn dùng cơ sở dữ liệu hiện tại. Sẽ thử lại vào lần khởi động sau. {0}</value>
   </data>
 </root>

@@ -110,6 +110,15 @@
                                         TextWrapping="NoWrap"/>
                                 </Grid>
 
+                                <cwc:SettingsCard
+                                    Description="{shuxm:ResourceString Name=ViewPageSettingEditionDescription}"
+                                    Header="{shuxm:ResourceString Name=AppName}">
+                                    <wl:LiquidGlassHyperlinkButton
+                                        shuxcth:ControlMaterialState.IsManaged="True"
+                                        Content="hutao.dakang233.com"
+                                        NavigateUri="https://hutao.dakang233.com"/>
+                                </cwc:SettingsCard>
+
                                 <!--  应用行为 - 宽屏  -->
                                 <TextBlock Style="{StaticResource SettingsCardHeaderTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageSettingAppBehaviorHeader}"/>
 
@@ -255,6 +264,15 @@
                                         </StackPanel>
                                     </Grid>
                                 </Grid>
+
+                                <cwc:SettingsCard
+                                    Description="{shuxm:ResourceString Name=ViewPageSettingEditionDescription}"
+                                    Header="{shuxm:ResourceString Name=AppName}">
+                                    <wl:LiquidGlassHyperlinkButton
+                                        shuxcth:ControlMaterialState.IsManaged="True"
+                                        Content="hutao.dakang233.com"
+                                        NavigateUri="https://hutao.dakang233.com"/>
+                                </cwc:SettingsCard>
 
                                 <!--  应用行为 - 窄屏  -->
                                 <TextBlock Style="{StaticResource SettingsCardHeaderTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageSettingAppBehaviorHeader}"/>

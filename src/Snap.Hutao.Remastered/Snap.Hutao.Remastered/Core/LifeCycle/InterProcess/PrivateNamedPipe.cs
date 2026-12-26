@@ -11,7 +11,7 @@ public static class PrivateNamedPipe
 {
     public const int PrivateVersion = 1;
     public const int FullTrustVersion = 1;
-    private const string PrivateNamePrefix = "Snap.Furina.Client.PrivateNamedPipe";
+    private const string PrivateNamePrefix = "Snap.Hutao.Extended.PrivateNamedPipe";
 
     public static readonly string PrivateName = PrivateNamePrefix + AppDataPaths.InstanceSuffix;
     public const string FullTrustName = "Snap.Hutao.Remastered.PrivateFullTrustNamedPipe";
@@ -34,6 +34,6 @@ public static class PrivateNamedPipe
 
     public static string ToastHostNameFor(int appProcessId)
     {
-        return $"Snap.Furina.Client.ToastHost.{appProcessId}";
+        return $"Snap.Hutao.Extended.ToastHost.{appProcessId}";
     }
 }

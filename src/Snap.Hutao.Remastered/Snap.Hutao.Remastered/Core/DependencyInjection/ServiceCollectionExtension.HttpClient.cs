@@ -49,7 +49,7 @@ public static partial class ServiceCollectionExtension
             {
                 client.BaseAddress = new($"https://api.github.com/{AlphaUpdateHistoryClient.RepositoryPath}/");
                 client.Timeout = TimeSpan.FromSeconds(15);
-                client.DefaultRequestHeaders.UserAgent.ParseAdd("Snap.Hutao.Remastered");
+                client.DefaultRequestHeaders.UserAgent.ParseAdd("Snap.Hutao.Extended");
                 client.DefaultRequestHeaders.Add("X-GitHub-Api-Version", "2022-11-28");
             });
 

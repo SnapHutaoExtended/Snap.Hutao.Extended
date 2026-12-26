@@ -134,60 +134,6 @@ public sealed unsafe class HutaoNative
         }
     }
 
-    // TODO: replace getLocalSettings to IS these APIs instead.
-    public BOOL IsAutoStartTaskActiveForThisUser()
-    {
-        HutaoException.NotSupportedIf(objRefPrivate3 is null, "IHutaoPrivate3 is not supported");
-
-        BOOL isActive = default;
-        Marshal.ThrowExceptionForHR(objRefPrivate3.Vftbl.IsAutoStartTaskActiveForThisUser(objRefPrivate3.ThisPtr, &isActive));
-        return isActive;
-    }
-
-    public void CreateAutoStartTaskForThisUser(BOOL runElevated)
-    {
-        if (RuntimeEnvironment.IsUnpackaged)
-        {
-            UnpackagedStartupTask.Register(runElevated);
-            return;
-        }
-
-        HutaoException.NotSupportedIf(objRefPrivate3 is null, "IHutaoPrivate3 is not supported");
-#if DEBUG
-        Marshal.ThrowExceptionForHR(objRefPrivate3.Vftbl.CreateAutoStartTaskForThisUser(objRefPrivate3.ThisPtr, runElevated, true));
-#else
-        Marshal.ThrowExceptionForHR(objRefPrivate3.Vftbl.CreateAutoStartTaskForThisUser(objRefPrivate3.ThisPtr, runElevated, false));
-#endif
-    }
-
-    public void DeleteAutoStartTaskForThisUser()
-    {
-        HutaoException.NotSupportedIf(objRefPrivate3 is null, "IHutaoPrivate3 is not supported");
-
-        Marshal.ThrowExceptionForHR(objRefPrivate3.Vftbl.DeleteAutoStartTaskForThisUser(objRefPrivate3.ThisPtr));
-    }
-
-    public BOOL IsAutoStartTaskRunElevatedForThisUser()
-    {
-        HutaoException.NotSupportedIf(objRefPrivate3 is null, "IHutaoPrivate3 is not supported");
-
-        BOOL isRunElevated = default;
-        Marshal.ThrowExceptionForHR(objRefPrivate3.Vftbl.IsAutoStartTaskRunElevatedForThisUser(objRefPrivate3.ThisPtr, &isRunElevated));
-        return isRunElevated;
-    }
-
-    public string GetAutoStartTaskExecutablePathForThisUser()
-    {
-        HutaoException.NotSupportedIf(objRefPrivate3 is null, "IHutaoPrivate3 is not supported");
-
-        Span<char> buffer = stackalloc char[260];
-        fixed (char* pBuffer = buffer)
-        {
-            Marshal.ThrowExceptionForHR(objRefPrivate3.Vftbl.GetAutoStartTaskExecutablePathForThisUser(objRefPrivate3.ThisPtr, pBuffer, (uint)buffer.Length));
-            return new string(pBuffer);
-        }
-    }
-
     public HutaoNativeLoopbackSupport MakeLoopbackSupport()
     {
         nint pv = default;

@@ -444,11 +444,11 @@ public sealed partial class AppActivation : IAppActivation, IAppActivationAction
             return;
         }
 
-        if (Version.Parse(LocalSetting.Update(SettingKeys.LastVersion, "0.0.0.0", $"{HutaoRuntime.Version}")) < HutaoRuntime.Version)
-        {
-            // Note: If the user close MainWindow too quickly, and then exit app, he will never see the update log again.
-            XamlApplicationLifetime.IsFirstRunAfterUpdate = true;
-        }
+        // A clean installation has no previous Extended version. The welcome guide
+        // already introduced the product, so reserve release notes for upgrades.
+        string previous = LocalSetting.Update(SettingKeys.LastVersion, string.Empty, $"{HutaoRuntime.Version}");
+        XamlApplicationLifetime.IsFirstRunAfterUpdate = Version.TryParse(previous, out Version? installed)
+            && installed < HutaoRuntime.Version;
 
         await WaitWindowAsync<MainWindow>().ConfigureAwait(false);
     }

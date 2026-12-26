@@ -144,7 +144,8 @@ public sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
             SentrySdk.CaptureException(exception);
         }
 #else
-        if (LocalSetting.Get(SettingKeys.AlwaysIsFirstRunAfterUpdate, false) || XamlApplicationLifetime.IsFirstRunAfterUpdate)
+        if (HutaoRuntime.WebView2Version.Supported
+            && (LocalSetting.Get(SettingKeys.AlwaysIsFirstRunAfterUpdate, false) || XamlApplicationLifetime.IsFirstRunAfterUpdate))
         {
             // Check if the window showed, only set to false if it is shown
             if (ShowWebView2WindowAction.TryShow<UpdateLogContentProvider>(currentXamlWindowReference.XamlRoot) is not null)

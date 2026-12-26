@@ -178,7 +178,7 @@ Task("Generate AppxManifest")
     }
     else
     {
-        Information("Using Snap.Furina package manifest.");
+        Information("Using Snap.Hutao.Extended package manifest.");
         return;
     }
 
@@ -243,7 +243,7 @@ Task("Remove unused files")
     if (!publishAot) System.IO.File.Delete(System.IO.Path.Combine(binPath, "App.xbf"));
 
     Information("Removing appxrecipe...");
-    System.IO.File.Delete(System.IO.Path.Combine(binPath, "Snap.Hutao.Remastered.build.appxrecipe"));
+    System.IO.File.Delete(System.IO.Path.Combine(binPath, "Snap.Hutao.Extended.build.appxrecipe"));
 
     Information("Removing onnxruntime.dll...");
     var onnxruntimePath = System.IO.Path.Combine(binPath, "onnxruntime.dll");
@@ -331,7 +331,7 @@ Task("Build MSIX")
     }
     else
     {
-        arguments = "pack /d " + binPath + " /p " + System.IO.Path.Combine(outputPath, $"Snap.Furina.Client_{version}_x64.msix");
+        arguments = "pack /d " + binPath + " /p " + System.IO.Path.Combine(outputPath, $"Snap.Hutao.Extended_{version}_x64.msix");
     }
 
     var makeappxPath = System.IO.Path.Combine(winsdkBinPath, "makeappx.exe");

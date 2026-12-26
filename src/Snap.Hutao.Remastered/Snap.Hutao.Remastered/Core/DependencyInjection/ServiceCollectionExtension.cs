@@ -59,8 +59,8 @@ public static partial class ServiceCollectionExtension
                 catch (Exception ex) when (ex is DbException or InvalidDataException or IOException or UnauthorizedAccessException)
                 {
                     string message = $"""
-                        Snap Hutao 在执行数据库迁移时发生错误。
-                        Snap Hutao encountered an error while performing database migration.
+                        Snap.Hutao.Extended 在执行数据库迁移时发生错误。
+                        Snap.Hutao.Extended encountered an error while performing database migration.
 
                         Database at '{dbFile}'
 

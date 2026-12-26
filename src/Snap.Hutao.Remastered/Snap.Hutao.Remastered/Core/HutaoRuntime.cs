@@ -42,7 +42,7 @@ public static class HutaoRuntime
 
     public static string FamilyName { get; } = RuntimeEnvironment.IsPackaged
         ? Package.Current.Id.FamilyName
-        : "Snap.Furina.Client";
+        : "Snap.Hutao.Extended";
 
     public static string DeviceId { get; } = InitializeDeviceId();
 
@@ -182,7 +182,7 @@ public static class HutaoRuntime
             ? ApplicationData.Current.LocalFolder.Path
             : Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
 
-        string finalFolderName = RuntimeEnvironment.IsPackaged ? "Hutao" : "Snap.Furina.Client";
+        string finalFolderName = RuntimeEnvironment.IsPackaged ? "Hutao" : "Snap.Hutao.Extended";
         string path = Path.GetFullPath(Path.Combine(localApplicationData, finalFolderName));
         try
         {

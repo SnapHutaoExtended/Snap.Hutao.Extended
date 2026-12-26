@@ -9,8 +9,8 @@ namespace Snap.Hutao.Remastered.Test.RuntimeBehavior;
 public sealed class UnpackagedStartupTaskTest
 {
     private const string UserSid = "S-1-5-21-111-222-333-1001";
-    private const string TaskName = @"\Hutao\Autorun for Test User";
-    private const string Executable = @"C:\Apps\胡桃 & Remastered\Snap.Hutao.Remastered.exe";
+    private const string TaskName = @"\Snap.Hutao.Extended\Autorun for Test User";
+    private const string Executable = @"C:\Apps\胡桃 & Remastered\Snap.Hutao.Extended.exe";
     private static readonly XNamespace TaskNamespace = "http://schemas.microsoft.com/windows/2004/02/mit/task";
 
     [TestMethod]
@@ -30,6 +30,9 @@ public sealed class UnpackagedStartupTaskTest
         Assert.AreEqual("PT0S", root.Descendants(TaskNamespace + "ExecutionTimeLimit").Single().Value);
         Assert.AreEqual("IgnoreNew", root.Descendants(TaskNamespace + "MultipleInstancesPolicy").Single().Value);
         Assert.IsFalse(root.Descendants(TaskNamespace + "Arguments").Any());
+        Assert.AreEqual((true, elevated, Executable), UnpackagedStartupTask.ReadDefinition(definition));
+        root.Descendants(TaskNamespace + "Settings").Single().Element(TaskNamespace + "Enabled")!.Value = "false";
+        Assert.AreEqual((false, false, Executable), UnpackagedStartupTask.ReadDefinition(definition));
     }
 
     [TestMethod]
@@ -44,7 +47,7 @@ public sealed class UnpackagedStartupTaskTest
     [TestMethod]
     public void LongExecutablePathsAreNotTruncatedToAWindowsAppsAlias()
     {
-        string path = @"C:\" + string.Join('\\', Enumerable.Repeat("directory", 35)) + @"\Snap.Hutao.Remastered.exe";
+        string path = @"C:\" + string.Join('\\', Enumerable.Repeat("directory", 35)) + @"\Snap.Hutao.Extended.exe";
         XDocument definition = UnpackagedStartupTask.CreateDefinition(UserSid, path, true);
         Assert.AreEqual(path, definition.Descendants(TaskNamespace + "Command").Single().Value);
     }

@@ -79,7 +79,7 @@ internal sealed class SingleInstanceCoordinator : IDisposable
 
     public static SingleInstanceCoordinator Acquire(string[] args)
     {
-        SingleInstanceCoordinator coordinator = new("Snap.Furina.Client" + AppDataPaths.InstanceSuffix);
+        SingleInstanceCoordinator coordinator = new("Snap.Hutao.Extended" + AppDataPaths.InstanceSuffix);
         coordinator.Resolve(args);
         return coordinator;
     }

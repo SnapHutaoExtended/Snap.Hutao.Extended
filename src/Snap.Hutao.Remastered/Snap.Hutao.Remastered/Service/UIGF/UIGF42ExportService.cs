@@ -31,7 +31,7 @@ public sealed partial class UIGF42ExportService : AbstractUIGF40ExportService
         {
             Info = new()
             {
-                ExportApp = "Snap Hutao Remastered",
+                ExportApp = "Snap.Hutao.Extended",
                 ExportAppVersion = $"{HutaoRuntime.Version}",
                 ExportTimestamp = DateTimeOffset.Now.ToUnixTimeSeconds(),
                 Version = Version,

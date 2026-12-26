@@ -41,6 +41,13 @@ public sealed partial class GuideViewModel : Abstraction.ViewModel
     private readonly ITaskContext taskContext;
     private readonly IMessenger messenger;
     private readonly IShellLinkInterop shellLinkInterop;
+    private readonly List<LegacyDataSource> legacySources = AppDataPaths.ProfileRoot is null
+        ? LegacyDataSource.Find(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+            HutaoRuntime.DataDirectory)
+        : [];
+
     private bool guideReady;
 
     [GeneratedConstructor]
@@ -119,6 +126,13 @@ public sealed partial class GuideViewModel : Abstraction.ViewModel
 
     [ObservableProperty]
     public partial bool IsSetDataFolderEnabled { get; set; } = true;
+
+    public bool HasLegacySources => legacySources.Count > 0;
+
+    public List<object?> LegacySourceLabels => [.. legacySources.Select(source => $"{source.Edition} · {source.Folder}"), SH.ViewGuideImportBrowse];
+
+    [ObservableProperty]
+    public partial int LegacySourceIndex { get; set; }
 
     public partial CultureOptions CultureOptions { get; }
 
@@ -380,7 +394,12 @@ public sealed partial class GuideViewModel : Abstraction.ViewModel
         try
         {
             string destination = HutaoRuntime.DataDirectory;
-            if (!fileSystemPickerInteraction.PickFolder().TryGetValue(out string? source))
+            string? source;
+            if ((uint)LegacySourceIndex < (uint)legacySources.Count)
+            {
+                source = legacySources[LegacySourceIndex].Folder;
+            }
+            else if (!fileSystemPickerInteraction.PickFolder().TryGetValue(out source))
             {
                 return;
             }
@@ -398,10 +417,12 @@ public sealed partial class GuideViewModel : Abstraction.ViewModel
                 return;
             }
 
-            if (DatabaseSchema.HasUserDatabase(destination)
-                && await contentDialogFactory.CreateForConfirmCancelAsync(
-                    SH.ViewGuideImportUserDatabaseHeader,
-                    SH.ViewGuideImportUserDatabaseReplaceConfirmation).ConfigureAwait(false) is not ContentDialogResult.Primary)
+            string confirmation = DatabaseSchema.HasUserDatabase(destination)
+                ? SH.ViewGuideImportUserDatabaseReplaceConfirmation
+                : SH.ViewGuideImportUserDatabaseDescription;
+            if (await contentDialogFactory.CreateForConfirmCancelAsync(
+                SH.ViewGuideImportUserDatabaseHeader,
+                $"{source}\n\n{confirmation}").ConfigureAwait(false) is not ContentDialogResult.Primary)
             {
                 return;
             }

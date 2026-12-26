@@ -103,7 +103,7 @@
                                     <cwc:SettingsExpander.Items>
                                         <cwc:SettingsCard
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/issues/new/choose"
+                                            CommandParameter="https://hutao.dakang233.com/docs/statements/bug-report.html"
                                             Description="{shuxm:ResourceString Name=ViewPageFeedbackGithubIssuesDescription}"
                                             Header="GitHub Issues"
                                             IsClickEnabled="True"/>
@@ -127,14 +127,14 @@
                                         <cwc:SettingsCard
                                             Padding="{ThemeResource SettingsExpanderItemHasIconPadding}"
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://snaphutaorp.org/features/dashboard.html"
+                                            CommandParameter="https://hutao.dakang233.com/docs/features/dashboard.html"
                                             Header="{shuxm:ResourceString Name=ViewAnnouncementHeader}"
                                             HeaderIcon="{shuxm:BitmapIcon Source=ms-appx:///Resource/Navigation/Announcement.png}"
                                             IsClickEnabled="True"/>
                                         <cwc:SettingsCard
                                             Padding="{ThemeResource SettingsExpanderItemHasIconPadding}"
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://snaphutaorp.org/features/game-launcher.html"
+                                            CommandParameter="https://hutao.dakang233.com/docs/features/game-launcher.html"
                                             Header="{shuxm:ResourceString Name=ViewLaunchGameHeader}"
                                             IsClickEnabled="True">
                                             <cwc:SettingsCard.HeaderIcon>
@@ -149,77 +149,77 @@
                                         <cwc:SettingsCard
                                             Padding="{ThemeResource SettingsExpanderItemHasIconPadding}"
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://snaphutaorp.org/features/wish-export.html"
+                                            CommandParameter="https://hutao.dakang233.com/docs/features/wish-export.html"
                                             Header="{shuxm:ResourceString Name=ViewGachaLogHeader}"
                                             HeaderIcon="{shuxm:BitmapIcon Source=ms-appx:///Resource/Navigation/GachaLog.png}"
                                             IsClickEnabled="True"/>
                                         <cwc:SettingsCard
                                             Padding="{ThemeResource SettingsExpanderItemHasIconPadding}"
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://snaphutaorp.org/features/achievements.html"
+                                            CommandParameter="https://hutao.dakang233.com/docs/features/achievements.html"
                                             Header="{shuxm:ResourceString Name=ViewAchievementHeader}"
                                             HeaderIcon="{shuxm:BitmapIcon Source=ms-appx:///Resource/Navigation/Achievement.png}"
                                             IsClickEnabled="True"/>
                                         <cwc:SettingsCard
                                             Padding="{ThemeResource SettingsExpanderItemHasIconPadding}"
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://snaphutaorp.org/features/real-time-notes.html"
+                                            CommandParameter="https://hutao.dakang233.com/docs/features/real-time-notes.html"
                                             Header="{shuxm:ResourceString Name=ViewDailyNoteHeader}"
                                             HeaderIcon="{shuxm:BitmapIcon Source=ms-appx:///Resource/Navigation/DailyNote.png}"
                                             IsClickEnabled="True"/>
                                         <cwc:SettingsCard
                                             Padding="{ThemeResource SettingsExpanderItemHasIconPadding}"
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://snaphutaorp.org/features/character-data.html"
+                                            CommandParameter="https://hutao.dakang233.com/docs/features/character-data.html"
                                             Header="{shuxm:ResourceString Name=ViewAvatarPropertyHeader}"
                                             HeaderIcon="{shuxm:BitmapIcon Source=ms-appx:///Resource/Navigation/AvatarProperty.png}"
                                             IsClickEnabled="True"/>
                                         <cwc:SettingsCard
                                             Padding="{ThemeResource SettingsExpanderItemHasIconPadding}"
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://snaphutaorp.org/features/hutao-API.html"
+                                            CommandParameter="https://hutao.dakang233.com/docs/features/hutao-API.html"
                                             Header="{shuxm:ResourceString Name=ViewSpiralAbyssHeader}"
                                             HeaderIcon="{shuxm:BitmapIcon Source=ms-appx:///Resource/Navigation/SpiralAbyss.png}"
                                             IsClickEnabled="True"/>
                                         <cwc:SettingsCard
                                             Padding="{ThemeResource SettingsExpanderItemHasIconPadding}"
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://snaphutaorp.org/zh/features/imaginarium-theater.html"
+                                            CommandParameter="https://hutao.dakang233.com/docs/features/imaginarium-theater.html"
                                             Header="{shuxm:ResourceString Name=ViewRoleCombatHeader}"
                                             HeaderIcon="{shuxm:BitmapIcon Source=ms-appx:///Resource/Navigation/RoleCombat.png}"
                                             IsClickEnabled="True"/>
                                         <cwc:SettingsCard
                                             Padding="{ThemeResource SettingsExpanderItemHasIconPadding}"
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://snaphutaorp.org/features/develop-plan.html"
+                                            CommandParameter="https://hutao.dakang233.com/docs/features/develop-plan.html"
                                             Header="{shuxm:ResourceString Name=ViewCultivationHeader}"
                                             HeaderIcon="{shuxm:BitmapIcon Source=ms-appx:///Resource/Navigation/Cultivation.png}"
                                             IsClickEnabled="True"/>
                                         <cwc:SettingsCard
                                             Padding="{ThemeResource SettingsExpanderItemHasIconPadding}"
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://snaphutaorp.org/features/character-wiki.html"
+                                            CommandParameter="https://hutao.dakang233.com/docs/features/character-wiki.html"
                                             Header="{shuxm:ResourceString Name=ViewWikiAvatarHeader}"
                                             HeaderIcon="{shuxm:BitmapIcon Source=ms-appx:///Resource/Navigation/WikiAvatar.png}"
                                             IsClickEnabled="True"/>
                                         <cwc:SettingsCard
                                             Padding="{ThemeResource SettingsExpanderItemHasIconPadding}"
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://snaphutaorp.org/features/weapon-wiki.html"
+                                            CommandParameter="https://hutao.dakang233.com/docs/features/weapon-wiki.html"
                                             Header="{shuxm:ResourceString Name=ViewWikiWeaponHeader}"
                                             HeaderIcon="{shuxm:BitmapIcon Source=ms-appx:///Resource/Navigation/WikiWeapon.png}"
                                             IsClickEnabled="True"/>
                                         <cwc:SettingsCard
                                             Padding="{ThemeResource SettingsExpanderItemHasIconPadding}"
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://snaphutaorp.org/features/monster-wiki.html"
+                                            CommandParameter="https://hutao.dakang233.com/docs/features/monster-wiki.html"
                                             Header="{shuxm:ResourceString Name=ViewWikiMonsterHeader}"
                                             HeaderIcon="{shuxm:BitmapIcon Source=ms-appx:///Resource/Navigation/WikiMonster.png}"
                                             IsClickEnabled="True"/>
                                         <cwc:SettingsCard
                                             Padding="{ThemeResource SettingsExpanderItemHasIconPadding}"
                                             Command="{x:Bind shvf:FeedbackViewModel.NavigateToUriCommand}"
-                                            CommandParameter="https://snaphutaorp.org/features/hutao-settings.html"
+                                            CommandParameter="https://hutao.dakang233.com/docs/features/hutao-settings.html"
                                             Header="{shuxm:ResourceString Name=ViewSettingHeader}"
                                             HeaderIcon="{shuxm:FontIcon Glyph=&#xE713;}"
                                             IsClickEnabled="True"/>

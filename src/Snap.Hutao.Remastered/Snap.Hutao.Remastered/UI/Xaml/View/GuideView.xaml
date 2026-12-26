@@ -281,7 +281,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://snaphutaorp.org/statements/tos.html">
+                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/statements/tos.html">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementTermOfService}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -296,7 +296,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://snaphutaorp.org/statements/privacy-notice.html">
+                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/statements/privacy-notice.html">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementPrivacyPolicy}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -311,7 +311,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://github.com/FurinaChronicle/Snap.Furina.Client/issues">
+                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/statements/bug-report.html">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIssueReport}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -326,7 +326,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/blob/main/LICENSE">
+                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/LICENSE.txt">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementOpenSourceLicense}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -352,7 +352,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://snaphutaorp.org/statements/tos.html">
+                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/statements/tos.html">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementTermOfService}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -366,7 +366,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://snaphutaorp.org/statements/privacy-notice.html">
+                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/statements/privacy-notice.html">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementPrivacyPolicy}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -380,7 +380,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://github.com/FurinaChronicle/Snap.Furina.Client/issues">
+                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/statements/bug-report.html">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIssueReport}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -394,7 +394,7 @@
                                 <TextBlock>
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Hyperlink NavigateUri="https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/blob/main/LICENSE">
+                                        <Hyperlink NavigateUri="https://hutao.dakang233.com/docs/LICENSE.txt">
                                             <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementOpenSourceLicense}"/>
                                         </Hyperlink>
                                     </TextBlock.Inlines>
@@ -405,7 +405,7 @@
                                 Margin="0,4,0,0"
                                 shuxcth:ControlMaterialState.IsManaged="True"
                                 IsChecked="{x:Bind DataContext.IsDownStreamAgreed, Mode=TwoWay}">
-                                <TextBlock>
+                                <TextBlock TextWrapping="Wrap">
                                     <TextBlock.Inlines>
                                         <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementDownStream}"/>
                                     </TextBlock.Inlines>
@@ -479,6 +479,7 @@
                     </Grid.RowDefinitions>
                     <StackPanel
                         Grid.Row="0"
+                        MaxWidth="660"
                         Margin="16"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
@@ -492,6 +493,15 @@
                             Description="{x:Bind DataContext.RuntimeOptions.DataFolder, Mode=OneWay}"
                             Header="{shuxm:ResourceString Name=ViewPageSettingSetDataFolderHeader}"
                             IsClickEnabled="{x:Bind DataContext.IsSetDataFolderEnabled, Mode=OneWay}"/>
+                        <ComboBox
+                            MaxWidth="640"
+                            HorizontalAlignment="Stretch"
+                            shuxcth:ComboBoxPopupLifetime.IsManaged="True"
+                            Header="{shuxm:ResourceString Name=ViewGuideImportSource}"
+                            IsEnabled="{x:Bind DataContext.IsSetDataFolderEnabled, Mode=OneWay}"
+                            ItemsSource="{x:Bind DataContext.LegacySourceLabels, Mode=OneWay}"
+                            SelectedIndex="{x:Bind DataContext.LegacySourceIndex, Mode=TwoWay}"
+                            Visibility="{x:Bind DataContext.HasLegacySources, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}"/>
                         <cwc:SettingsCard
                             HorizontalAlignment="Stretch"
                             ActionIcon="{shuxm:FontIcon Glyph=&#xE76C;}"

@@ -43,7 +43,7 @@ public sealed partial class ExceptionWindow : Microsoft.UI.Xaml.Window, INotifyP
         this.associatedEventId = associatedEventId;
         Exception = ex.ToString();
 
-        AppWindow.Title = "Snap Hutao Exception Report";
+        AppWindow.Title = "Snap.Hutao.Extended Exception Report";
 
         AppWindowTitleBar titleBar = AppWindow.TitleBar;
         titleBar.IconShowOptions = IconShowOptions.HideIconAndSystemMenu;

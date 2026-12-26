@@ -12,16 +12,39 @@ namespace Snap.Hutao.Remastered.Core.Shell;
 
 internal static class UnpackagedStartupTask
 {
-    // Uses the same task name as HutaoNative's query/delete operations. Only
-    // creation needs a separate implementation: the native API uses MSIX aliases.
+    // The upstream native library still refers to the shared Hutao task and sh.exe.
+    // Never query or replace another edition's task.
+    private static string TaskName => $@"\Snap.Hutao.Extended\Autorun for {Environment.UserName}";
+
     [SupportedOSPlatform("windows")]
-    public static void Register(bool runElevated)
+    public static void Register(bool runElevated, bool packaged)
     {
         using WindowsIdentity identity = WindowsIdentity.GetCurrent();
         string userId = identity.User?.Value ?? throw new InvalidOperationException("The current user has no SID.");
-        string executablePath = Environment.ProcessPath ?? throw new InvalidOperationException("The current executable is unavailable.");
-        string userName = Environment.GetEnvironmentVariable("USERNAME") ?? Environment.UserName;
-        Register($@"\Hutao\Autorun for {userName}", userId, executablePath, runElevated, RunRegistration);
+        string executablePath = packaged
+            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Microsoft", "WindowsApps", "snap-hutao-extended.exe")
+            : Environment.ProcessPath ?? throw new InvalidOperationException("The current executable is unavailable.");
+        Register(TaskName, userId, executablePath, runElevated, RunRegistration);
+    }
+
+    public static (bool Enabled, bool Elevated, string? Executable) Query()
+    {
+        string? xml = Run(CreateStartInfo("/Query", "/TN", TaskName, "/XML", "/HRESULT"), allowMissing: true);
+        return xml is null ? default : ReadDefinition(XDocument.Parse(xml));
+    }
+
+    public static (bool Enabled, bool Elevated, string? Executable) ReadDefinition(XDocument task)
+    {
+        XNamespace ns = "http://schemas.microsoft.com/windows/2004/02/mit/task";
+        XElement root = task.Element(ns + "Task") ?? throw new InvalidDataException("Invalid task definition.");
+        bool enabled = (bool?)root.Element(ns + "Settings")?.Element(ns + "Enabled") ?? true;
+        bool elevated = root.Element(ns + "Principals")?.Element(ns + "Principal")?.Element(ns + "RunLevel")?.Value == "HighestAvailable";
+        return (enabled, enabled && elevated, root.Element(ns + "Actions")?.Element(ns + "Exec")?.Element(ns + "Command")?.Value);
+    }
+
+    public static void Delete()
+    {
+        Run(CreateStartInfo("/Delete", "/TN", TaskName, "/F", "/HRESULT"), allowMissing: true);
     }
 
     public static void Register(string taskName, string userId, string executablePath, bool runElevated, Action<string, string> register)
@@ -74,13 +97,19 @@ internal static class UnpackagedStartupTask
 
     public static ProcessStartInfo CreateRegistrationStartInfo(string taskName, string xmlPath)
     {
+        return CreateStartInfo("/Create", "/TN", taskName, "/XML", xmlPath, "/F", "/HRESULT");
+    }
+
+    private static ProcessStartInfo CreateStartInfo(params string[] arguments)
+    {
         ProcessStartInfo startInfo = new(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "schtasks.exe"))
         {
             UseShellExecute = false,
             CreateNoWindow = true,
             RedirectStandardError = true,
+            RedirectStandardOutput = true,
         };
-        foreach (string argument in new[] { "/Create", "/TN", taskName, "/XML", xmlPath, "/F", "/HRESULT" })
+        foreach (string argument in arguments)
         {
             startInfo.ArgumentList.Add(argument);
         }
@@ -90,10 +119,15 @@ internal static class UnpackagedStartupTask
 
     private static void RunRegistration(string taskName, string xmlPath)
     {
-        ProcessStartInfo startInfo = CreateRegistrationStartInfo(taskName, xmlPath);
+        Run(CreateRegistrationStartInfo(taskName, xmlPath), allowMissing: false);
+    }
+
+    private static string? Run(ProcessStartInfo startInfo, bool allowMissing)
+    {
         // Called on the settings operation's background thread, never the UI.
         using Process process = Process.Start(startInfo) ?? throw new InvalidOperationException("Task registration did not start.");
         Task<string> error = process.StandardError.ReadToEndAsync();
+        Task<string> output = process.StandardOutput.ReadToEndAsync();
         if (!process.WaitForExit(10000))
         {
             process.Kill();
@@ -101,9 +135,17 @@ internal static class UnpackagedStartupTask
         }
 
         string details = error.GetAwaiter().GetResult();
+        string result = output.GetAwaiter().GetResult();
+        if (allowMissing && unchecked((uint)process.ExitCode) is 0x80070002 or 0x80070003)
+        {
+            return null;
+        }
+
         if (process.ExitCode != 0)
         {
             throw new System.ComponentModel.Win32Exception(process.ExitCode, details);
         }
+
+        return result;
     }
 }

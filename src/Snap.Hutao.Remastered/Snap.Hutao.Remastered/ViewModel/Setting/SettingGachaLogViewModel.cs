@@ -130,7 +130,7 @@ public sealed partial class SettingGachaLogViewModel : Abstraction.ViewModel
         FileSystemPickerOptions pickerOptions = new()
         {
             Title = SH.ViewModelGachaLogUIGFExportPickerTitle,
-            DefaultFileName = $"Snap Hutao Remastered {SelectedUIGFVersion.ToString()}.json",
+            DefaultFileName = $"Snap.Hutao.Extended {SelectedUIGFVersion.ToString()}.json",
             FilterName = SH.ViewModelGachaLogExportFileType,
             FilterType = "*.json",
         };

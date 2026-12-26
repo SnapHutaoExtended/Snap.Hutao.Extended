@@ -12,6 +12,6 @@ public interface IInfrastructurePatchEndpoints : IInfrastructureRootAccess
 
     string PatchSnapHutao()
     {
-        return $"{Root}/patch/hutao";
+        return $"{Root}/patch/hutao?channel=extended";
     }
 }

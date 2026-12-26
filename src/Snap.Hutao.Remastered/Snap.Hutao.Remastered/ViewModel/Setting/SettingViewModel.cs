@@ -236,14 +236,11 @@ public sealed partial class SettingViewModel : Abstraction.ViewModel, INavigatio
         await taskContext.SwitchToBackgroundAsync();
         try
         {
-            bool enabled = HutaoNative.Instance.IsAutoStartTaskActiveForThisUser();
-            bool elevated = enabled && HutaoNative.Instance.IsAutoStartTaskRunElevatedForThisUser();
+            (bool enabled, bool elevated, string? executable) = UnpackagedStartupTask.Query();
             if (RuntimeEnvironment.IsUnpackaged && enabled && Environment.IsPrivilegedProcess
-                && !string.Equals(HutaoNative.Instance.GetAutoStartTaskExecutablePathForThisUser(), Environment.ProcessPath, StringComparison.OrdinalIgnoreCase))
+                && !string.Equals(executable, Environment.ProcessPath, StringComparison.OrdinalIgnoreCase))
             {
-                // Repair tasks registered by an older version with a missing
-                // WindowsApps alias, or after moving the unpackaged executable.
-                HutaoNative.Instance.CreateAutoStartTaskForThisUser(elevated);
+                UnpackagedStartupTask.Register(elevated, packaged: false);
             }
 
             await taskContext.SwitchToMainThreadAsync();
@@ -358,47 +355,17 @@ public sealed partial class SettingViewModel : Abstraction.ViewModel, INavigatio
             return;
         }
 
-        bool previousElevation = IsStartupAsAdminEnabled;
-        bool recreatePackagedTask = RuntimeEnvironment.IsPackaged && IsStartupEnabled && previousElevation != runElevated;
         IsStartupUpdating = true;
         try
         {
             await taskContext.SwitchToBackgroundAsync();
             if (isEnabled)
             {
-                if (recreatePackagedTask)
-                {
-                    // The native packaged implementation only enables existing
-                    // tasks. Keep its delete/recreate contract for level changes,
-                    // and restore the original task if recreation fails.
-                    HutaoNative.Instance.DeleteAutoStartTaskForThisUser();
-                    try
-                    {
-                        HutaoNative.Instance.CreateAutoStartTaskForThisUser(runElevated);
-                    }
-                    catch (Exception registrationError)
-                    {
-                        try
-                        {
-                            HutaoNative.Instance.CreateAutoStartTaskForThisUser(previousElevation);
-                        }
-                        catch (Exception rollbackError)
-                        {
-                            throw new AggregateException(registrationError, rollbackError);
-                        }
-
-                        throw;
-                    }
-                }
-                else
-                {
-                    HutaoNative.Instance.CreateAutoStartTaskForThisUser(runElevated);
-                }
+                UnpackagedStartupTask.Register(runElevated, RuntimeEnvironment.IsPackaged);
             }
             else
             {
-                // Delete the task if disabled
-                HutaoNative.Instance.DeleteAutoStartTaskForThisUser();
+                UnpackagedStartupTask.Delete();
             }
 
             await taskContext.SwitchToMainThreadAsync();

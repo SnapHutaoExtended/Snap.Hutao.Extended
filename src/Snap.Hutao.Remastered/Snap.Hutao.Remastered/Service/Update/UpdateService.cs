@@ -23,8 +23,8 @@ namespace Snap.Hutao.Remastered.Service.Update;
 [Service(ServiceLifetime.Singleton, typeof(IUpdateService))]
 public sealed partial class UpdateService : IUpdateService
 {
-    private const string AppInstallerPath = "/_assets/Snap.Furina.Client.appinstaller";
-    private const string PublishPackageName = "Snap.Furina.Client";
+    private const string AppInstallerPath = "/_assets/Snap.Hutao.Extended.appinstaller";
+    private const string PublishPackageName = "Snap.Hutao.Extended";
 
     // Avoid injecting services directly
     private readonly IServiceProvider serviceProvider;

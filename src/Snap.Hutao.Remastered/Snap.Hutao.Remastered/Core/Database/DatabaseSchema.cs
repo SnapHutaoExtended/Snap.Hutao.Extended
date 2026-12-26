@@ -30,8 +30,25 @@ internal static class DatabaseSchema
         string stagingPath = Path.Combine(destinationDirectory, $"Userdata.import-{Guid.NewGuid():N}.db");
         try
         {
-            CopyUserDatabase(Path.Combine(sourceDirectory, UserDatabaseFileName), stagingPath);
-            Upgrade(new SqliteConnectionStringBuilder { DataSource = stagingPath }.ToString(), targetMigration: null, requireHistory: true);
+            // Upgrade a consistent read-only snapshot. Only the signed-out copy goes to disk.
+            using SqliteConnection snapshot = new("Data Source=:memory:;Foreign Keys=False;Pooling=False");
+            snapshot.Open();
+            CopyUserDatabase(Path.Combine(sourceDirectory, UserDatabaseFileName), snapshot);
+            Upgrade(snapshot, targetMigration: null, requireHistory: true);
+
+            using SqliteCommand export = snapshot.CreateCommand();
+            export.CommandText = """
+                DELETE FROM daily_notes;
+                DELETE FROM users;
+                DELETE FROM game_accounts;
+                DELETE FROM object_cache;
+                DELETE FROM settings WHERE "Key" NOT LIKE 'Snap::Hutao::GachaLog::%'
+                    AND "Key" NOT LIKE 'Snap::Hutao::Cultivation::%'
+                    AND "Key" NOT LIKE 'Snap::Hutao::UI::Home::%';
+                VACUUM INTO $path;
+                """;
+            export.Parameters.AddWithValue("$path", stagingPath);
+            export.ExecuteNonQuery();
             File.Move(stagingPath, Path.Combine(destinationDirectory, PendingUserDatabaseFileName), overwrite: true);
         }
         finally
@@ -84,6 +101,15 @@ internal static class DatabaseSchema
 
     public static void CopyUserDatabase(string sourcePath, string destinationPath)
     {
+        SqliteConnectionStringBuilder builder = new() { DataSource = destinationPath, Pooling = false };
+        using SqliteConnection destination = new(builder.ToString());
+        destination.Open();
+        CopyUserDatabase(sourcePath, destination);
+        SetDeleteJournalMode(destination);
+    }
+
+    private static void CopyUserDatabase(string sourcePath, SqliteConnection destination)
+    {
         SqliteConnectionStringBuilder builder = new()
         {
             DataSource = sourcePath,
@@ -92,15 +118,7 @@ internal static class DatabaseSchema
         };
         using SqliteConnection source = new(builder.ToString());
         source.Open();
-
-        builder.DataSource = destinationPath;
-        builder.Mode = SqliteOpenMode.ReadWriteCreate;
-        using SqliteConnection destination = new(builder.ToString());
-        destination.Open();
         source.BackupDatabase(destination);
-
-        // Publish a standalone file even if the source uses write-ahead logging.
-        SetDeleteJournalMode(destination);
     }
 
     private static void SetDeleteJournalMode(SqliteConnection connection)
@@ -115,6 +133,17 @@ internal static class DatabaseSchema
 
     private static int Upgrade(string connectionString, string? targetMigration, bool requireHistory)
     {
+        // SQLite cannot change foreign_keys inside a transaction. Table rebuilds need
+        // it disabled on this private connection; all constraints are checked before commit.
+        SqliteConnectionStringBuilder builder = new(connectionString) { ForeignKeys = false, Pooling = false };
+        using SqliteConnection connection = new(builder.ToString());
+        connection.Open();
+
+        return Upgrade(connection, targetMigration, requireHistory);
+    }
+
+    private static int Upgrade(SqliteConnection connection, string? targetMigration, bool requireHistory)
+    {
         int targetCount = DatabaseMigrations.All.Length;
         if (targetMigration is not null)
         {
@@ -125,12 +154,6 @@ internal static class DatabaseSchema
             }
             targetCount = index + 1;
         }
-
-        // SQLite cannot change foreign_keys inside a transaction. Table rebuilds need
-        // it disabled on this private connection; all constraints are checked before commit.
-        SqliteConnectionStringBuilder builder = new(connectionString) { ForeignKeys = false, Pooling = false };
-        using SqliteConnection connection = new(builder.ToString());
-        connection.Open();
 
         // The write lock precedes the history read, so concurrent app starts cannot both
         // decide that the same migration is pending. Disposal rolls back every failure.

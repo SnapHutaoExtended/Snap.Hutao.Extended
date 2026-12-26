@@ -26,7 +26,7 @@ public sealed class UpdateLogContentProvider : IWebView2ContentProvider
         string rootDomain = serviceProvider.GetRequiredService<IServerDomainService>().GetRootDomain();
 
         ArgumentNullException.ThrowIfNull(CoreWebView2);
-        string updateLogUrl = $"{rootDomain}/statements/latest.html";
+        string updateLogUrl = $"{rootDomain}/docs/statements/latest.html";
         CoreWebView2.AddWebResourceRequestedFilter(updateLogUrl, CoreWebView2WebResourceContext.Document);
         CoreWebView2.NewWindowRequested += OnNewWindowRequested;
         CoreWebView2.WebResourceRequested += OnWebResourceRequested;

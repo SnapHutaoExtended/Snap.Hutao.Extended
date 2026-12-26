@@ -104,7 +104,7 @@ internal static class TileRefreshActivation
     /// </summary>
     private static bool ShouldRunHeadless()
     {
-        string instanceKey = "Snap.Furina.Client" + AppDataPaths.InstanceSuffix;
+        string instanceKey = "Snap.Hutao.Extended" + AppDataPaths.InstanceSuffix;
 
         // 枚举命名实例，只读不注册。
         foreach (AppInstance instance in AppInstance.GetInstances())

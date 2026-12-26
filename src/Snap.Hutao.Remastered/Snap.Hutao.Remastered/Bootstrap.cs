@@ -132,7 +132,7 @@ public static partial class Bootstrap
         // By adding the using statement, we can dispose the injected services when closing
         using (ServiceProvider serviceProvider = DependencyInjection.Initialize(true))
         {
-            Thread.CurrentThread.Name = "Snap Hutao Remastered Application Main Thread";
+            Thread.CurrentThread.Name = "Snap.Hutao.Extended Application Main Thread";
 
             // Register URL protocol for unpackaged mode
             RuntimeEnvironment.TryRegisterProtocol();

@@ -21,7 +21,7 @@ namespace Snap.Hutao.Remastered.Service.DailyNote;
 [Service(ServiceLifetime.Singleton, typeof(ITileRefreshScheduler))]
 internal sealed partial class TileRefreshScheduler : ITileRefreshScheduler
 {
-    internal const string TaskNamePrefix = "Snap Hutao Tile Refresh";
+    internal const string TaskNamePrefix = "Snap.Hutao.Extended Tile Refresh";
 
     /// <summary>
     /// 任务名带当前用户标识。计划任务在同一台机器上是共享的：多个 Windows 用户

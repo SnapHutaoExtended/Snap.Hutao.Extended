@@ -6,13 +6,28 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $publish = (Resolve-Path -LiteralPath $PublishDirectory).Path
+# A non-default PublishDir must carry the same physical files as the layout in bin.
+$source = Join-Path $PSScriptRoot '../src/Snap.Hutao.Remastered/Snap.Hutao.Remastered'
+foreach ($folder in 'Assets', 'Resource') {
+    $base = (Resolve-Path -LiteralPath (Join-Path $source $folder)).Path
+    foreach ($item in Get-ChildItem -LiteralPath $base -Recurse -File) {
+        $relative = $item.FullName.Substring($base.Length + 1)
+        if ($folder -eq 'Resource' -and $relative -match '^Localization[\\/]') { continue }
+        $deployed = Join-Path (Join-Path $publish $folder) $relative
+        if (-not (Test-Path -LiteralPath $deployed -PathType Leaf) -or
+            (Get-FileHash -LiteralPath $deployed).Hash -ne (Get-FileHash -LiteralPath $item.FullName).Hash) {
+            throw "Missing or stale published file: $folder/$relative"
+        }
+    }
+}
+
 if ($RuntimeKind -eq 'NativeAOT') {
     # Includes native PE, absence of CoreCLR/primary managed DLL, XAML and payload checks.
     & (Join-Path $PSScriptRoot 'Test-NativePublish.ps1') -PublishDirectory $publish
     return
 }
 
-foreach ($name in @('Snap.Hutao.Remastered.exe', 'Snap.Hutao.Remastered.dll', 'coreclr.dll',
+foreach ($name in @('Snap.Hutao.Extended.exe', 'Snap.Hutao.Extended.dll', 'coreclr.dll',
         'hostfxr.dll', 'hostpolicy.dll', 'resources.pri')) {
     if ((Get-Item -LiteralPath (Join-Path $publish $name)).Length -eq 0) {
         throw "Empty R2R publish file: $name"
@@ -21,7 +36,7 @@ foreach ($name in @('Snap.Hutao.Remastered.exe', 'Snap.Hutao.Remastered.dll', 'c
 
 # Inspect the primary assembly's ReadyToRun header, rather than mistaking the
 # native apphost (which also has no CLR header) for the application runtime.
-$stream = [IO.File]::OpenRead((Join-Path $publish 'Snap.Hutao.Remastered.dll'))
+$stream = [IO.File]::OpenRead((Join-Path $publish 'Snap.Hutao.Extended.dll'))
 $reader = [IO.BinaryReader]::new($stream)
 try {
     $stream.Position = 0x3c

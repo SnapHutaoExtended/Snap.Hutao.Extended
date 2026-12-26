@@ -63,7 +63,7 @@ internal static class ToastNotificationHost
 
     internal static string GetShortcutPath(int processId)
     {
-        return Path.Combine(Path.GetTempPath(), $"SnapHutaoToastHost.{processId}.lnk");
+        return Path.Combine(Path.GetTempPath(), $"SnapHutaoExtendedToastHost.{processId}.lnk");
     }
 
     private static void DeleteLaunchShortcut(string path)
@@ -270,9 +270,9 @@ internal static class ToastNotificationHost
         get
         {
 #if DEBUG
-            return "Snap Hutao Remastered Dev";
+            return "Snap.Hutao.Extended Dev";
 #else
-            return "Snap Hutao Remastered";
+            return "Snap.Hutao.Extended";
 #endif
         }
     }

@@ -53,10 +53,10 @@ public sealed class ShellLinkInterop : IShellLinkInterop
             string shortcutFileName = $"{SH.AppName} - {SH.ViewPageLaunchGameAction}.lnk";
             string target = Path.Combine(desktop, shortcutFileName);
 
-            // Try creating a .lnk via the native COM CreateLink with furinachronicle-hutao://launch URI as target
+            // Try creating a .lnk via the native COM CreateLink with snap-hutao-extended://launch URI as target
             try
             {
-                FileSystem.CreateLink("furinachronicle-hutao://launch", "", targetLogoPath, target);
+                FileSystem.CreateLink("snap-hutao-extended://launch", "", targetLogoPath, target);
                 return true;
             }
             catch
@@ -65,7 +65,7 @@ public sealed class ShellLinkInterop : IShellLinkInterop
                 string urlTarget = target.Replace(".lnk", ".url");
                 string urlContent = $$"""
                     [InternetShortcut]
-                    URL=furinachronicle-hutao://launch
+                    URL=snap-hutao-extended://launch
                     IconFile={{targetLogoPath}}
                     IconIndex=0
                     """;

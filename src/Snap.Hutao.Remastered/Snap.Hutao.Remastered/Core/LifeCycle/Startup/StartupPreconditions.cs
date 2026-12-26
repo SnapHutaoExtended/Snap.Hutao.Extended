@@ -22,11 +22,11 @@ internal static class StartupPreconditions
     public static void ShowExistingInstanceUnreachable()
     {
         const string Message = """
-            已有一个 Snap Hutao Remastered 实例正在运行，但无法将本次启动转交给它（可能以管理员身份运行）。
+            已有一个 Snap.Hutao.Extended 实例正在运行，但无法将本次启动转交给它（可能以管理员身份运行）。
             请从任务栏恢复正在运行的实例。
-            Another Snap Hutao Remastered instance is already running but this launch could not be handed to it (it may be running elevated). Restore it from the taskbar.
+            Another Snap.Hutao.Extended instance is already running but this launch could not be handed to it (it may be running elevated). Restore it from the taskbar.
             """;
-        HutaoNative.Instance.ShowErrorMessage("Snap Hutao Remastered", Message);
+        HutaoNative.Instance.ShowErrorMessage("Snap.Hutao.Extended", Message);
     }
 
     public static void WarnIfWindowsVersionUnsupported()
@@ -39,8 +39,8 @@ internal static class StartupPreconditions
         if (!LocalSetting.Get(SettingKeys.LowWindowsVersionWarningShown, false))
         {
             const string Message = """
-                Snap Hutao Remastered 无法在版本低于 10.0.19045.5371 的 Windows 上运行，请更新系统。
-                Snap Hutao Remastered cannot run on Windows versions earlier than 10.0.19045.5371. Please update your system.
+                Snap.Hutao.Extended 无法在版本低于 10.0.19045.5371 的 Windows 上运行，请更新系统。
+                Snap.Hutao.Extended cannot run on Windows versions earlier than 10.0.19045.5371. Please update your system.
                 """;
             HutaoNative.Instance.ShowErrorMessage("Warning | 警告", Message);
             LocalSetting.Set(SettingKeys.LowWindowsVersionWarningShown, true);

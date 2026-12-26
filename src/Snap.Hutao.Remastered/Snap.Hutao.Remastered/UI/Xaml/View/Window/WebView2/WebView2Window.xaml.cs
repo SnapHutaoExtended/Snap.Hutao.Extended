@@ -161,8 +161,15 @@ public sealed partial class WebView2Window : Microsoft.UI.Xaml.Window,
                     CoreWebView2Environment environment = await CoreWebView2Environment.CreateWithOptionsAsync(null, userDataFolder, options);
                     await WebView.EnsureCoreWebView2Async(environment);
                 }
-                catch (SEHException)
+                catch (Exception ex) when (ex is ExternalException or IOException or InvalidOperationException or UnauthorizedAccessException)
                 {
+                    // The runtime can be registered even when its binaries cannot be loaded.
+                    if (!loadCts.IsCancellationRequested)
+                    {
+                        WebView2LoadFailedHintText.Visibility = Visibility.Visible;
+                        WebView.Visibility = Visibility.Collapsed;
+                    }
+
                     return;
                 }
 

@@ -118,22 +118,25 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AppDevNameAndVersion" xml:space="preserve">
-    <value>Snap.Furina Dev · {0}</value>
+    <value>Snap.Hutao.Extended Dev · {0}</value>
   </data>
   <data name="AppElevatedDevNameAndVersion" xml:space="preserve">
-    <value>Snap.Furina Dev · {0}</value>
+    <value>Snap.Hutao.Extended Dev · {0}</value>
   </data>
   <data name="AppElevatedNameAndVersion" xml:space="preserve">
-    <value>Snap.Furina · {0}</value>
+    <value>Snap.Hutao.Extended · {0}</value>
   </data>
   <data name="AppName" xml:space="preserve">
-    <value>Snap.Furina</value>
+    <value>Snap.Hutao.Extended</value>
   </data>
   <data name="AppDevName" xml:space="preserve">
-    <value>Snap.Furina Dev</value>
+    <value>Snap.Hutao.Extended Dev</value>
   </data>
   <data name="AppNameAndVersion" xml:space="preserve">
-    <value>Snap.Furina · {0}</value>
+    <value>Snap.Hutao.Extended · {0}</value>
+  </data>
+  <data name="ViewPageSettingEditionDescription" xml:space="preserve">
+    <value>A self-hosted distribution based on Snap Hutao Remastered, maintained by SnapHutaoExtended.</value>
   </data>
   <data name="ContentDialogCancelCloseButtonText" xml:space="preserve">
     <value>Cancel</value>
@@ -193,19 +196,19 @@
     <value>Game Launcher</value>
   </data>
   <data name="CoreWindowingNotifyIconPromotedHint" xml:space="preserve">
-    <value>Snap Hutao is running in the background</value>
+    <value>Snap.Hutao.Extended is running in the background</value>
   </data>
   <data name="CoreWindowingNotifyIconViewLabel" xml:space="preserve">
     <value>Window</value>
   </data>
   <data name="GuideWindowTitle" xml:space="preserve">
-    <value>Welcome to Snap Hutao, Traveler</value>
+    <value>Welcome to Snap.Hutao.Extended, Traveler</value>
   </data>
   <data name="ViewGuideStepAgreementCopyInstruction" xml:space="preserve">
     <value>Copy the text below</value>
   </data>
   <data name="ViewGuideStepAgreementDownStream" xml:space="preserve">
-    <value>and is not affiliated with DGP Studio or the original author</value>
+    <value>I understand that Snap.Hutao.Extended is an independent fork, unaffiliated with DGP Studio or the Remastered team.</value>
   </data>
   <data name="MetadataSpecialNameMetaAvatarSexProInfoPronounBoyGirlD" xml:space="preserve">
     <value>&lt;color=#1E90FF&gt;Prince&lt;/color&gt;/&lt;color=#FFB6C1&gt;Princess&lt;/color&gt;</value>
@@ -612,16 +615,16 @@
     <value>Deleted {1} wish records from UID: {0}</value>
   </data>
   <data name="ServerGachaLogServiceInsufficientRecordSlot" xml:space="preserve">
-    <value>Reached max allowed number of wish history archives on Snap Hutao Cloud</value>
+    <value>Reached max allowed number of wish history archives on Snap.Hutao.Extended Cloud</value>
   </data>
   <data name="ServerGachaLogServiceInsufficientTime" xml:space="preserve">
     <value>No valid wish history backup service privilege</value>
   </data>
   <data name="ServerGachaLogServiceInvalidGachaLogData" xml:space="preserve">
-    <value>Wish history data contains invalid item, unable to be uploaded to Snap Hutao Cloud</value>
+    <value>Wish history data contains invalid item, unable to be uploaded to Snap.Hutao.Extended Cloud</value>
   </data>
   <data name="ServerGachaLogServiceServerDatabaseError" xml:space="preserve">
-    <value>Abnormal data found, unable to be uploaded to Snap Hutao Cloud. Please do not upload across accounts or you may attempt to delete cloud data and try to upload again.</value>
+    <value>Abnormal data found, unable to be uploaded to Snap.Hutao.Extended Cloud. Please do not upload across accounts or you may attempt to delete cloud data and try to upload again.</value>
   </data>
   <data name="ServerGachaLogServiceUploadEntrySucceed" xml:space="preserve">
     <value>Uploaded {1} wish records to UID: {0}, {2} records saved</value>
@@ -630,7 +633,7 @@
     <value>Device ID cannot be null</value>
   </data>
   <data name="ServerPassportLoginRequired" xml:space="preserve">
-    <value>Please login or register Snap Hutao account first</value>
+    <value>Please login or register Snap.Hutao.Extended account first</value>
   </data>
   <data name="ServerPassportLoginSucceed" xml:space="preserve">
     <value>Login successfully</value>
@@ -726,16 +729,16 @@
     <value>Upload Sprial Abyss record failed. The record for the current UID is still being processed. Please do not repeat the operation.</value>
   </data>
   <data name="ServerRecordUploadSuccessAndGachaLogServiceTimeExtended" xml:space="preserve">
-    <value>Uploaded Spiral Abyss record successfully. Received a privilege extension for Snap Hutao Cloud service.</value>
+    <value>Uploaded Spiral Abyss record successfully. Received a privilege extension for Snap.Hutao.Extended Cloud service.</value>
   </data>
   <data name="ServerRecordUploadSuccessButNoPassport" xml:space="preserve">
-    <value>Uploaded abyss record successfully. No Snap Hutao Cloud privilege received as no Snap Hutao account logged in.</value>
+    <value>Uploaded abyss record successfully. No Snap.Hutao.Extended Cloud privilege received as no Snap.Hutao.Extended account logged in.</value>
   </data>
   <data name="ServerRecordUploadSuccessButNoSuchUser" xml:space="preserve">
-    <value>Uploaded abyss record successfully. No Snap Hutao Cloud privilege received as no Snap Hutao account found.</value>
+    <value>Uploaded abyss record successfully. No Snap.Hutao.Extended Cloud privilege received as no Snap.Hutao.Extended account found.</value>
   </data>
   <data name="ServerRecordUploadSuccessButNotFirstTimeAtCurrentSchedule" xml:space="preserve">
-    <value>Successfully uploaded Spiral Abyss record. No Snap Hutao Cloud privilege received as this is not the first upload of current schedule.</value>
+    <value>Successfully uploaded Spiral Abyss record. No Snap.Hutao.Extended Cloud privilege received as this is not the first upload of current schedule.</value>
   </data>
   <data name="ServiceAchievementImportResult" xml:space="preserve">
     <value>New: {0} Achievements | Updated: {1} Achievements | Delete: {2} Achievements</value>
@@ -906,7 +909,7 @@
     <value>No Wallpaper</value>
   </data>
   <data name="ServiceCloseButtonBehaviorTypeExit" xml:space="preserve">
-    <value>Exit Snap Hutao</value>
+    <value>Exit Snap.Hutao.Extended</value>
   </data>
   <data name="ServiceCloseButtonBehaviorTypeMinimize" xml:space="preserve">
     <value>Minimize to tray</value>
@@ -1006,7 +1009,7 @@
     <value>HoYoLab account does not support refreshing wish history using SToken</value>
   </data>
   <data name="ServiceGachaLogUrlProviderUrlLanguageNotMatchCurrentLocale" xml:space="preserve">
-    <value>URL language: {0} does not match Snap Hutao language: {1}, please retry after switching client language to target URL language</value>
+    <value>URL language: {0} does not match Snap.Hutao.Extended language: {1}, please retry after switching client language to target URL language</value>
   </data>
   <data name="ServiceGachaStatisticsFactoryItemIdInvalid" xml:space="preserve">
     <value>Unsupported Item ID: {0}</value>
@@ -1063,7 +1066,7 @@
     <value>Failed to kill the process</value>
   </data>
   <data name="ServiceGameStopProcessAccessDenied" xml:space="preserve">
-    <value>Permission to end the game process was denied. Run Snap Hutao as administrator and try again</value>
+    <value>Permission to end the game process was denied. Run Snap.Hutao.Extended as administrator and try again</value>
   </data>
   <data name="ServiceGameLaunchPhaseProcessExited" xml:space="preserve">
     <value>Game process closed</value>
@@ -1078,7 +1081,7 @@
     <value>The target server matches the current local game resources, no conversion needed</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeClientNotElevated" xml:space="preserve">
-    <value>Snap Hutao should be run in administrator privilege before using Embedded Yae</value>
+    <value>Snap.Hutao.Extended should be run in administrator privilege before using Embedded Yae</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeErrorSystemIntegrityPolicyViolation" xml:space="preserve">
     <value>Injection failed, possibly due to Windows Defender App &amp; Browser Control &gt; Smart App Control policy blocking the operation. Please try turning it off.</value>
@@ -1191,7 +1194,7 @@ Space Available: {2}</value>
     <value>Failed to parse Metadata validation file</value>
   </data>
   <data name="ServiceMetadataVersionNotSupported" xml:space="preserve">
-    <value>Your Snap Hutao is outdated. Please update as soon as possible.</value>
+    <value>Your Snap.Hutao.Extended is outdated. Please update as soon as possible.</value>
   </data>
   <data name="ServicePackageAdvancedExecuteOperationCanceledTitle" xml:space="preserve">
     <value>Game resource operation canceled</value>
@@ -1413,7 +1416,7 @@ Space Available: {2}</value>
     <value>You may change this behavior later in settings</value>
   </data>
   <data name="ViewDialogCloseButtonBehaviorSetDialogHint" xml:space="preserve">
-    <value>Features like Realtime Notes data refresh requires Snap Hutao running in background</value>
+    <value>Features like Realtime Notes data refresh requires Snap.Hutao.Extended running in background</value>
   </data>
   <data name="ViewDialogCloseButtonBehaviorSetDialogTitle" xml:space="preserve">
     <value>Close Window</value>
@@ -1563,22 +1566,22 @@ Space Available: {2}</value>
     <value>Configure Geetest CAPTCHA Verficaition API</value>
   </data>
   <data name="ViewDialogHutaoPassportLoginTitle" xml:space="preserve">
-    <value>Login to Snap Hutao Passport</value>
+    <value>Login to Snap.Hutao.Extended Passport</value>
   </data>
   <data name="ViewDialogHutaoPassportRegisterTitle" xml:space="preserve">
-    <value>Signup Snap Hutao Passport</value>
+    <value>Signup Snap.Hutao.Extended Passport</value>
   </data>
   <data name="ViewDialogHutaoPassportResetPasswordTitle" xml:space="preserve">
-    <value>Reset Password of Snap Hutao Passport</value>
+    <value>Reset Password of Snap.Hutao.Extended Passport</value>
   </data>
   <data name="ViewDialogHutaoPassportResetUserNameTitle" xml:space="preserve">
     <value>Reset Email of Hutao Passport</value>
   </data>
   <data name="ViewDialogHutaoPassportUnregisterTitle" xml:space="preserve">
-    <value>Delete Snap Hutao Passport</value>
+    <value>Delete Snap.Hutao.Extended Passport</value>
   </data>
   <data name="ViewDialogHutaoPassportUseRedeemCodeTitle" xml:space="preserve">
-    <value>Use Snap Hutao Cloud Redeem Code</value>
+    <value>Use Snap.Hutao.Extended Cloud Redeem Code</value>
   </data>
   <data name="ViewDialogImportExportApp" xml:space="preserve">
     <value>Export App</value>
@@ -1737,7 +1740,7 @@ Space Available: {2}</value>
     <value>Issue Reporting Approach and Process</value>
   </data>
   <data name="ViewGuideStepAgreementOpenSourceLicense" xml:space="preserve">
-    <value>Snap Hutao Remastered Open Source License</value>
+    <value>Snap.Hutao.Extended Open Source License</value>
   </data>
   <data name="ViewGuideStepAgreementPrivacyPolicy" xml:space="preserve">
     <value>User Data and Privacy Policy</value>
@@ -1758,34 +1761,34 @@ Space Available: {2}</value>
     <value>* The default data folder will be deleted during uninstallation, you can change it in settings later</value>
   </data>
   <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
-    <value>Import data from an older version</value>
+    <value>Import previous data</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
-    <value>Select the folder containing Userdata.db to copy it into the data folder shown above.</value>
+    <value>Copy records from Userdata.db and leave the original untouched. Sign in again and set up Real-Time Notes after importing.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
-    <value>This is the current data folder. Select the folder containing the old database.</value>
+    <value>This is the current data folder. Choose the previous one.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
-    <value>The imported database will be used after restart. The current database will be saved in the current data folder with a filename starting with Userdata.before-import. Continue importing?</value>
+    <value>Restarting replaces the current database without merging. A backup will be saved as Userdata.before-import-*.db. Continue?</value>
   </data>
   <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
-    <value>Userdata.db was not found. Select the folder that contains the database.</value>
+    <value>No Userdata.db was found in this folder.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
-    <value>The imported database is ready and will be used after restart.</value>
+    <value>Your records will be imported on restart.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
-    <value>Could not import your data. {0}</value>
+    <value>Import failed. {0}</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
-    <value>The current database will be used for this session. The imported copy was kept and will be retried on the next launch. {0}</value>
+    <value>Using the current database. Import will retry on the next launch. {0}</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>Environments</value>
   </data>
   <data name="ViewGuideStepEnvironmentAfterInstallDescription" xml:space="preserve">
-    <value>Restart Snap Hutao after the installation to check if it takes effect</value>
+    <value>Restart Snap.Hutao.Extended after the installation to check if it takes effect</value>
   </data>
   <data name="ViewGuideStepEnvironmentFontDescription1" xml:space="preserve">
     <value>If icons above are mojibake or unable to load, please visit</value>
@@ -1821,7 +1824,7 @@ Space Available: {2}</value>
     <value>Image Assets Settings</value>
   </data>
   <data name="ViewGuideStepStaticResourceSettingHint" xml:space="preserve">
-    <value>* Unless uninstall and reinstall Snap Hutao, you cannot change this setting</value>
+    <value>* Unless uninstall and reinstall Snap.Hutao.Extended, you cannot change this setting</value>
   </data>
   <data name="ViewGuideStepStaticResourceSettingMinimumHeader" xml:space="preserve">
     <value>Image Assets Package</value>
@@ -2115,13 +2118,13 @@ Space Available: {2}</value>
     <value>Are you sure to delete archive {0}?</value>
   </data>
   <data name="ViewModelGachaLogRetrieveFromHutaoCloudProgress" xml:space="preserve">
-    <value>Sync Wish History from Snap Hutao Cloud Service</value>
+    <value>Sync Wish History from Snap.Hutao.Extended Cloud Service</value>
   </data>
   <data name="ViewModelGachaLogUIGFExportPickerTitle" xml:space="preserve">
     <value>Export UIGF JSON file to the selected path</value>
   </data>
   <data name="ViewModelGachaLogUploadToHutaoCloudProgress" xml:space="preserve">
-    <value>Uploading to Snap Hutao Cloud Service</value>
+    <value>Uploading to Snap.Hutao.Extended Cloud Service</value>
   </data>
   <data name="ViewModelGachaLogDeleteHutaoCloudTitle" xml:space="preserve">
     <value>Delete Hutao Cloud Save</value>
@@ -2277,7 +2280,7 @@ Space Available: {2}</value>
     <value>Switch game account failed</value>
   </data>
   <data name="ViewModelNotifyIconRestartAsElevatedErrorHint" xml:space="preserve">
-    <value>Encountered a problem while restarting Snap Hutao, please restart manually</value>
+    <value>Encountered a problem while restarting Snap.Hutao.Extended, please restart manually</value>
   </data>
   <data name="ViewModelOverlayCatalogHotKeyDisplayName" xml:space="preserve">
     <value>Hotkey Display Hints</value>
@@ -2484,7 +2487,7 @@ Space Available: {2}</value>
     <value>Embedded Yae requires administrator privileges to start and inject into the game</value>
   </data>
   <data name="ViewModelYaeProcessNotElevatedTitle" xml:space="preserve">
-    <value>Snap Hutao has insufficient permissions</value>
+    <value>Snap.Hutao.Extended has insufficient permissions</value>
   </data>
   <data name="ViewOverlayDisableShowDamageTextToolTip" xml:space="preserve">
     <value>Disable Damage Numbers</value>
@@ -2736,7 +2739,7 @@ Space Available: {2}</value>
     <value>Notification Settings</value>
   </data>
   <data name="ViewPageDailyNoteNotificationUnavailableHint" xml:space="preserve">
-    <value>Snap Hutao notification permission has been disabled</value>
+    <value>Snap.Hutao.Extended notification permission has been disabled</value>
   </data>
   <data name="ViewPageDailyNoteRefresh" xml:space="preserve">
     <value>Refresh</value>
@@ -2766,7 +2769,7 @@ Space Available: {2}</value>
     <value>Refresh</value>
   </data>
   <data name="ViewPageDailyNoteSettingRefreshNotifyIconFailedToCreateHint" xml:space="preserve">
-    <value>Notification area icon is disabled, auto-refresh will not be executed after Snap Hutao is closed</value>
+    <value>Notification area icon is disabled, auto-refresh will not be executed after Snap.Hutao.Extended is closed</value>
   </data>
   <data name="ViewPageDailyNoteSilentModeDescription" xml:space="preserve">
     <value>Do not disturb during Genshin gaming</value>
@@ -2814,10 +2817,10 @@ Space Available: {2}</value>
     <value>No Result</value>
   </data>
   <data name="ViewPageFeedbackServerStatusDescription" xml:space="preserve">
-    <value>Snap Hutao Service Availability Monitor</value>
+    <value>Snap.Hutao.Extended Service Availability Monitor</value>
   </data>
   <data name="ViewPageFeedbackServerStatusHeader" xml:space="preserve">
-    <value>Snap Hutao Services</value>
+    <value>Snap.Hutao.Extended Services</value>
   </data>
   <data name="ViewPageGachaLogAggressiveRefresh" xml:space="preserve">
     <value>Full Refresh</value>
@@ -2826,7 +2829,7 @@ Space Available: {2}</value>
     <value>No wish history data</value>
   </data>
   <data name="ViewPageGachaLogHutaoCloud" xml:space="preserve">
-    <value>Snap Hutao Cloud</value>
+    <value>Snap.Hutao.Extended Cloud</value>
   </data>
   <data name="ViewPageGachaLogHutaoCloudAfdianPurchaseDescription" xml:space="preserve">
     <value>Go to Afdian to Buy Related Services</value>
@@ -2844,7 +2847,7 @@ Space Available: {2}</value>
     <value>No Hutao Cloud record</value>
   </data>
   <data name="ViewPageGachaLogHutaoCloudNotAllowed" xml:space="preserve">
-    <value>Snap Hutao Cloud Service Expired</value>
+    <value>Snap.Hutao.Extended Cloud Service Expired</value>
   </data>
   <data name="ViewPageGachaLogHutaoCloudRetrieve" xml:space="preserve">
     <value>Download cloud archive of this UID</value>
@@ -2904,7 +2907,7 @@ Space Available: {2}</value>
     <value>Four Star Weapons</value>
   </data>
   <data name="ViewPageGachaLogRecoverFromHutaoCloudDescription" xml:space="preserve">
-    <value>Recover Wish Records from Snap Hutao Cloud</value>
+    <value>Recover Wish Records from Snap.Hutao.Extended Cloud</value>
   </data>
   <data name="ViewPageGachaLogRefresh" xml:space="preserve">
     <value>Refresh</value>
@@ -2937,10 +2940,10 @@ Space Available: {2}</value>
     <value>Battle time</value>
   </data>
   <data name="ViewPageHomeGreetingTextCommon1" xml:space="preserve">
-    <value>Snap Hutao has launched the game for you {0} times</value>
+    <value>Snap.Hutao.Extended has launched the game for you {0} times</value>
   </data>
   <data name="ViewPageHomeGreetingTextCommon2" xml:space="preserve">
-    <value>You have launched Snap Hutao {0} times</value>
+    <value>You have launched Snap.Hutao.Extended {0} times</value>
   </data>
   <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
     <value>Welcome to Teyvat, Traveler!</value>
@@ -3021,7 +3024,7 @@ Space Available: {2}</value>
     <value>Teams</value>
   </data>
   <data name="ViewPageHutaoPassportCDNCloudDescription" xml:space="preserve">
-    <value>After obtaining the duration, you will be able to select the Chinese CDN mirror when updating Snap Hutao version for a better experience.</value>
+    <value>After obtaining the duration, you will be able to select the Chinese CDN mirror when updating Snap.Hutao.Extended version for a better experience.</value>
   </data>
   <data name="ViewPageHutaoPassportCDNCloudHeader" xml:space="preserve">
     <value>Hutao Cloud CDN Service</value>
@@ -3048,7 +3051,7 @@ Space Available: {2}</value>
     <value>Sponsor</value>
   </data>
   <data name="ViewPageHutaoPassportUnregisterHint" xml:space="preserve">
-    <value>Delete Snap Hutao Passport will cause your data to lose without any recovery option</value>
+    <value>Delete Snap.Hutao.Extended Passport will cause your data to lose without any recovery option</value>
   </data>
   <data name="ViewPageHutaoPassportUserNameHint" xml:space="preserve">
     <value>Enter your email</value>
@@ -3390,7 +3393,7 @@ Space Available: {2}</value>
     <value>Image Copyright Information</value>
   </data>
   <data name="ViewPageSettingBackgroundImageDescription" xml:space="preserve">
-    <value>Change the source of wallpaper, restart Snap Hutao to apply the change</value>
+    <value>Change the source of wallpaper, restart Snap.Hutao.Extended to apply the change</value>
   </data>
   <data name="ViewPageSettingBackgroundImageHeader" xml:space="preserve">
     <value>Wallpaper Image</value>
@@ -3594,13 +3597,13 @@ Space Available: {2}</value>
     <value>Danger Zone</value>
   </data>
   <data name="ViewPageSettingHutaoPassportGachaLogExpiredAtHeader" xml:space="preserve">
-    <value>Snap Hutao Cloud Expiring in</value>
+    <value>Snap.Hutao.Extended Cloud Expiring in</value>
   </data>
   <data name="ViewPageSettingHutaoPassportHeader" xml:space="preserve">
-    <value>Snap Hutao Passport</value>
+    <value>Snap.Hutao.Extended Passport</value>
   </data>
   <data name="ViewPageSettingHutaoPassportLicensedDeveloperDescription" xml:space="preserve">
-    <value>You are unlimited in any Snap Hutao Cloud features</value>
+    <value>You are unlimited in any Snap.Hutao.Extended Cloud features</value>
   </data>
   <data name="ViewPageSettingHutaoPassportLicensedDeveloperHeader" xml:space="preserve">
     <value>Certificated Developer</value>
@@ -3615,10 +3618,10 @@ Space Available: {2}</value>
     <value>You are unlimited in any testing feature</value>
   </data>
   <data name="ViewPageSettingHutaoPassportMaintainerHeader" xml:space="preserve">
-    <value>Snap Hutao Developer / Maintainer</value>
+    <value>Snap.Hutao.Extended Developer / Maintainer</value>
   </data>
   <data name="ViewPageSettingHutaoPassportRedeemCodeDescription" xml:space="preserve">
-    <value>We sometimes give away Snap Hutao Cloud redemption codes to some users</value>
+    <value>We sometimes give away Snap.Hutao.Extended Cloud redemption codes to some users</value>
   </data>
   <data name="ViewPageSettingHutaoPassportRedeemCodeHeader" xml:space="preserve">
     <value>Use Redemption Code</value>
@@ -3672,7 +3675,7 @@ Space Available: {2}</value>
     <value>Setting the same shortcut key for different functions may cause unexpected results, and additional operations or restarting the application are required to restore normal function.</value>
   </data>
   <data name="ViewPageSettingLaunchCloseWhenGameStartedDescription" xml:space="preserve">
-    <value>Automatically close the Snap Hutao window after launching the game to save memory.</value>
+    <value>Automatically close the Snap.Hutao.Extended window after launching the game to save memory.</value>
   </data>
   <data name="ViewPageSettingLaunchCloseWhenGameStartedHeader" xml:space="preserve">
     <value>Close Window After Launching Game</value>
@@ -3738,7 +3741,7 @@ Space Available: {2}</value>
     <value>Download speed limit</value>
   </data>
   <data name="ViewPageSettingSponsorNavigate" xml:space="preserve">
-    <value>Sponsor Snap Hutao</value>
+    <value>Sponsor Snap.Hutao.Extended</value>
   </data>
   <data name="ViewPageSettingStorageHeader" xml:space="preserve">
     <value>Storage</value>
@@ -4008,7 +4011,7 @@ Space Available: {2}</value>
     <value>Initializing metadata</value>
   </data>
   <data name="ViewTitleUpdatePackageAvailableTitle" xml:space="preserve">
-    <value>Snap Hutao {0} is now available</value>
+    <value>Snap.Hutao.Extended {0} is now available</value>
   </data>
   <data name="ViewTitleUpdatePackageSkipVersionButtonText" xml:space="preserve">
     <value>Skip this version</value>
@@ -4341,7 +4344,7 @@ Space Available: {2}</value>
     <value>Oversea Server: NA</value>
   </data>
   <data name="WebHutaoServiceUnAvailable" xml:space="preserve">
-    <value>Snap Hutao server is under maintenance</value>
+    <value>Snap.Hutao.Extended server is under maintenance</value>
   </data>
   <data name="WebIndexOrSpiralAbyssVerificationFailed" xml:space="preserve">
     <value>Verification failed. Please verify manually or check MiHoYo BBS - Battle Chronicle page</value>
@@ -5293,7 +5296,7 @@ Space Available: {2}</value>
     <value>Official</value>
   </data>
   <data name="ViewDialogDownloadSourceOfficialDescription" xml:space="preserve">
-    <value>Download via Snap Hutao Remastered official servers with multi-threaded acceleration</value>
+    <value>Download via Snap.Hutao.Extended official servers with multi-threaded acceleration</value>
   </data>
   <data name="ViewDialogDownloadSourceMirrorChyan" xml:space="preserve">
     <value>Mirror酱</value>
@@ -6315,5 +6318,11 @@ Ordinary launch does not require Island support. Compatibility is checked separa
   </data>
   <data name="ViewShortcutEditorWarningToolTip" xml:space="preserve">
     <value>It's recommended to use a modifier key (like Ctrl, Alt, or Win) along with it.</value>
+  </data>
+  <data name="ViewGuideImportSource" xml:space="preserve">
+    <value>Previous installation</value>
+  </data>
+  <data name="ViewGuideImportBrowse" xml:space="preserve">
+    <value>Browse for a folder…</value>
   </data>
 </root>

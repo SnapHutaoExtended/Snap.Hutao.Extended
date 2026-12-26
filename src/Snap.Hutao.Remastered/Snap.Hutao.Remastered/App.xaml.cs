@@ -38,7 +38,7 @@ public sealed partial class App : Application
                               | |
                               |_|
         
-        Snap.Hutao.Remastered is a open source software developed by DGP Studio.
+        SnapHutaoExtended maintains Snap.Hutao.Extended, based on the Snap Hutao Remastered project.
         Copyright (C) 2022 - 2025 DGP Studio, All Rights Reserved.
         Copyright (C) 2026 SnapHutaoRemasteringProject, All Rights Reserved.
         ----------------------------------------------------------------
@@ -134,9 +134,9 @@ public sealed partial class App : Application
                     {
                         string displayName =
 #if DEBUG
-                            "Snap Hutao Remastered Dev";
+                            "Snap.Hutao.Extended Dev";
 #else
-                            "Snap Hutao Remastered";
+                            "Snap.Hutao.Extended";
 #endif
                         string iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "Logo.ico");
                         Uri iconUri = new(iconPath);
@@ -153,7 +153,7 @@ public sealed partial class App : Application
                     }
                 }
 
-                // The raw command line is authoritative for unpackaged furinachronicle-hutao://
+                // The raw command line is authoritative for unpackaged snap-hutao-extended://
                 // activations, which the SDK can otherwise report as Launch.
                 activationArgs = TryDetectUnpackagedActivation();
                 if (activationArgs is null)
@@ -212,7 +212,7 @@ public sealed partial class App : Application
             return null;
         }
 
-        if (arg.StartsWith("furinachronicle-hutao://", StringComparison.OrdinalIgnoreCase))
+        if (arg.StartsWith("snap-hutao-extended://", StringComparison.OrdinalIgnoreCase))
         {
             return new()
             {
@@ -240,7 +240,7 @@ public sealed partial class App : Application
         // associate the process with a toast activator AUMID.
         string shortcutPath = System.IO.Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.Programs),
-            "Snap.Hutao.Remastered.lnk");
+            "Snap.Hutao.Extended.lnk");
 
         string? exePath = Environment.ProcessPath;
         if (string.IsNullOrEmpty(exePath))
