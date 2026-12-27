@@ -636,7 +636,7 @@
                         </DataTemplate>
                     </Grid.Resources>
 
-                    <Pivot Style="{ThemeResource CardPivotStyle}" Visibility="{x:Bind DataContext.HutaoRoleCombatDatabaseViewModel.RecordTotal, Converter={StaticResource Int32ToVisibilityConverter}, Mode=OneWay}">
+                    <Pivot Style="{ThemeResource CardPivotStyle}">
                         <Pivot.RightHeader>
                             <CommandBar DefaultLabelPosition="Right">
                                 <AppBarButton Icon="{shuxm:FontIcon Glyph=&#xE946;}" Label="{shuxm:ResourceString Name=ViewPageHutaoDatabaseOverview}">
@@ -655,16 +655,22 @@
                                                     <!--  ReSharper restore Xaml.RedundantResource  -->
                                                 </StackPanel.Resources>
                                                 <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageHutaoDatabaseOverviewDataCollect}"/>
-                                                <cwc:SettingsCard Content="{x:Bind DataContext.HutaoRoleCombatDatabaseViewModel.RecordTotal, Mode=OneWay}" Header="{shuxm:ResourceString Name=ViewPageHutaoDatabaseOverviewRecordTotal}"/>
+                                                <cwc:SettingsCard Content="{x:Bind DataContext.HutaoRoleCombatDatabaseViewModel.RecordTotal, Mode=OneWay}" Header="{shuxm:ResourceString Name=ViewPageCloudStatisticsCurrentCount}"/>
+                                                <cwc:SettingsCard Content="{x:Bind DataContext.HutaoRoleCombatDatabaseViewModel.LastRecordTotal, Mode=OneWay}" Header="{shuxm:ResourceString Name=ViewPageCloudStatisticsPreviousCount}"/>
                                             </StackPanel>
                                         </Flyout>
                                     </AppBarButton.Flyout>
                                 </AppBarButton>
                             </CommandBar>
                         </Pivot.RightHeader>
-                        <PivotItem Header="{shuxm:ResourceString Name=ViewPageHutaoDatabaseOverviewAvatarAppearanceRank}">
+                        <PivotItem Header="{shuxm:ResourceString Name=ViewPageCloudStatisticsCurrent}">
                             <Border Margin="16" cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
                                 <Grid Style="{ThemeResource AcrylicGridCardStyle}">
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Text="{shuxm:ResourceString Name=ViewPageCloudStatisticsNoSamples}"
+                                        Visibility="{x:Bind DataContext.HutaoRoleCombatDatabaseViewModel.RecordTotal, Converter={StaticResource Int32ToVisibilityRevertConverter}, Mode=OneWay}"/>
                                     <GridView
                                         Padding="16,16,4,4"
                                         ItemContainerStyle="{StaticResource LargeGridViewItemStyle}"
@@ -674,11 +680,28 @@
                                 </Grid>
                             </Border>
                         </PivotItem>
+                        <PivotItem Header="{shuxm:ResourceString Name=ViewPageCloudStatisticsPrevious}">
+                            <Border Margin="16" cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
+                                <Grid Style="{ThemeResource AcrylicGridCardStyle}">
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Text="{shuxm:ResourceString Name=ViewPageCloudStatisticsNoSamples}"
+                                        Visibility="{x:Bind DataContext.HutaoRoleCombatDatabaseViewModel.LastRecordTotal, Converter={StaticResource Int32ToVisibilityRevertConverter}, Mode=OneWay}"/>
+                                    <GridView
+                                        Padding="16,16,4,4"
+                                        ItemContainerStyle="{StaticResource LargeGridViewItemStyle}"
+                                        ItemTemplate="{StaticResource RatedAvatarTemplate}"
+                                        ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.HutaoRoleCombatDatabaseViewModel.LastAvatarAppearances, DataContext.HutaoRoleCombatDatabaseViewModel.LastAvatarAppearances.IsDefaultOrEmpty), Mode=OneWay}"
+                                        SelectionMode="None"/>
+                                </Grid>
+                            </Border>
+                        </PivotItem>
                     </Pivot>
                     <shuxc:Loading
                         Margin="16"
                         CornerRadius="{ThemeResource ControlCornerRadius}"
-                        IsLoading="{x:Bind DataContext.HutaoRoleCombatDatabaseViewModel, Converter={StaticResource EmptyObjectToBoolRevertConverter}, Mode=OneWay}"
+                        IsLoading="{x:Bind DataContext.HutaoRoleCombatDatabaseViewModel.IsInitialized, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"
                         Style="{ThemeResource DefaultLoadingViewStyle}"/>
                 </Grid>
             </PivotItem>

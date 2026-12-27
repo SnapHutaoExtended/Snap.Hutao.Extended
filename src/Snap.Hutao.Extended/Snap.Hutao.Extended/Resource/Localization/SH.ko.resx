@@ -6303,4 +6303,19 @@
   <data name="ViewPageGachaLogGlobalRefresh" xml:space="preserve">
     <value>Refresh statistics</value>
   </data>
+  <data name="ViewPageCloudStatisticsCurrent" xml:space="preserve">
+    <value>Current period</value>
+  </data>
+  <data name="ViewPageCloudStatisticsPrevious" xml:space="preserve">
+    <value>Previous period</value>
+  </data>
+  <data name="ViewPageCloudStatisticsNoSamples" xml:space="preserve">
+    <value>No submissions for this period</value>
+  </data>
+  <data name="ViewPageCloudStatisticsCurrentCount" xml:space="preserve">
+    <value>Current samples</value>
+  </data>
+  <data name="ViewPageCloudStatisticsPreviousCount" xml:space="preserve">
+    <value>Previous samples</value>
+  </data>
 </root>

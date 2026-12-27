@@ -26,6 +26,12 @@ public sealed partial class HutaoRoleCombatDatabaseViewModel : Abstraction.ViewM
     [ObservableProperty]
     public partial ImmutableArray<AvatarView> AvatarAppearances { get; set; } = [];
 
+    [ObservableProperty]
+    public partial int LastRecordTotal { get; set; }
+
+    [ObservableProperty]
+    public partial ImmutableArray<AvatarView> LastAvatarAppearances { get; set; } = [];
+
     protected override async Task LoadAsync()
     {
         if (!await metadataService.InitializeAsync().ConfigureAwait(false))
@@ -38,6 +44,9 @@ public sealed partial class HutaoRoleCombatDatabaseViewModel : Abstraction.ViewM
         await taskContext.SwitchToMainThreadAsync();
 
         RecordTotal = hutaoCache.RecordTotal;
+        LastRecordTotal = hutaoCache.LastRecordTotal;
+        LastAvatarAppearances = hutaoCache.LastAvatarAppearances.EmptyIfDefault();
+        IsInitialized = true;
         AvatarAppearances = hutaoCache.AvatarAppearances.EmptyIfDefault();
     }
 }

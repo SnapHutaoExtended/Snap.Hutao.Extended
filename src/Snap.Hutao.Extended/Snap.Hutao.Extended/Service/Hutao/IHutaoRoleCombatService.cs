@@ -7,5 +7,5 @@ namespace Snap.Hutao.Extended.Service.Hutao;
 
 public interface IHutaoRoleCombatService
 {
-    ValueTask<RoleCombatStatisticsItem> GetRoleCombatStatisticsItemAsync();
+    ValueTask<RoleCombatStatisticsItem> GetRoleCombatStatisticsItemAsync(bool last = false);
 }

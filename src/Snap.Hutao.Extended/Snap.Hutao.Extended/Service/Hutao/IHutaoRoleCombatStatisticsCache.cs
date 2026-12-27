@@ -10,6 +10,10 @@ public interface IHutaoRoleCombatStatisticsCache
 {
     int RecordTotal { get; }
 
+    int LastRecordTotal { get; }
+
+    ImmutableArray<AvatarView> LastAvatarAppearances { get; }
+
     ImmutableArray<AvatarView> AvatarAppearances { get; }
 
     ValueTask InitializeForRoleCombatViewAsync(HutaoRoleCombatStatisticsMetadataContext context);

@@ -161,6 +161,12 @@ public sealed partial class RoleCombatViewModel : Abstraction.ViewModel, IRecipi
             if (await roleCombatClient.GetPlayerRecordAsync(userAndUid).ConfigureAwait(false) is { } record)
             {
                 HutaoResponse response = await roleCombatClient.UploadRecordAsync(record).ConfigureAwait(false);
+                if (response.ReturnCode == 0)
+                {
+                    await taskContext.SwitchToMainThreadAsync();
+                    HutaoRoleCombatDatabaseViewModel.LoadCommand.Execute(null);
+                }
+
 
                 messenger.Send(InfoBarMessage.Any(
                     response is { ReturnCode: 0 } ? InfoBarSeverity.Success : InfoBarSeverity.Warning,

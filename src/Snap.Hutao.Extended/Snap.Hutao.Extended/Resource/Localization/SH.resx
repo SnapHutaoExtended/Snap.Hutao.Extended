@@ -6746,4 +6746,19 @@
   <data name="ViewPageGachaLogGlobalRefresh" xml:space="preserve">
     <value>刷新统计</value>
   </data>
+  <data name="ViewPageCloudStatisticsCurrent" xml:space="preserve">
+    <value>本期</value>
+  </data>
+  <data name="ViewPageCloudStatisticsPrevious" xml:space="preserve">
+    <value>上期</value>
+  </data>
+  <data name="ViewPageCloudStatisticsNoSamples" xml:space="preserve">
+    <value>本期暂无提交记录</value>
+  </data>
+  <data name="ViewPageCloudStatisticsCurrentCount" xml:space="preserve">
+    <value>本期样本数</value>
+  </data>
+  <data name="ViewPageCloudStatisticsPreviousCount" xml:space="preserve">
+    <value>上期样本数</value>
+  </data>
 </root>
