@@ -28,6 +28,13 @@ public sealed partial class ImageCacheDownloadOperation : IImageCacheDownloadOpe
     public async ValueTask DownloadFileAsync(Uri uri, ValueFile baseFile, CancellationToken token = default)
     {
         using HttpClient httpClient = httpClientFactory.CreateClient(nameof(ImageCacheDownloadOperation));
+        if (uri.IsAbsoluteUri && uri.Host is "www.bing.com" or "cn.bing.com" or "launcher-webstatic.mihoyo.com" or "launcher-webstatic.hoyoverse.com")
+        {
+            httpClient.DefaultRequestHeaders.Remove("x-hutao-device-id");
+            httpClient.DefaultRequestHeaders.Remove("x-hutao-device-name");
+            httpClient.DefaultRequestHeaders.Remove("x-hutao-device-os");
+        }
+
         try
         {
             await DownloadFileUsingHttpClientAsync(httpClient, uri, baseFile, token).ConfigureAwait(false);
