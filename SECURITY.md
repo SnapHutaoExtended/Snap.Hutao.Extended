@@ -9,4 +9,4 @@
 
 ## Reporting a Vulnerability
 
-Please [open an issue](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended/issues/new/choose)
+GitHub issues are public. If you need a private way to report a security concern, [open an issue](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended/issues/new) asking the maintainers for a contact channel. Keep sensitive details, credentials and logs out of the public issue.

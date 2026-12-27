@@ -1,66 +1,20 @@
-## Contribute Your Code
+# Contributing to Snap Hutao Extended
 
-### Snap.Hutao.Extended Project
+Use the [source repository guide](https://docs.hutao.dakang233.com/en/development/repositories) to find the component you want to change. This repository contains the Windows client, plugin SDK and client build tools. The [installer and deployment examples](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Deployment), [public API](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.API), [Passport and cloud services](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server) and [documentation](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Docs) each have their own repository.
 
-1. Download and install [Visual Studio 2026 Community](https://visualstudio.microsoft.com/downloads/).
-   - No need to select workloads; Visual Studio will handle it automatically.
-   - Close Visual Studio Installer to ensure a smooth installation experience for workloads.
-2. Fork this repository and clone the project to your local device. Make sure with a good network. Or by this.<img width="400" alt="image" src="https://github.com/user-attachments/assets/6d861b6b-d3b7-48d0-8241-257c9b7ead54" />
+## Change the client
 
-3. Open the slnx file with your `Snap.Hutao.Extended\src\Snap.Hutao.Extended\Snap.Hutao.Extended.slnx` Visual Studio will prompt you to install the necessary workloads, closing and reopening automatically.
+1. Fork [Snap.Hutao.Extended](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended), clone your fork and create a branch from `main`.
+2. Follow the [client build guide](https://docs.hutao.dakang233.com/en/development/build) to set up Windows x64, the .NET 11 SDK, the Windows SDK and the Visual Studio C++ tools. Open the [client solution](src/Snap.Hutao.Extended/Snap.Hutao.Extended.slnx) in Visual Studio.
+3. Run the relevant build and tests locally. For a signed release, use the [download page](https://docs.hutao.dakang233.com/en/download).
+4. Open a pull request against `main` in the repository you changed. Describe the change, link any related issues and list the checks you ran. For a change spanning multiple repositories, link the corresponding pull requests.
 
-### Start Pull Request
+## Report a problem
 
-- All code-related changes from authors' own branches are only allowed be merged to `dev` branch
-- Please use [keywords](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/using-keywords-in-issues-and-pull-requests) to link your PR or commits with issues, so issues can be automatically closed once commits are merged into `main` branch.
+Search [existing issues](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended/issues) first. Read the [reporting guide](https://docs.hutao.dakang233.com/en/statements/bug-report) before [opening an issue](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended/issues/new). Include the client and Windows versions, steps to reproduce, expected behavior and actual result.
 
-### Test Binary Package
+Issues are public. Remove device IDs, account details and personal information from screenshots and log excerpts. Never attach login credentials, databases, backups or complete logs.
 
-After push your own git to your github, the github action will be triggerd and you can check the final .msi build file and install it. It's a release build version by msbuild. You can also build it by yourself with change build cofigreation to release and build 
-Snap.Hutao.Extended.Installer.
+## Edit the documentation
 
-## Start New Issue
-
-To help users solve problems faster and increase developers' efficiency in solving problems, Snap.Hutao.Extended provides detailed documentation to explain common problems and issue templates to guide users to report program problems by submitting issues.
-
-Before submitting a new issue, you should check the following pages:
-
-- [Other common questions](https://docs.hutao.dakang233.com/zh/advanced/FAQ)
-- [Common program exceptions](https://docs.hutao.dakang233.com/zh/advanced/exceptions)
-- [Current Opened BUG Report Issues](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended/issues?q=is%3Aissue+is%3Aopen+label%3ABUG)
-
-When starting a new issue, please use the issue templates:
-
-- Describe your issue in details to help developers to reproduce the issue
-- Your description of reproduction should be a step-by-step story
-- If your issue is about program crash
-  - Remember to provide your Device ID
-  - Check Windows Event Viewer, and attach associated `.NET Error` details in the issue body
-
-## Document Modification
-
-The [Snap Hutao Extended documentation](https://docs.hutao.dakang233.com/en/) is published separately. Contributors with a source checkout can preview it locally as follows.
-
-1. Download and install [NodeJS 24](https://nodejs.org/en/download/)
-2. Clone the repository
-3. Run `npm install` in the root directory of the document project
-4. Run `npm run docs:dev` to start test on 5173 port
-
-### Localization
-
-Each language has its own folder under `docs`.
-
-To add a language, [contact the maintainers](https://docs.hutao.dakang233.com/en/statements/bug-report) or follow the steps below.
-
-1. make a copy of `zh` folder, rename the new folder as the new language's code
-2. Start your translation work in the new language folder
-3. In `docs/.vuepress/sidebar` folder, duplicate `zh.ts` file
-   1. Rename the file to `{language_code}.ts`
-   2. In the line 4, change `/zh/` to `/{language_code}/`
-   3. Translate all `text` field
-4. In `docs/.vuepress/navbar` folder, duplicate `zh.ts` file
-   1. Rename the file to `{language_code}.ts`
-   2. Replace all `/zh/` to `/{language_code}/`
-   3. Translate all `text` field
-5. In `docs/.vuepress/config.ts`file, add your language information in `locales` and `plugins/docsearchPlugin/locales` dictionary
-6. In `docs/.vuepress/theme.ts`file, add your language information in `locales` dictionary
+Send documentation and translation changes to [Snap.Hutao.Extended.Docs](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Docs). Edit the Markdown in the relevant `docs/<locale>/` folder and follow the [Docs README](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Docs/blob/main/README.md) to preview and build the site with pnpm. The [Pages repository](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Pages) contains the generated site.

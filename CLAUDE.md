@@ -471,7 +471,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
   its own output models with the same field numbers. The application references `protobuf-net.Core`
   (compile-time `[ProtoModel]`; `PBN9001` is in `NoWarn`) and writes the bundle from the same model.
   Identifier/level/count fields are `uint32`; the producer narrows every `double` to `float`. See
-  [`docs/proto-metadata.md`](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/blob/62fd33d7128a591ffdc45f403b630a6badc4184d/docs/proto-metadata.md) §16 for the migration record. `ProtoInclude`
+  [`docs/proto-metadata.md`](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended/blob/62fd33d7128a591ffdc45f403b630a6badc4184d/docs/proto-metadata.md) §16 for the migration record. `ProtoInclude`
   encodes a subtype as a nested message under the include field number; it does not flatten derived
   members into the base message. Thus the namecard contract is fields 1–2 on `NameDescription`, plus
   a field-100 submessage containing `AvatarNameCard` fields 3–4. Producer and consumer must use that
@@ -566,7 +566,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
 - Source-linked JSON tests cover the real facade, converters and the small diagnostics/legacy
   contexts. They do not validate the other domain contexts or Windows XAML generation.
   See [Native AOT build and deployment guidance](https://docs.hutao.dakang233.com/en/development/maintainers/aot-readiness) and the
-  [historical resolver verification](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/blob/32976c2f4b7ef2f8053b34131ffd7fdbae5b5722/docs/aot-blockers.md#14-2026-11-10json-解析器契约修复).
+  [historical resolver verification](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended/blob/2a52130c215aba9c5800e9fc53a547bb51c9c808/docs/aot-blockers.md#14-2026-11-10json-解析器契约修复).
 
 ### 5.7 Localization
 
