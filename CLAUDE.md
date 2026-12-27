@@ -1,4 +1,4 @@
-# CLAUDE.md — Snap Hutao Remastered
+# CLAUDE.md — Snap Hutao Extended
 
 > **This file is a contract, not a wish list.** Every statement below was checked against the
 > file named beside it. Where reality does not yet match what we want, the gap is recorded in
@@ -14,7 +14,7 @@
 
 - **What it is** — Snap Hutao (胡桃工具箱): a C# WinUI 3 desktop application that enhances the
   Genshin Impact experience on Windows without modifying the game client. This repository is the
-  **remastered** fork of DGP Studio's upstream (`SnapHutaoRemasteringProject/Snap.Hutao.Remastered`).
+  **Extended** fork maintained by `SnapHutaoExtended/Snap.Hutao.Extended`, based on Snap Hutao Remastered.
 - **Runtime** — **.NET 11**. There is deliberately **no `global.json`**: the build uses whatever
   .NET 11 SDK is installed (any `11.x` feature band and patch), so a contributor is never forced
   onto one particular SDK build. CI follows the same policy and installs only the major version
@@ -23,13 +23,13 @@
   different feature band, while the `net11.0*` target frameworks already express the only hard
   requirement (an 11.x SDK).
 - **Target frameworks** — main app
-  [`net11.0-windows10.0.26100.0`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Snap.Hutao.Remastered.csproj)
+  [`net11.0-windows10.0.26100.0`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Snap.Hutao.Extended.csproj)
   (`x64` only, WinUI 3, `SelfContained`), test project
-  [`net11.0`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.Test/Snap.Hutao.Remastered.Test.csproj).
+  [`net11.0`](src/Snap.Hutao.Extended/Snap.Hutao.Extended.Test/Snap.Hutao.Extended.Test.csproj).
 - **Declared OS floor** — both manifests declare
   `<TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.22621.0" />`
-  ([`Package.appxmanifest`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Package.appxmanifest),
-  [`Package.development.appxmanifest`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Package.development.appxmanifest)).
+  ([`Package.appxmanifest`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Package.appxmanifest),
+  [`Package.development.appxmanifest`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Package.development.appxmanifest)).
   The public *support statement* (Windows 11 22H2+, Windows 10 22H2 with the Jan-2025 update) is
   policy, not enforced by the manifest — see TODO #5.
 - **Packaging** — MSIX (`Package.appxmanifest` for Release, `Package.development.appxmanifest` for
@@ -38,7 +38,7 @@
   packaging-dependent code must handle both modes.
 - **Language** — C#, `LangVersion=preview`, `Nullable=enable`, `AllowUnsafeBlocks=true`,
   `ImplicitUsings=disable` (all shared imports live in
-  [`GlobalUsing.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/GlobalUsing.cs)).
+  [`GlobalUsing.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/GlobalUsing.cs)).
 - **Architecture** — MVVM (CommunityToolkit.Mvvm 8.4.2 + this repo's own source generator).
 - **License** — MIT (`LICENSE`; every upstream file keeps the DGP Studio header).
 
@@ -46,27 +46,27 @@
 
 ```bash
 # Restore (solution: WinUI app, unit tests and two AOT generation projects)
-dotnet restore src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx
+dotnet restore src/Snap.Hutao.Extended/Snap.Hutao.Extended.slnx
 
 # Build Debug (x64 is the only declared platform)
-dotnet build src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx -c Debug
+dotnet build src/Snap.Hutao.Extended/Snap.Hutao.Extended.slnx -c Debug
 
 # Test (see the caveat below — the test project does NOT reference the app)
-dotnet test src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx
+dotnet test src/Snap.Hutao.Extended/Snap.Hutao.Extended.slnx
 
 # Single test
-dotnet test src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx --filter "FullyQualifiedName~YourTest"
+dotnet test src/Snap.Hutao.Extended/Snap.Hutao.Extended.slnx --filter "FullyQualifiedName~YourTest"
 ```
 
 - **Run / debug** — open
-  [`Snap.Hutao.Remastered.slnx`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx) in Visual
+  [`Snap.Hutao.Extended.slnx`](src/Snap.Hutao.Extended/Snap.Hutao.Extended.slnx) in Visual
   Studio (with the **Single-project MSIX Packaging Tools** extension listed in
-  [`src/Snap.Hutao.Remastered/.vsconfig`](src/Snap.Hutao.Remastered/.vsconfig)), set the app project
+  [`src/Snap.Hutao.Extended/.vsconfig`](src/Snap.Hutao.Extended/.vsconfig)), set the app project
   as startup, select `x64`, `F5`. The Debug build deploys
   `Package.development.appxmanifest`; the built exe is also directly runnable (unpackaged) at
-  `src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/bin/x64/Debug/net11.0-windows10.0.26100.0/win-x64/Snap.Hutao.Remastered.exe`.
+  `src/Snap.Hutao.Extended/Snap.Hutao.Extended/bin/x64/Debug/net11.0-windows10.0.26100.0/win-x64/Snap.Hutao.Extended.exe`.
 - **AOT branch scope** — Plugin SDK 2.0 supports in-process native DLLs authored in C++/WinRT
-  or C# Native AOT. The [developer SDK](src/Snap.Hutao.Plugin.SDK) includes the WinRT contracts,
+  or C# Native AOT. The [developer SDK](src/Snap.Hutao.Extended.Plugin.SDK) includes the WinRT contracts,
   samples, and Visual Studio templates. The runtime C# scripting window and developer test
   command were removed at the user's request.
 - **Packaging runtime** — Cake publishes Native AOT by default for Alpha, Canary, Publish
@@ -80,22 +80,22 @@ dotnet test src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx --filter "Fully
 - **Release distribution** — Publish keeps the established Windows package Name and a
   matching signing Publisher. Publish and Alpha publish one App Installer feed per channel
   to R2. Canary builds CI artifacts. Publish also produces the signed legacy Setup EXE,
-  optional image-cache Setup and standalone MSIX. See [release distribution](https://snaphutaorp.org/en/development/maintainers/appinstaller-release)
+  optional image-cache Setup and standalone MSIX. See [release distribution](https://docs.hutao.dakang233.com/en/development/maintainers/appinstaller-release)
   for update and retention rules.
   Private runtime packages explicitly set `Publish=true`: the SDK excludes `PrivateAssets=all`
   references from publish by default. Publishing also validates the Native, HPatch, Yae and
   deployment payloads before either Cake packager can consume the output.
-  See [deployment details and debugger limits](https://snaphutaorp.org/en/development/maintainers/aot-readiness). Do not add AnyCPU mappings,
+  See [deployment details and debugger limits](https://docs.hutao.dakang233.com/en/development/maintainers/aot-readiness). Do not add AnyCPU mappings,
   force Debug optimization, or mistake a stale `obj/R2R` file for the actual deployed image.
 - **Build quirks (do not "clean up" blindly)**
   - The app project carries a `UsePatchedXamlCompiler` target (in
-    [`Build/PatchedXamlCompiler.targets`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Build/PatchedXamlCompiler.targets),
+    [`Build/PatchedXamlCompiler.targets`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Build/PatchedXamlCompiler.targets),
     imported by the csproj) that byte-patches `XamlCompiler.exe` on `dotnet build` (MSBuild Core) to
     work around [`microsoft/microsoft-ui-xaml#11157`](https://github.com/microsoft/microsoft-ui-xaml/issues/11157)
     — without it, CLI builds die with `WMC9999: Could not find any resources...` while Visual
     Studio builds succeed. Keep the explanation comment in that file if you touch it.
   - AOT-only MSBuild patches live in
-    [`Build/AotPublish.targets`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Build/AotPublish.targets)
+    [`Build/AotPublish.targets`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Build/AotPublish.targets)
     (`MarkupCompilePass1DependsOn` ordering fix and the `Deployment.exe` publish payload), gated on
     `PublishAot`; explicit managed R2R builds use the regular build path.
   - Unpackaged validation can set the child process environment variable `SNAP_HUTAO_PROFILE_ROOT`
@@ -107,7 +107,7 @@ dotnet test src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx --filter "Fully
     unpackaged mode.
 - **Test caveat (important)** — the test project has **no `ProjectReference` to the app**
   (`CODE_REVIEW.md#BUG-02`). It compiles an explicit set of production files through
-  `<Compile Include="..\Snap.Hutao.Remastered\...">` links and holds regression tests across
+  `<Compile Include="..\Snap.Hutao.Extended\...">` links and holds regression tests across
   `BaseClassLibrary/`, `RuntimeBehavior/`, `IncomingFeature/` and `PlatformExtensions/`.
   Consequence: **a new test can only touch code that is already source-linked**; anything else
   needs another `<Compile Include>` link. Windows dependencies must either be absent or supplied
@@ -125,7 +125,7 @@ Optional image snapshots are prepared by `scripts/Prepare-BundledImages.ps1` and
 included through `Build/BundledImages.targets` using `BundledImagesSource`.
 Any build with a valid snapshot skips resource preloading; a build without one
 (MSIX, Setup or development output) retains the existing ZIP guide. See
-[bundled image distribution](https://snaphutaorp.org/en/development/maintainers/bundled-images)
+[bundled image distribution](https://docs.hutao.dakang233.com/en/development/maintainers/bundled-images)
 for the immutable installation/writable cache rules and CI variables.
 
 ```
@@ -137,10 +137,10 @@ publish/                       Last published Setup exe
 tools/                         Vendored cake/NuGet tooling used by the cake scripts
 *.cake                         build / build-installer / publish / publish_signpath scripts
 src/
-  Snap.Hutao.Remastered/
-    Snap.Hutao.Remastered.slnx        Solution (app + test), x64 only
+  Snap.Hutao.Extended/
+    Snap.Hutao.Extended.slnx        Solution (app + test), x64 only
     .editorconfig  .vsconfig  settings.xamlstyler  ResXManager.config.xml
-    Snap.Hutao.Remastered/            Main app project (WinUI 3)
+    Snap.Hutao.Extended/            Main app project (WinUI 3)
       Assets/              MSIX tile/splash images, Logo.ico
       Core/                Infrastructure: DI, lifecycle, IO/Http, threading, settings, logging
       Extension/           Extension methods and helpers
@@ -157,28 +157,28 @@ src/
       App.xaml(.cs)  Bootstrap.cs  GlobalUsing.cs  XamlApplicationLifetime.cs
       Package.appxmanifest  Package.development.appxmanifest  app.manifest
       BannedSymbols.txt  CodeMetricsConfig.txt  ApiEndpoints.csv  IdentityStructs.json
-    Snap.Hutao.Remastered.Test/       Test project (net11.0, source-linked production files)
+    Snap.Hutao.Extended.Test/       Test project (net11.0, source-linked production files)
 ```
 
 ## 4. Key Files
 
-- [`GlobalUsing.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/GlobalUsing.cs) — the only place
+- [`GlobalUsing.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/GlobalUsing.cs) — the only place
   shared imports may be declared (`ImplicitUsings` is disabled).
-- [`src/Snap.Hutao.Remastered/.editorconfig`](src/Snap.Hutao.Remastered/.editorconfig) — one level
+- [`src/Snap.Hutao.Extended/.editorconfig`](src/Snap.Hutao.Extended/.editorconfig) — one level
   **above** the app project, so it also applies to the test project. 200 lines, all severities
   `suggestion`/`none` (no `error`, no `warning` for StyleCop) — see TODO #3.
-- [`settings.xamlstyler`](src/Snap.Hutao.Remastered/settings.xamlstyler) — XAML formatting rules.
-- [`BannedSymbols.txt`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/BannedSymbols.txt) — banned
+- [`settings.xamlstyler`](src/Snap.Hutao.Extended/settings.xamlstyler) — XAML formatting rules.
+- [`BannedSymbols.txt`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/BannedSymbols.txt) — banned
   APIs (`List<T>.ForEach`, `ContentDialog.ShowAsync`, `UIElement.RasterizationScale`).
-- [`CodeMetricsConfig.txt`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/CodeMetricsConfig.txt),
+- [`CodeMetricsConfig.txt`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/CodeMetricsConfig.txt),
   `ApiEndpoints.csv`, `IdentityStructs.json` — additional analyzer inputs wired in the csproj.
-- [`Bootstrap.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Bootstrap.cs) — app entry point
+- [`Bootstrap.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Bootstrap.cs) — app entry point
   (`<StartupObject>`).
-- [`App.xaml.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/App.xaml.cs) — `Application`, DI
+- [`App.xaml.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/App.xaml.cs) — `Application`, DI
   bootstrap, activation, exception handling.
-- [`XamlApplicationLifetime.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/XamlApplicationLifetime.cs)
+- [`XamlApplicationLifetime.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/XamlApplicationLifetime.cs)
   — process-wide XAML lifecycle flags + `ShutdownToken`. Use its token for work that must stop on exit.
-- [`Core/DependencyInjection/DependencyInjection.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Core/DependencyInjection/DependencyInjection.cs)
+- [`Core/DependencyInjection/DependencyInjection.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Core/DependencyInjection/DependencyInjection.cs)
   — container construction (`ValidateOnBuild = true`, `ValidateScopes = true`), culture and
   notification bootstrap.
 
@@ -186,8 +186,8 @@ src/
 
 ### 5.1 Dependency injection
 
-Everything is registered by the `Snap.Hutao.Remastered.SourceGeneration` source generator
-(package `1.3.19`, pinned in `Directory.Packages.props`, `PrivateAssets=all`).
+Everything is registered by the `Snap.Hutao.Extended.SourceGeneration` source generator
+[built from source](src/Snap.Hutao.Extended.SourceGeneration/README.md) and referenced as a compiler analyzer.
 **Do not hand-wire registrations.** Attribute forms that actually exist in the repo (counts as of the audit):
 
 | Attribute | Forms in use | Count |
@@ -225,7 +225,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
   or cancellation tokens: the current repository generator has no can-execute option and treats
   the first parameter, including `CancellationToken`, as a command argument. Do not replace these
   attributes without preserving command gating and cancellation. The attribute is
-  `Snap.Hutao.Remastered.Core.Annotation.CommandAttribute` and the string argument is the
+  `Snap.Hutao.Extended.Core.Annotation.CommandAttribute` and the string argument is the
   authoritative generated property name:
 
   ```csharp
@@ -258,19 +258,19 @@ the build fails with `CS9275`); write a normal constructor in that case.
   `INotifyCollectionChanged` as well as WinRT vector events. Publish filtered/sorted view indices
   and the actual removed item; an ItemsRepeater consuming a bindable adapter must observe removals.
 - **Two ViewModel base classes exist** (see TODO #2):
-  - [`ViewModel/Abstraction/ViewModel.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/ViewModel/Abstraction/ViewModel.cs)
+  - [`ViewModel/Abstraction/ViewModel.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/ViewModel/Abstraction/ViewModel.cs)
     — full lifecycle: `Initialization` TCS, `Resurrect()`, `Uninitialize()`, `CriticalSection`,
     `CancellationToken`, `IsViewUnloaded`, `DeferContentLoader`, `[Command("LoadCommand")] LoadAsync`
     → `LoadOverrideAsync`, `UninitializeOverride`, `EnterCriticalSectionAsync`, `MakeSubViewModel`.
-  - [`ViewModel/Abstraction/ViewModelSlim.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/ViewModel/Abstraction/ViewModelSlim.cs)
+  - [`ViewModel/Abstraction/ViewModelSlim.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/ViewModel/Abstraction/ViewModelSlim.cs)
     — light: `IsInitialized`, `IsViewUnloaded`, `ServiceProvider`, `[Command("LoadCommand")]`;
     `ViewModelSlim<TPage>` adds `[Command("NavigateCommand")]`.
 - **Views** live in `UI/Xaml/View/` (`Page/`, `Card/`, `Dialog/`, `Window/`, `Specialized/`, `Shell/`);
   ViewModels in `ViewModel/`; the mapping is by `DataContext`.
 - **Messaging** — `IMessenger` (singleton `WeakReferenceMessenger`) carries `InfoBarMessage`
   (`Error`/`Warning`/`Success`/`Information`, plus overloads with title/action button) to
-  [`InfoBarView`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/UI/Xaml/View/InfoBarView.xaml.cs)
-  via [`Service/Notification/InfoBarService.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Service/Notification/InfoBarService.cs).
+  [`InfoBarView`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/UI/Xaml/View/InfoBarView.xaml.cs)
+  via [`Service/Notification/InfoBarService.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Service/Notification/InfoBarService.cs).
   This is the standard non-modal feedback channel (modal questions go through
   `IContentDialogFactory` / `IContentDialogQueue`).
 
@@ -369,7 +369,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
   `Debugger.Break()` on a XAML unhandled exception, so an attached debugger pauses and you can
   continue; always reproduce without one.
 - Pages derive from
-  [`UI/Xaml/Control/ScopedPage.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/UI/Xaml/Control/ScopedPage.cs).
+  [`UI/Xaml/Control/ScopedPage.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/UI/Xaml/Control/ScopedPage.cs).
   `Loading` creates an `IServiceScope` from `XamlRoot.XamlContext().ServiceProvider`; a page's
   `InitializeDataContext<TViewModel>()` resolves the VM **from that scope**, then calls
   `Resurrect()`, sets `CancellationToken` (page `viewCts`) and `DeferContentLoader`, and assigns
@@ -386,7 +386,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
 
 ### 5.4 HTTP layer
 
-- [`Core/IO/Http/RetryHttpHandler.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Core/IO/Http/RetryHttpHandler.cs)
+- [`Core/IO/Http/RetryHttpHandler.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Core/IO/Http/RetryHttpHandler.cs)
   — `DelegatingHandler`, **3 attempts total, idempotent methods only**
   (`GET/HEAD/OPTIONS/PUT/DELETE`); `POST`/`PATCH` fail fast so sign-in / uploads are never applied
   twice. Exponential backoff with jitter (`~200 ms`, `~400 ms`, cancellable). Retries on transport
@@ -398,13 +398,13 @@ the build fails with `CS9275`); write a normal constructor in that case.
   `RewriteHostToCurrentMode` (host-only rewrite, query preserved).
 - Request construction: `HttpRequestMessageBuilder` (fluent) via `IHttpRequestMessageBuilderFactory`.
 - Responses: `TypedHttpResponse<T>`, validated with
-  [`Web/Response/ResponseValidator.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Web/Response/ResponseValidator.cs)
+  [`Web/Response/ResponseValidator.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Web/Response/ResponseValidator.cs)
   (`DefaultResponseValidator`, `TypedResponseValidator<TData>` resolved through
   `ICommonResponseValidator<T>` / `ITypedResponseValidator<T>`, registered by
   `AddResponseValidation()`).
 - All clients are configured in one place:
   `ServiceCollectionExtension.AddConfiguredHttpClients()`
-  ([`ServiceCollectionExtension.HttpClient.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Core/DependencyInjection/ServiceCollectionExtension.HttpClient.cs)),
+  ([`ServiceCollectionExtension.HttpClient.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Core/DependencyInjection/ServiceCollectionExtension.HttpClient.cs)),
   called from `DependencyInjection.Initialize`.
 
 ### 5.5 Metadata initialization
@@ -459,9 +459,9 @@ the build fails with `CS9275`); write a normal constructor in that case.
   `Service/Metadata/MetadataServiceImmutable*Extension.cs` projections; both go through
   `FromCacheOrSourceAsync<T>`.
 - Supporting services: `GitRepositoryService` (clones/updates the metadata repositories),
-  [`Service/BackgroundActivity/BackgroundActivity.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Service/BackgroundActivity/BackgroundActivity.cs)
+  [`Service/BackgroundActivity/BackgroundActivity.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Service/BackgroundActivity/BackgroundActivity.cs)
   (observable activity state for the UI; metadata download progress is reported on `MetadataInitialization`, the activity `MainView` binds),
-  [`Service/Network/NetworkRetryCoordinator.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Service/Network/NetworkRetryCoordinator.cs)
+  [`Service/Network/NetworkRetryCoordinator.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Service/Network/NetworkRetryCoordinator.cs)
   (re-runs startup work after the network recovers — this one is the best-quality recent code in
   the repo and a good template).
 - The proto schema is kept under `Proto/*.proto` as a **reference contract only**: it is not compiled
@@ -498,7 +498,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
 
 - Plugin SDK 2.0 verifies a package against its approved SHA-256 before activation. WinRT contracts
   connect the native plugin to the host. Mapped modules stay resident until process exit. Host and
-  plugin dialogs share the content-dialog queue. See the [plugin architecture](https://snaphutaorp.org/en/development/PluginSDK2-Architecture).
+  plugin dialogs share the content-dialog queue. See the [plugin architecture](https://docs.hutao.dakang233.com/en/development/PluginSDK2-Architecture).
   Earlier reviews of managed plugin loading describe the retired design.
 - Runtime C# scripting was removed with user authorization. Roslyn workspace/EF design-time
   packages belong to the database generation host, not the application runtime. Keep the
@@ -516,10 +516,10 @@ the build fails with `CS9275`); write a normal constructor in that case.
   migration `20261022144006_MakeBackpackEquippedAvatarIdNullable`; migration source changes require
   regeneration through the application build or `scripts/Generate-DatabaseAot.ps1`. Do not edit the generated SQL/catalog.
   The schema host regenerates SQL on build; runtime validates SQL hashes, history and foreign keys
-  within one write transaction. See [database implementation and verification](https://snaphutaorp.org/en/development/maintainers/database-aot).
-- AOT development/validation projects live under `src/Snap.Hutao.Remastered` and are included
+  within one write transaction. See [database implementation and verification](https://docs.hutao.dakang233.com/en/development/maintainers/database-aot).
+- AOT development/validation projects live under `src/Snap.Hutao.Extended` and are included
   in the solution. Their purpose, commands and standard EF AOT migration alternatives are
-  documented in [AOT development](src/Snap.Hutao.Remastered/AOT.md). They are not app payloads.
+  documented in [AOT development](src/Snap.Hutao.Extended/AOT.md). They are not app payloads.
 - All csproj package versions are centrally declared in the root `Directory.Packages.props`;
   retain package-specific asset/publish metadata in the projects. Do not reintroduce inline versions.
   The user removed the two standalone AotSmoke test projects. Keep the production generation
@@ -539,7 +539,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
 - `JsonSerializeContexts.Generated` combines generated contexts as `IJsonTypeInfoResolver`s on
   the caller's options. Do not construct each context with a cloned options instance: nested
   converters must resolve contracts through the same options and resolver chain.
-- XAML binding annotations for entities/DTOs also compiled by `Snap.Hutao.Database.Model` must
+- XAML binding annotations for entities/DTOs also compiled by `Snap.Hutao.Extended.Database.Model` must
   stay in application-only partial declarations (`Model/Entity/*.Presentation.cs` or
   `UI/Xaml/Data/BindingProperties`). The database host must not acquire WinUI/WinRT dependencies
   merely to expose a display property in the application.
@@ -565,7 +565,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
   cover all 24 observable content discriminators and conversation/checkpoint/approval round trips.
 - Source-linked JSON tests cover the real facade, converters and the small diagnostics/legacy
   contexts. They do not validate the other domain contexts or Windows XAML generation.
-  See [Native AOT build and deployment guidance](https://snaphutaorp.org/en/development/maintainers/aot-readiness) and the
+  See [Native AOT build and deployment guidance](https://docs.hutao.dakang233.com/en/development/maintainers/aot-readiness) and the
   [historical resolver verification](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/blob/32976c2f4b7ef2f8053b34131ffd7fdbae5b5722/docs/aot-blockers.md#14-2026-11-10json-解析器契约修复).
 
 ### 5.7 Localization
@@ -589,7 +589,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
 - `ITaskContext` (singleton) is the way to get onto the UI thread: `SwitchToMainThreadAsync()` /
   `BeginInvokeOnMainThread(...)`. Any UI-object mutation after `ConfigureAwait(false)` must go
   through it (`CODE_REVIEW.md#BUG-18` is the cautionary tale).
-- `SafeForget()` ([`Core/Threading/TaskExtension.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Core/Threading/TaskExtension.cs))
+- `SafeForget()` ([`Core/Threading/TaskExtension.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Core/Threading/TaskExtension.cs))
   is `async void` + Sentry mechanism — acceptable only at lifecycle boundaries (activation,
   fire-and-forget UI callbacks), never to hide a failure you could handle.
 - Primitives: `AsyncLock`/`AsyncSemaphore`/`AsyncKeyedLock` (semaphores that do not leak), plus
@@ -601,7 +601,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
 
 - A desktop app has no incoming request, so `TracesSampleRate = 1.0` alone produces no performance
   data: every measured operation must start a transaction explicitly.
-  [`Core/Diagnostics/SentrySpanScope.cs`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Core/Diagnostics/SentrySpanScope.cs)
+  [`Core/Diagnostics/SentrySpanScope.cs`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Core/Diagnostics/SentrySpanScope.cs)
   is the only wrapper.
   - `StartTransaction(name, operation)` — page load, startup step, migration.
   - `StartCommand(typeName)` — a UI command; names the transaction `<Type>.<Method>` with operation
@@ -654,7 +654,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
 - **Async for I/O**, no UI-thread blocking, no `.Result`/`.Wait()` without a timeout.
 - **Replacing a persisted collection is parse-first and transactional** — build the complete new
   row set first, then swap it in one transaction
-  ([`BackpackRepository.ReplaceBackpackItemRangeByArchiveId`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Service/Backpack/BackpackRepository.cs)
+  ([`BackpackRepository.ReplaceBackpackItemRangeByArchiveId`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Service/Backpack/BackpackRepository.cs)
   is the template). Never delete and insert through separate scopes: a failure in between leaves the
   user with an empty or partial collection and no error. A refresh that replaces stored data must
   also return a truthful result when its source cannot be read — `RefreshByEmbeddedYae` parses the
@@ -665,18 +665,18 @@ the build fails with `CS9275`); write a normal constructor in that case.
   `Microsoft.VisualStudio.Validation` via `global using Microsoft;`). Prefer these over `!`,
   which the generator-side analyzer `SH007` also rejects.
 - **Exceptions** — app-specific failures go through
-  [`HutaoException`](src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Core/ExceptionService/HutaoException.cs)
+  [`HutaoException`](src/Snap.Hutao.Extended/Snap.Hutao.Extended/Core/ExceptionService/HutaoException.cs)
   helpers: `HutaoException.Throw`, `ThrowIf`, `ThrowIfNot`, `InvalidOperation`, `IO`,
   `OperationCanceled`, `Argument`, `InvalidCast`, `UnauthorizedAccess`. `catch` must log, report or
   rethrow — a bare `catch { }` is a review blocker (`CODE_REVIEW.md#BUG-19`).
 - **Nullability** — enabled and enforced by the compiler; use
   `[NotNullWhen(true)]`/`[MaybeNull]`/`[field: MaybeNull]` rather than `!`.
-- **No `var` in the main application project** — the WinUI app project (`Snap.Hutao.Remastered`) strictly
+- **No `var` in the main application project** — the WinUI app project (`Snap.Hutao.Extended`) strictly
   bans the `var` keyword. Declare the explicit type for every local, `foreach` element, `using`
   declaration, tuple deconstruction and lambda parameter; do not rely on type inference. This applies to
   the app's production code and its XAML code-behind. The test project and the tool/generation projects
-  (`Snap.Hutao.Database.Model`, `Snap.Hutao.Database.Schema`, the EF compiled-model output,
-  `MetadataBuilder`, `Snap.Hutao.Plugin.SDK` tooling, etc.) are **allowed** to use `var`.
+  (`Snap.Hutao.Extended.Database.Model`, `Snap.Hutao.Extended.Database.Schema`, the EF compiled-model output,
+  `MetadataBuilder`, `Snap.Hutao.Extended.Plugin.SDK` tooling, etc.) are **allowed** to use `var`.
 - **Analyzer discipline** — `EnforceCodeStyleInBuild=true` is set in the **app csproj only**
   (not in the test project). There is no `TreatWarningsAsErrors`, and `.editorconfig` leaves almost
   every rule at `suggestion`/`none`, so the build being green does **not** mean the analyzers agree.
@@ -711,7 +711,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
   A feature-branch push is included even before its PR exists. `main` is the default/release branch; do not open PRs
   against `main`. `backup`/`main-backup` are archival.
 - **Ignore build output** — `bin/`, `obj/`, `TestResults/` and the stray
-  `src/Snap.Hutao.Remastered/{Snap.Hutao.Plugin.SDK,TestPlugin}/{bin,obj}` directories are
+  `src/Snap.Hutao.Extended/{Snap.Hutao.Extended.Plugin.SDK,TestPlugin}/{bin,obj}` directories are
   artifacts, not sources.
 - **Validate before proposing** — build the solution, run `dotnet test`, and smoke-test the feature
   in the app (F5 or the built exe). State explicitly what you did and did not run.
@@ -734,8 +734,8 @@ ID — do not "fix" these by documenting them as if they were intended.
 | 2 | Same rename damage in the Zstandard streams: `Readpublic`, `ReadpublicAsync`, `Writepublic`, `WritepublicAsync`, `Flushpublic`, `FlushpublicAsync` → `*Core`/`*Async` | `Core/IO/Compression/Zstandard/*` | BUG-10 |
 | 3 | Repository-wide `internal` removal (0 occurrences left) + 12 `SH001` suppressions; `public` was mandated uniformly, which is what caused #1/#2 | whole repo | BUG-10 |
 | 4 | Two ViewModel lifecycle state machines (`ViewModel` vs `ViewModelSlim`), derived classes assign `IsInitialized` on their own | `ViewModel/Abstraction/*` | ARCH-03 |
-| 5 | Analyzer severities are advisory: 54 `suggestion`, 18 `none`, 2 `warning`, **0** `error`; no `TreatWarningsAsErrors`/`AnalysisLevel`; `NoWarn` swallows `CA2012`; `SA1404` disabled | `src/Snap.Hutao.Remastered/.editorconfig`, app csproj | ENG-01, ENG-02 |
-| 6 | Test project cannot reference the app (0 `ProjectReference`, explicit source links, TFM `net11.0` vs `net11.0-windows…`) | `Snap.Hutao.Remastered.Test.csproj` | BUG-02 |
+| 5 | Analyzer severities are advisory: 54 `suggestion`, 18 `none`, 2 `warning`, **0** `error`; no `TreatWarningsAsErrors`/`AnalysisLevel`; `NoWarn` swallows `CA2012`; `SA1404` disabled | `src/Snap.Hutao.Extended/.editorconfig`, app csproj | ENG-01, ENG-02 |
+| 6 | Test project cannot reference the app (0 `ProjectReference`, explicit source links, TFM `net11.0` vs `net11.0-windows…`) | `Snap.Hutao.Extended.Test.csproj` | BUG-02 |
 | 7 | Manifest allows Windows 10 `10.0.19041.0` while the public support statement says Windows 10 22H2 (Jan-2025) / Windows 11 22H2 — reconcile one of the two | `Package*.appxmanifest`, project docs site | — |
 | 8 | No CI quality gate: none of the 8 workflows runs `dotnet test` or `dotnet format --verify-no-changes` | `.github/workflows/` | ENG-05 |
 | 11 | Dead code / stale config: `build.cake` targets a non-existent `.sln`, commented-out `#pragma` block in `Web/Hoyolab/SaltConstants.cs`; the 396-line `LegacyMetadataService` was removed with the metadata provider rework (its part of ENG-08 is resolved) | `build.cake`, `Web/Hoyolab/SaltConstants.cs` | ENG-08 |
@@ -750,13 +750,13 @@ ID — do not "fix" these by documenting them as if they were intended.
 
 | Date | Change |
 |---|---|
-| 2026-12-11 | Fixed the Dependabot NuGet entry point in `.github/dependabot.yml`: `directory` pointed at the pre-rename path `/src/Snap.Hutao` (no such directory, so no NuGet updates ran) and now points at `/src/Snap.Hutao.Remastered`, which contains `Snap.Hutao.Remastered.slnx`; removed the resolved drift row from §8. |
+| 2026-12-11 | Fixed the Dependabot NuGet entry point in `.github/dependabot.yml`: `directory` pointed at the pre-rename path `/src/Snap.Hutao` (no such directory, so no NuGet updates ran) and now points at `/src/Snap.Hutao.Extended`, which contains `Snap.Hutao.Extended.slnx`; removed the resolved drift row from §8. |
 | 2026-12-05 | Generalized the Native AOT XAML connector rule in §5.3 beyond wiki views: a `DataTemplate` root must stay a framework type (wrap a custom root in a single-child `Grid`), and properties bound on custom controls use classic `{Binding}` with generated bindable accessors. Fixes the 幽境危战 page crash (#435, Sentry `SNAP-HUTAO-REMASTERED-16Z`). |
 | 2026-12-05 | Inner-loop builds no longer run ReadyToRun. `PublishReadyToRun` now defaults to `false` in the csproj, so `dotnet build`, F5/MSIX deploy and the MSIX `GetPackagingOutputs` optimization path skip crossgen; Cake publish paths already pass `/p:PublishReadyToRun=true` (`build-runtime.cake`), and Native AOT passes `false`. Measured on this repo: removes ~14 s from a one-file incremental build and ~2 min from a cold R2R cache rebuild. `Build/ReadyToRun.targets` still copies R2R images to `bin` whenever the property is explicitly `true`. |
 | 2026-12-05 | The native toggle switch appearance regains the drag interaction that disappeared when the glass `ToggleButton` template replaced the native `ToggleSwitch` (#432): `MaterialNativeToggleSwitchTemplate` now overlays a `NativeSwitchThumb` and `NativeToggleSwitchDrag` moves the knob with the drag and toggles `IsOn` past the midpoint. `DraggingOff`/`DraggingOn` repeat the resting appearance without the knob storyboard so the direct translation is not held back; plain taps still toggle through the thumb's `Tapped` event. |
 | 2026-12-05 | Root-caused the empty backpack 养成道具/任务 tabs in the producer: the published bundle wrote materials flat, while the client reads a material as a `DisplayItem` sub-message and silently dropped the flat `material_type` (every material = `MATERIAL_NONE`). `MetadataBuilder` now nests `Material` under `DisplayItem` (field 100) and `AvatarBaseValue`/`MonsterBaseValue` under a shared `BaseValue` contract (100/101), which also restores the monster 抗性 values; all 15 `.hutaobin` bundles were regenerated. No client code change was needed. |
 | 2026-12-05 | The guide now decides the image preload step from the snapshot alone: `GuideNavigation.ShouldPreloadResources(bool hasBundledImages)` returns `!hasBundledImages`, so an MSIX or development build without a valid `BundledImages` snapshot also shows the category ZIP preload instead of always skipping. `StaticResourceOptions.BundledImagesDescription` uses the "not included" text for every build without a snapshot, and the now-unused `ViewGuideBundledImagesOnDemand` resource was removed from all 15 resx files. |
-| 2026-12-05 | Bundled image snapshots are now opt-in in CI: the four build workflows pass `vars.BUNDLED_IMAGES_ENABLE` to `Get-BundledImages.ps1`, which returns without bundling unless the value is `1`; the three `BUNDLED_IMAGES_*` variables are only read when the switch is on. Documented in the [bundled image distribution guide](https://snaphutaorp.org/en/development/maintainers/bundled-images). |
+| 2026-12-05 | Bundled image snapshots are now opt-in in CI: the four build workflows pass `vars.BUNDLED_IMAGES_ENABLE` to `Get-BundledImages.ps1`, which returns without bundling unless the value is `1`; the three `BUNDLED_IMAGES_*` variables are only read when the switch is on. Documented in the [bundled image distribution guide](https://docs.hutao.dakang233.com/en/development/maintainers/bundled-images). |
 | 2026-11-29 | Proto metadata startup is now version-aware: `GenshinVersionSchedule` computes the current game version from local time (explicit non-42-day starts through 7.2, 42-day extrapolation afterwards). `ProtoMetadataProvider` maps a matching cached bundle immediately and refreshes its ETag in the background, reloading the bundle and clearing derived caches when a download arrives; a mismatched cached bundle waits for the check and is then loaded even if it still does not match. `HttpMetadataBundleSource` now exposes local lookup and a serialized `SynchronizeAsync` with optional activity reporting, and codec reads allow the background atomic replacement. |
 | 2026-11-29 | Inno Setup no longer bundles or installs the Visual C++ Redistributable: removed `VC_redist.x64.exe` (and its `IsVCInstalled`/`InitializeSetup` install flow) from `Installer/installer.iss`, deleted the tracked binary, and dropped the `VC Redist` download task from all three Cake scripts. |
 | 2026-11-29 | Fixed WikiAvatar namecard protobuf contract by matching producer and client inheritance layouts: `AvatarNameCard` inherits `NameDescription`, the base owns fields 1–2, and `ProtoInclude(100, AvatarNameCard)` carries subtype fields 3–4 in a nested message. Verified the producer-to-client bundle round trip for all four fields. Namecard `CachedImage`/`ItemIcon` use classic bindings backed by generated WinRT property accessors to avoid Native AOT connector casts. |

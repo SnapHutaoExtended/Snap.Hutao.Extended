@@ -1,31 +1,31 @@
-; Snap.Hutao.Remastered — Inno Setup Script
-; 从 Snap.Hutao.Remastered 仓库根目录执行以下命令:
+; Snap.Hutao.Extended — Inno Setup Script
+; 从 Snap.Hutao.Extended 仓库根目录执行以下命令:
 ;
 ; 1. 构建并发布到 Installer\Publish:
-;   dotnet publish "src\Snap.Hutao.Remastered\Snap.Hutao.Remastered\Snap.Hutao.Remastered.csproj" -c Release --self-contained true -p:Platform=x64 -p:WindowsAppSDKSelfContained=true
+;   dotnet publish "src\Snap.Hutao.Extended\Snap.Hutao.Extended\Snap.Hutao.Extended.csproj" -c Release --self-contained true -p:Platform=x64 -p:WindowsAppSDKSelfContained=true
 ;   (然后复制 bin\x64\Release\<TargetFramework>\win-x64\publish\* 到 Installer\Publish\)
 ;
 ; 2. 编译安装程序:
 ;   iscc Installer\installer.iss
 
-#define MyAppName "Snap.Hutao.Remastered"
-#define MyAppShortName "Snap.Hutao.Remastered"
+#define MyAppName "Snap Hutao Extended"
+#define MyAppShortName "Snap.Hutao.Extended"
 #ifndef MyAppVersion
   #define MyAppVersion "1.19.4.0"
 #endif
-#define MyAppPublisher "SnapHutaoRemasteringProject"
-#define MyAppURL "https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered"
-#define MyAppExeName "Snap.Hutao.Remastered.exe"
-#define MyAppAssocName "Hutao Protocol"
+#define MyAppPublisher "SnapHutaoExtended"
+#define MyAppURL "https://github.com/SnapHutaoExtended/Snap.Hutao.Extended"
+#define MyAppExeName "Snap.Hutao.Extended.exe"
+#define MyAppAssocName "Snap Hutao Extended Protocol"
 #define MyAppAssocExt ".hutao"
-#define MyAppAssocKey "hutao"
-#define CodeSigningCertificateFileName "SnapHutaoRemasteringProjectCodeSigning.cer"
+#define MyAppAssocKey "snap-hutao-extended"
+#define CodeSigningCertificateFileName "SnapHutaoExtendedCodeSigning.cer"
 
 #define PublishDir "Publish"
 #define OutputDir "..\publish"
 
 [Setup]
-AppId={{E8B6E2B3-D2A0-4435-A81D-2A16AAF405C8}
+AppId=Snap.Hutao.Extended
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
@@ -38,9 +38,9 @@ AllowNoIcons=yes
 LicenseFile=..\LICENSE
 OutputDir={#OutputDir}
 #ifdef IncludeBundledImages
-OutputBaseFilename=Snap.Hutao.Remastered-{#MyAppVersion}-Setup-cache
+OutputBaseFilename=Snap.Hutao.Extended-{#MyAppVersion}-Setup-cache
 #else
-OutputBaseFilename=Snap.Hutao.Remastered-{#MyAppVersion}-Setup
+OutputBaseFilename=Snap.Hutao.Extended-{#MyAppVersion}-Setup
 #endif
 Compression=lzma2/ultra64
 SolidCompression=yes
@@ -49,7 +49,7 @@ PrivilegesRequired=admin
 ArchitecturesInstallIn64BitMode=x64compatible
 ChangesAssociations=yes
 DisableProgramGroupPage=no
-SetupIconFile=..\src\Snap.Hutao.Remastered\Snap.Hutao.Remastered\Assets\Logo.ico
+SetupIconFile=..\src\Snap.Hutao.Extended\Snap.Hutao.Extended\Assets\Logo.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName}
 
@@ -87,8 +87,8 @@ Type: filesandordirs; Name: "{app}\BundledImages"
 Root: HKLM; Subkey: "Software\Classes\{#MyAppAssocKey}"; ValueType: string; ValueName: ""; ValueData: "URL:{#MyAppAssocName}"; Flags: uninsdeletekey
 Root: HKLM; Subkey: "Software\Classes\{#MyAppAssocKey}"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""; Flags: uninsdeletekey
 Root: HKLM; Subkey: "Software\Classes\{#MyAppAssocKey}\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""----AppNotificationActivated:"" ""%1"""; Flags: uninsdeletekey
-Root: HKLM; Subkey: "Software\Classes\AppUserModelId\Snap.Hutao.Remastered"; ValueType: string; ValueName: "DisplayName"; ValueData: "{#MyAppName}"; Flags: uninsdeletekey
-Root: HKLM; Subkey: "Software\Classes\AppUserModelId\Snap.Hutao.Remastered"; ValueType: string; ValueName: "IconUri"; ValueData: "{app}\{#MyAppExeName}"; Flags: uninsdeletekey
+Root: HKLM; Subkey: "Software\Classes\AppUserModelId\Snap.Hutao.Extended"; ValueType: string; ValueName: "DisplayName"; ValueData: "{#MyAppName}"; Flags: uninsdeletekey
+Root: HKLM; Subkey: "Software\Classes\AppUserModelId\Snap.Hutao.Extended"; ValueType: string; ValueName: "IconUri"; ValueData: "{app}\{#MyAppExeName}"; Flags: uninsdeletekey
 
 
 [Icons]
@@ -105,7 +105,7 @@ const
   CodeSigningCertificateThumbprint = '{#CodeSigningCertificateThumbprint}';
 #endif
   CodeSigningCertificateFileName = '{#CodeSigningCertificateFileName}';
-  CertificateTrustMarkerKey = 'Software\SnapHutaoRemasteringProject\Snap.Hutao.Remastered';
+  CertificateTrustMarkerKey = 'Software\SnapHutaoExtended\Snap.Hutao.Extended';
   CertificateTrustMarkerValue = 'InstallerCreatedTrustedPeopleThumbprint';
 
 #ifdef CodeSigningCertificatePath
@@ -214,8 +214,6 @@ begin
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
-var
-  DataDir: string;
 begin
 #ifdef CodeSigningCertificatePath
   if CurUninstallStep = usUninstall then
@@ -223,22 +221,4 @@ begin
     RemoveInstallerOwnedCodeSigningCertificate;
   end;
 #endif
-
-  if (CurUninstallStep = usPostUninstall) and not UninstallSilent then
-  begin
-    if MsgBox(
-      '是否同时删除用户数据和缓存？' + #13#10 +
-      'Do you also want to remove user data and cache?',
-      mbConfirmation, MB_YESNO) = IDYES then
-    begin
-      DataDir := ExpandConstant('{localappdata}\SnapHutaoRemastered');
-      if DirExists(DataDir) then
-      begin
-        if DelTree(DataDir, True, True, True) then
-        begin
-          Log('Successfully deleted: ' + DataDir);
-        end;
-      end;
-    end;
-  end;
 end;

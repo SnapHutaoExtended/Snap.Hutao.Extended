@@ -1,6 +1,6 @@
 # 胡桃延续版 · Snap Hutao Extended
 
-<img src="src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Assets/InAppLogo.png" alt="胡桃延续版" width="120" />
+<img src="src/Snap.Hutao.Extended/Snap.Hutao.Extended/Assets/InAppLogo.png" alt="胡桃延续版" width="120" />
 
 **胡桃非官方延续版**（Snap Hutao Unofficial Extended，简称 HutaoUE）是由 [SnapHutaoExtended](https://github.com/SnapHutaoExtended) 独立维护的 Windows x64 胡桃工具箱，基于 [Snap Hutao Remastered](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered) 和 [Snap Hutao](https://github.com/DGP-Studio/Snap.Hutao)。保留原项目的 MIT 许可、贡献者署名及胡桃主题。
 
@@ -30,11 +30,11 @@ Debug 版可以从可信局域网读取预先校验的安装包、元数据、�
 
 ## 开发
 
-在装有 .NET 11 SDK 和 Windows SDK 的 Windows 上运行 `dotnet tool restore` 和 `dotnet cake --publishAot=false`。项目保留兼容的源代码命名空间。图标从本地无字版原画生成，安装 Pillow 后运行 `python scripts/Export-ExtendedIcons.py`，可使用 `--font` 指定字体。发布前使用 [Test-PackageRuntime.ps1](scripts/Test-PackageRuntime.ps1) 校验资源和运行时。
+在装有 .NET 11 SDK 和 Windows SDK 的 Windows 上运行 `dotnet tool restore` 和 `dotnet cake --publishAot=false`。主解决方案为 [Snap.Hutao.Extended.slnx](src/Snap.Hutao.Extended/Snap.Hutao.Extended.slnx)，客户端和数据库工程使用同仓的 [源生成器](src/Snap.Hutao.Extended.SourceGeneration)。项目和托管命名空间统一使用 Snap.Hutao.Extended 前缀。旧数据库标识、原生 DLL 名称、插件 WinRT 契约和服务名称保持兼容。图标从本地无字版原画生成，安装 Pillow 后运行 `python scripts/Export-ExtendedIcons.py`，可使用 `--font` 指定字体。发布前使用 [Test-PackageRuntime.ps1](scripts/Test-PackageRuntime.ps1) 校验资源和运行时。
 
 ```powershell
-dotnet test src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.Test -c Release
-dotnet run --project src/Snap.Hutao.Remastered/Snap.Hutao.Database.Schema -c Release -p:SkipDatabaseGeneration=true -- . --verify
+dotnet test src/Snap.Hutao.Extended/Snap.Hutao.Extended.Test -c Release
+dotnet run --project src/Snap.Hutao.Extended/Snap.Hutao.Extended.Database.Schema -c Release -p:SkipDatabaseGeneration=true -- . --verify
 ```
 
 [安装器与部署](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Deployment) · [云服务端](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server) · [公共 API](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.API) · [文档源码](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Docs)

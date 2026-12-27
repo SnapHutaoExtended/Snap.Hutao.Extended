@@ -16,7 +16,7 @@ $overrides = Join-Path $assessment 'VersionOverride.targets'
 
 # Build the actual application with the complete production dependency graph.
 # Separate restore/intermediate/output paths leave the current 2.x build intact.
-& dotnet build (Join-Path $repository 'src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Snap.Hutao.Remastered.csproj') `
+& dotnet build (Join-Path $repository 'src/Snap.Hutao.Extended/Snap.Hutao.Extended/Snap.Hutao.Extended.csproj') `
     -c Debug '-p:Platform=x64' '-p:PublishReadyToRun=false' `
     '-p:TargetFramework=net11.0-windows10.0.26100.1' `
     '-p:TargetFrameworks=net11.0-windows10.0.26100.1' `

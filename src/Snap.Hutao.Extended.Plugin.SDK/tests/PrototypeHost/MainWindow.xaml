@@ -1,0 +1,8 @@
+<Window
+    x:Class="Snap.Hutao.Extended.Plugin.PrototypeHost.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Snap.Hutao.Extended.Plugin.PrototypeHost"
+    Title="Hutao Plugin SDK 2.0 integration host">
+    <local:MainPage x:Name="Harness" />
+</Window>

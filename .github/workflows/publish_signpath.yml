@@ -1,4 +1,4 @@
-name: Snap Hutao Remastered Publish (SignPath)
+name: Snap Hutao Extended Publish (SignPath)
 
 on:
   workflow_dispatch:
@@ -48,7 +48,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.nuget/packages
-          key: ${{ runner.os }}-nuget-${{ hashFiles('**/Snap.Hutao.Remastered.csproj') }}
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/Snap.Hutao.Extended.csproj') }}
           restore-keys: |
             ${{ runner.os }}-nuget-
 
@@ -61,14 +61,14 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: NativeAOT-SignPath-Symbols-${{ steps.build.outputs.version }}
-          path: ${{ github.workspace }}/artifacts/nativeaot-symbols/Snap.Hutao.Remastered.pdb
+          path: ${{ github.workspace }}/artifacts/nativeaot-symbols/Snap.Hutao.Extended.pdb
           if-no-files-found: error
 
       - name: Upload unsigned zip
         id: upload-zip
         uses: actions/upload-artifact@v7
         with:
-          name: Snap.Hutao.Remastered-${{ steps.build.outputs.version }}-unsigned-zip
+          name: Snap.Hutao.Extended-${{ steps.build.outputs.version }}-unsigned-zip
           path: ${{ steps.build.outputs.zip-path }}
           archive: false
 
@@ -78,7 +78,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ba79caf8-8aa3-44e6-8a7b-ac8541512be4
-          project-slug: Snap.Hutao.Remastered
+          project-slug: Snap.Hutao.Extended
           signing-policy-slug: ${{ inputs.signing_policy }}
           artifact-configuration-slug: zip
           github-artifact-id: ${{ steps.upload-zip.outputs.artifact-id }}
@@ -95,7 +95,7 @@ jobs:
         id: upload-installer
         uses: actions/upload-artifact@v7
         with:
-          name: Snap.Hutao.Remastered-${{ steps.build.outputs.version }}-unsigned-installer
+          name: Snap.Hutao.Extended-${{ steps.build.outputs.version }}-unsigned-installer
           path: ${{ steps.package.outputs.installer-path }}
 
       - name: Submit installer to SignPath for signing
@@ -104,7 +104,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ba79caf8-8aa3-44e6-8a7b-ac8541512be4
-          project-slug: Snap.Hutao.Remastered
+          project-slug: Snap.Hutao.Extended
           signing-policy-slug: ${{ inputs.signing_policy }}
           artifact-configuration-slug: installer
           github-artifact-id: ${{ steps.upload-installer.outputs.artifact-id }}
@@ -115,7 +115,7 @@ jobs:
         id: upload-msix
         uses: actions/upload-artifact@v7
         with:
-          name: Snap.Hutao.Remastered-${{ steps.build.outputs.version }}-unsigned-msix-zip
+          name: Snap.Hutao.Extended-${{ steps.build.outputs.version }}-unsigned-msix-zip
           path: ${{ steps.package.outputs.msix-zip-path }}
           archive: false
           if-no-files-found: error
@@ -126,7 +126,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ba79caf8-8aa3-44e6-8a7b-ac8541512be4
-          project-slug: Snap.Hutao.Remastered
+          project-slug: Snap.Hutao.Extended
           signing-policy-slug: ${{ inputs.signing_policy }}
           artifact-configuration-slug: msix
           github-artifact-id: ${{ steps.upload-msix.outputs.artifact-id }}
@@ -150,14 +150,14 @@ jobs:
             $msix = @(Get-ChildItem $extract -Recurse -File -Filter '*.msix')
           }
           if ($msix.Count -ne 1) { throw "Expected exactly one signed MSIX, found $($msix.Count)." }
-          $target = Join-Path 'src/output' "Snap.Hutao.Remastered-${{ steps.build.outputs.version }}.msix"
+          $target = Join-Path 'src/output' "Snap.Hutao.Extended-${{ steps.build.outputs.version }}.msix"
           Copy-Item -LiteralPath $msix[0].FullName -Destination $target -Force
           "msix-path=$((Resolve-Path -LiteralPath $target).Path)" >> $env:GITHUB_OUTPUT
 
       - name: Upload MSIX
         uses: actions/upload-artifact@v7
         with:
-          name: Snap.Hutao.Remastered-${{ steps.build.outputs.version }}-MSIX-signed
+          name: Snap.Hutao.Extended-${{ steps.build.outputs.version }}-MSIX-signed
           path: ${{ steps.signed-msix.outputs.msix-path }}
           archive: false
           if-no-files-found: error
@@ -165,17 +165,17 @@ jobs:
       - name: Upload signed installer
         uses: actions/upload-artifact@v7
         with:
-          name: Snap.Hutao.Remastered-${{ steps.build.outputs.version }}-signed-installer
+          name: Snap.Hutao.Extended-${{ steps.build.outputs.version }}-signed-installer
           path: ${{ github.workspace }}/src/output/signed-installer
 
       - name: Upload Native AOT symbols to Sentry
-        if: ${{ github.repository_owner == 'SnapHutaoRemasteringProject' }}
+        if: ${{ github.repository_owner == 'SnapHutaoExtended' && vars.ENABLE_SENTRY == 'true' }}
         continue-on-error: true
         shell: pwsh
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_API_TOKEN }}
         run: |
-          npx.cmd --yes --package=@sentry/cli sentry-cli debug-files upload --org snaphutaoremasteringproject --project snap-hutao-remastered artifacts/nativeaot-symbols/Snap.Hutao.Remastered.pdb
+          npx.cmd --yes --package=@sentry/cli sentry-cli debug-files upload --org snaphutaoextended --project snap-hutao-extended artifacts/nativeaot-symbols/Snap.Hutao.Extended.pdb
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Install rclone
@@ -199,7 +199,7 @@ jobs:
           RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           RCLONE_CONFIG_R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
         run: |
-          $filename = "Snap.Hutao.Remastered-$env:RELEASE_VERSION-Setup.exe"
+          $filename = "Snap.Hutao.Extended-$env:RELEASE_VERSION-Setup.exe"
           $installers = @(Get-ChildItem 'src/output/signed-installer' -Recurse -File -Filter $filename)
           if ($installers.Count -ne 1) { throw "Expected exactly one signed default installer: $filename" }
           ./scripts/Publish-InstallerToR2.ps1 -InstallerPath $installers[0].FullName -MsixPath $env:MSIX_PATH
@@ -208,7 +208,7 @@ jobs:
         shell: pwsh
         run: |
           $summary = @"
-          ## Snap Hutao Remastered Publish Build (SignPath Release Signing)
+          ## Snap Hutao Extended Publish Build (SignPath Release Signing)
 
           - **Runtime:** Native AOT
           - **Version:** ${{ steps.build.outputs.version }}

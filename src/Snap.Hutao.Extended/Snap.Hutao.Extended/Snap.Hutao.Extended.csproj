@@ -1,0 +1,437 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <LangVersion>preview</LangVersion>
+    <InterceptorsNamespaces>$(InterceptorsNamespaces);Microsoft.EntityFrameworkCore.GeneratedInterceptors</InterceptorsNamespaces>
+    <RootNamespace>Snap.Hutao.Extended</RootNamespace>
+    <AssemblyName>Snap.Hutao.Extended</AssemblyName>
+    <AssemblyTitle>Snap Hutao Extended</AssemblyTitle>
+    <Company>SnapHutaoExtended</Company>
+    <Version>2.1.8</Version>
+    <Product>Snap Hutao Extended</Product>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <UseWPF>False</UseWPF>
+    <UseWindowsForms>False</UseWindowsForms>
+    <ImplicitUsings>False</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoWarn>$(NoWarn);CA2012;MAAI001;SCME0001;MEAI001;OPENAI001;PBN9001</NoWarn>
+    <EnablePreviewMsixTooling>true</EnablePreviewMsixTooling>
+    <NeutralLanguage>zh-CN</NeutralLanguage>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
+    <AppxAutoIncrementPackageRevision>False</AppxAutoIncrementPackageRevision>
+    <AppxSymbolPackageEnabled>False</AppxSymbolPackageEnabled>
+    <GenerateTestArtifacts>False</GenerateTestArtifacts>
+    <AppxBundle>Never</AppxBundle>
+    <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
+	<UpdateBlocksActivation>False</UpdateBlocksActivation>
+    <StartupObject>Snap.Hutao.Extended.Bootstrap</StartupObject>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN;DISABLE_XAML_GENERATED_BREAK_ON_UNHANDLED_EXCEPTION;DISABLE_XAML_GENERATED_BINDING_DEBUG_OUTPUT;$(AlphaConstants);$(CanaryConstants)</DefineConstants>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>embedded</DebugType>
+    <ApplicationIcon>Assets\Logo.ico</ApplicationIcon>
+    <GenerateTemporaryStoreCertificate>True</GenerateTemporaryStoreCertificate>
+    <AppxBundlePlatforms>x64</AppxBundlePlatforms>
+    <Configurations>Debug;Release</Configurations>
+    <Features>runtime-async=on</Features>
+    <!--
+      Required for .NET 8 MSIX packaging
+
+      10.2.4.1 Security - Software Dependencies
+      Products may depend on non-integrated software (such as another product or module)
+      to deliver primary functionality only as long as the additional required software
+      is disclosed within the first two lines of the description in the Store.
+    -->
+    <SelfContained>true</SelfContained>
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <MvvmToolkitEnableINotifyPropertyChangingSupport>false</MvvmToolkitEnableINotifyPropertyChangingSupport>
+    <EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
+    <WarningsAsErrors>$(WarningsAsErrors);SYSLIB1030;SYSLIB1031;SYSLIB1034</WarningsAsErrors>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <AppxPackageSigningEnabled>False</AppxPackageSigningEnabled>
+    <AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(Configuration)' != 'Debug'">
+    <Compile Remove="Web\DevelopmentAssetHandler.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="App.PluginXaml.MetadataProvider.cs" />
+    <UpToDateCheckInput Include="App.PluginXaml.MetadataProvider.cs" />
+  </ItemGroup>
+
+  <!-- App's generated metadata methods do not exist in the intermediate XamlPreCompile assembly. -->
+  <Target Name="IncludePluginXamlMetadataProvider" AfterTargets="MarkupCompilePass2">
+    <ItemGroup>
+      <Compile Include="App.PluginXaml.MetadataProvider.cs" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Direct main-assembly Authoring migration. CsWinRT 2.x rejects the whole public
+       surface on an invalid declaration; do not turn off its diagnostics. Keep the
+       normal app build available until the public API has been migrated. -->
+  <PropertyGroup Condition="'$(CsWinRTComponent)' == 'true'">
+    <CsWinRTGenerateProjection>false</CsWinRTGenerateProjection>
+    <CsWinRTEnableLogging>true</CsWinRTEnableLogging>
+    <CsWinRTAotWarningLevel>3</CsWinRTAotWarningLevel>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(CsWinRTComponent)' == 'true'">
+    <CsWinRTInputs Include="$(MSBuildThisFileDirectory)..\..\Snap.Hutao.Extended.Plugin.SDK\artifacts\metadata\Snap.Hutao.Plugin.Contracts.winmd" />
+    <CsWinRTInputs Include="$(MSBuildThisFileDirectory)..\..\Snap.Hutao.Extended.Plugin.SDK\artifacts\metadata\Snap.Hutao.Plugin.Services.winmd" />
+  </ItemGroup>
+
+  <!-- Report future Native AOT blockers without trimming, disabling features, or changing runtime behavior. -->
+  <PropertyGroup Condition="'$(AotAnalysis)' == 'true'">
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <CsWinRTAotWarningLevel>3</CsWinRTAotWarningLevel>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+    <AppxManifest Include="Package.appxmanifest" Condition="'$(ConfigurationName)'!='Debug'" />
+    <AppxManifest Include="Package.development.appxmanifest" Condition="'$(ConfigurationName)'=='Debug'" />
+  </ItemGroup>
+
+  <Target Name="DeleteLibsAfterBuild" AfterTargets="Build">
+    <ItemGroup>
+      <LibFiles Include="$(OutputPath)**\*.lib" />
+    </ItemGroup>
+    <Delete Files="@(LibFiles)" />
+  </Target>
+
+  <Target Name="CopyContentForUnpackaged" AfterTargets="Build">
+    <ItemGroup>
+      <_ResourceFiles Include="Resource\**\*" Exclude="Resource\Localization\**\*" />
+      <_AssetFiles Include="Assets\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_ResourceFiles)" DestinationFolder="$(OutDir)Resource\%(RecursiveDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_AssetFiles)" DestinationFolder="$(OutDir)Assets\%(RecursiveDir)" SkipUnchangedFiles="true" />
+    <Message Text="Copying @(_ResourceFiles-&gt;Count()) resource files and @(_AssetFiles-&gt;Count()) asset files to $(OutDir)" Importance="high" />
+  </Target>
+
+  <!-- The tray icon, fonts and in-app artwork are physical files even in a packaged build. -->
+  <Target Name="IncludeHutaoPublishContent" AfterTargets="ComputeFilesToPublish">
+    <ItemGroup>
+      <_HutaoPublishAssets Include="$(MSBuildProjectDirectory)\Assets\**\*" />
+      <_HutaoPublishResources Include="$(MSBuildProjectDirectory)\Resource\**\*" Exclude="$(MSBuildProjectDirectory)\Resource\Localization\**\*" />
+      <_HutaoPublishContent Include="@(_HutaoPublishAssets)">
+        <RelativePath>Assets\%(_HutaoPublishAssets.RecursiveDir)%(_HutaoPublishAssets.Filename)%(_HutaoPublishAssets.Extension)</RelativePath>
+      </_HutaoPublishContent>
+      <_HutaoPublishContent Include="@(_HutaoPublishResources)">
+        <RelativePath>Resource\%(_HutaoPublishResources.RecursiveDir)%(_HutaoPublishResources.Filename)%(_HutaoPublishResources.Extension)</RelativePath>
+      </_HutaoPublishContent>
+      <ResolvedFileToPublish Remove="@(_HutaoPublishContent)" MatchOnMetadata="RelativePath" MatchOnMetadataOptions="PathLike" />
+      <ResolvedFileToPublish Include="@(_HutaoPublishContent)" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Metadata bundle schema: the vendored .proto files under Proto/ are the contract copied from
+       MetadataBuilder/Proto. The generated C# is committed under Proto/Generated (see Proto/README.md)
+       and regenerated with scripts/Generate-MetadataProto.ps1. -->
+
+  <!-- Analyzer Files -->
+  <ItemGroup>
+    <AdditionalFiles Include="ApiEndpoints.csv" />
+    <AdditionalFiles Include="Package.appxmanifest" Condition="'$(ConfigurationName)'!='Debug'" />
+    <AdditionalFiles Include="Package.development.appxmanifest" Condition="'$(ConfigurationName)'=='Debug'" />
+    <AdditionalFiles Include="BannedSymbols.txt" />
+    <AdditionalFiles Include="CodeMetricsConfig.txt" />
+    <AdditionalFiles Include="IdentityStructs.json" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.resx" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.de.resx" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.en.resx" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.es.resx" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.fr.resx" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.id.resx" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.it.resx" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.ja.resx" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.ko.resx" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.pt.resx" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.ru.resx" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.th.resx" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.tr.resx" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.vi.resx" />
+    <AdditionalFiles Include="Resource\Localization\SHRegex.zh-Hant.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.de.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.en.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.es.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.fr.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.id.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.it.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.ja.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.ko.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.pt.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.ru.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.th.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.tr.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.vi.resx" />
+    <AdditionalFiles Include="Resource\Localization\SH.zh-Hant.resx" />
+  </ItemGroup>
+
+  <!-- Assets Files -->
+  <ItemGroup>
+    <Content Update="Assets\Logo.ico" />
+    <Content Update="Assets\LargeTile.scale-100.png" />
+    <Content Update="Assets\LargeTile.scale-200.png" />
+    <Content Update="Assets\LargeTile.scale-400.png" />
+    <Content Update="Assets\SmallTile.scale-100.png" />
+    <Content Update="Assets\SmallTile.scale-200.png" />
+    <Content Update="Assets\SmallTile.scale-400.png" />
+    <Content Update="Assets\SplashScreen.scale-100.png" />
+    <Content Update="Assets\SplashScreen.scale-200.png" />
+    <Content Update="Assets\SplashScreen.scale-400.png" />
+    <Content Update="Assets\Square150x150Logo.scale-100.png" />
+    <Content Update="Assets\Square150x150Logo.scale-200.png" />
+    <Content Update="Assets\Square150x150Logo.scale-400.png" />
+    <Content Update="Assets\Square44x44Logo.altform-lightunplated_targetsize-16.png" />
+    <Content Update="Assets\Square44x44Logo.altform-lightunplated_targetsize-256.png" />
+    <Content Update="Assets\Square44x44Logo.altform-lightunplated_targetsize-48.png" />
+    <Content Update="Assets\Square44x44Logo.altform-unplated_targetsize-16.png" />
+    <Content Update="Assets\Square44x44Logo.altform-unplated_targetsize-256.png" />
+    <Content Update="Assets\Square44x44Logo.altform-unplated_targetsize-48.png" />
+    <Content Update="Assets\Square44x44Logo.scale-100.png" />
+    <Content Update="Assets\Square44x44Logo.scale-200.png" />
+    <Content Update="Assets\Square44x44Logo.scale-400.png" />
+    <Content Update="Assets\Square44x44Logo.targetsize-16.png" />
+    <Content Update="Assets\Square44x44Logo.targetsize-256.png" />
+    <Content Update="Assets\Square44x44Logo.targetsize-48.png" />
+    <Content Update="Assets\StoreLogo.scale-100.png" />
+    <Content Update="Assets\StoreLogo.scale-200.png" />
+    <Content Update="Assets\StoreLogo.scale-400.png" />
+    <Content Update="Assets\Wide310x150Logo.scale-100.png" />
+    <Content Update="Assets\Wide310x150Logo.scale-200.png" />
+    <Content Update="Assets\Wide310x150Logo.scale-400.png" />
+  </ItemGroup>
+
+  <!-- Resources Files -->
+  <ItemGroup>
+    <Content Include="Resource\BlurBackground.png" />
+    <Content Include="Resource\Font\CascadiaMono.ttf" />
+    <Content Include="Resource\Font\MiSans-Regular.ttf" />
+    <Content Include="Resource\GuideLocalization\crowdin-symbol-cDark-64.png" />
+    <Content Include="Resource\GuideLocalization\crowdin-symbol-cWhite-64.png" />
+    <Content Include="Resource\GuideLocalization\DGP-v3-white-64.png" />
+    <Content Include="Resource\GuideLocalization\Gemini-64.png" />
+    <Content Include="Resource\GuideStaticResourceQualityComparison.png" />
+    <Content Include="Resource\HutaoIconSourceTransparentBackgroundGradient1.png" />
+    <Content Include="Resource\Icon\Icon_Common_Cook.png" />
+    <Content Include="Resource\Icon\Icon_Good_Cook.png" />
+    <Content Include="Resource\Icon\Icon_Perfect_Cook.png" />
+    <Content Include="Resource\Icon\UI_AvatarIcon_Side_Hutao.png" />
+    <Content Include="Resource\Icon\UI_BagTabIcon_Weapon.png" />
+    <Content Include="Resource\Icon\UI_BtnIcon_Beyond_GH.png" />
+    <Content Include="Resource\Icon\UI_BtnIcon_Beyond_GH_Dark.png" />
+    <Content Include="Resource\Icon\UI_BtnIcon_Homeworld.png" />
+    <Content Include="Resource\Icon\UI_BtnIcon_PlayerGirl.png" />
+    <Content Include="Resource\Icon\UI_GachaShowPanel_Bg_Weapon.png" />
+    <Content Include="Resource\Icon\UI_Gcg_Buff_Common_Element_Electric.png" />
+    <Content Include="Resource\Icon\UI_Gcg_Buff_Common_Element_Fire.png" />
+    <Content Include="Resource\Icon\UI_Gcg_Buff_Common_Element_Grass.png" />
+    <Content Include="Resource\Icon\UI_Gcg_Buff_Common_Element_Ice.png" />
+    <Content Include="Resource\Icon\UI_Gcg_Buff_Common_Element_Rock.png" />
+    <Content Include="Resource\Icon\UI_Gcg_Buff_Common_Element_Water.png" />
+    <Content Include="Resource\Icon\UI_Gcg_Buff_Common_Element_Wind.png" />
+    <Content Include="Resource\Icon\UI_IconKira.png" />
+    <Content Include="Resource\Icon\UI_IconSmall_EP.png" />
+    <Content Include="Resource\Icon\UI_Icon_Fetter.png" />
+    <Content Include="Resource\Icon\UI_Icon_Locked.png" />
+    <Content Include="Resource\Icon\UI_Icon_Locked_Dark.png" />
+    <Content Include="Resource\Icon\UI_Icon_Paimon.png" />
+    <Content Include="Resource\Icon\UI_Icon_Paimon_Unequipped.png" />
+    <Content Include="Resource\Icon\UI_Icon_RelicType1.png" />
+    <Content Include="Resource\Icon\UI_Icon_RelicType2.png" />
+    <Content Include="Resource\Icon\UI_Icon_RelicType3.png" />
+    <Content Include="Resource\Icon\UI_Icon_RelicType4.png" />
+    <Content Include="Resource\Icon\UI_Icon_RelicType5.png" />
+    <Content Include="Resource\Icon\UI_Icon_RoleCombat_Reward_Tarot_04.png" />
+    <Content Include="Resource\Icon\UI_Icon_RoleCombat_Reward_Tarot_05.png" />
+    <Content Include="Resource\Icon\UI_Icon_Tower_Star.png" />
+    <Content Include="Resource\Icon\UI_Icon_Tower_Star1.png" />
+    <Content Include="Resource\Icon\UI_Icon_Tower_Star2.png" />
+    <Content Include="Resource\Icon\UI_Icon_UGC_Beyond.png" />
+    <Content Include="Resource\Icon\UI_Icon_UGC_Beyond_Dark.png" />
+    <Content Include="Resource\Icon\UI_Icon_UGC_Collect.png" />
+    <Content Include="Resource\Icon\UI_Icon_UGC_Collect_Dark.png" />
+    <Content Include="Resource\Icon\UI_Icon_Unlock.png" />
+    <Content Include="Resource\Icon\UI_Icon_Unlock_Dark.png" />
+    <Content Include="Resource\Icon\UI_Img_RoleCombat_EventDetail_Pic_Chance.png" />
+    <Content Include="Resource\Icon\UI_ItemIcon_105005.png" />
+    <Content Include="Resource\Icon\UI_ItemIcon_106.png" />
+    <Content Include="Resource\Icon\UI_ItemIcon_201.png" />
+    <Content Include="Resource\Icon\UI_ItemIcon_210.png" />
+    <Content Include="Resource\Icon\UI_ItemIcon_211.png" />
+    <Content Include="Resource\Icon\UI_ItemIcon_231.png" />
+    <Content Include="Resource\Icon\UI_LeyLineChallenge_Medal_0.png" />
+    <Content Include="Resource\Icon\UI_LeyLineChallenge_Medal_1.png" />
+    <Content Include="Resource\Icon\UI_LeyLineChallenge_Medal_2.png" />
+    <Content Include="Resource\Icon\UI_LeyLineChallenge_Medal_3.png" />
+    <Content Include="Resource\Icon\UI_LeyLineChallenge_Medal_4.png" />
+    <Content Include="Resource\Icon\UI_LeyLineChallenge_Medal_5.png" />
+    <Content Include="Resource\Icon\UI_LeyLineChallenge_Medal_6.png" />
+    <Content Include="Resource\Icon\UI_LeyLineChallenge_Medal_7.png" />
+    <Content Include="Resource\Icon\UI_RoleCombat_Medal_S_0.png" />
+    <Content Include="Resource\Icon\UI_RoleCombat_Medal_S_1.png" />
+    <Content Include="Resource\Icon\UI_RoleCombat_Medal_S_2.png" />
+    <Content Include="Resource\Icon\UI_RoleCombat_Medal_S_3.png" />
+    <Content Include="Resource\Icon\UI_RoleCombat_Medal_S_4.png" />
+    <Content Include="Resource\Icon\UI_RoleCombat_Medal_S_5.png" />
+    <Content Include="Resource\Icon\UI_TravelersDiary_Logo.png" />
+    <Content Include="Resource\ItemIcon\UI_ImgSign_ItemIcon.png" />
+    <Content Include="Resource\ItemIcon\UI_QUALITY_BLUE.png" />
+    <Content Include="Resource\ItemIcon\UI_QUALITY_GREEN.png" />
+    <Content Include="Resource\ItemIcon\UI_QUALITY_NONE.png" />
+    <Content Include="Resource\ItemIcon\UI_QUALITY_ORANGE.png" />
+    <Content Include="Resource\ItemIcon\UI_QUALITY_PURPLE.png" />
+    <Content Include="Resource\ItemIcon\UI_QUALITY_RED.png" />
+    <Content Include="Resource\ItemIcon\UI_QUALITY_WHITE.png" />
+    <Content Include="Resource\Navigation\Achievement.png" />
+    <Content Include="Resource\Navigation\Announcement.png" />
+    <Content Include="Resource\Navigation\AvatarProperty.png" />
+    <Content Include="Resource\Navigation\Backpack.png" />
+    <Content Include="Resource\Navigation\CheckIn.png" />
+    <Content Include="Resource\Navigation\Cultivation.png" />
+    <Content Include="Resource\Navigation\DailyNote.png" />
+    <Content Include="Resource\Navigation\Database.png" />
+    <Content Include="Resource\Navigation\Documentation.png" />
+    <Content Include="Resource\Navigation\Feedback.png" />
+    <Content Include="Resource\Navigation\GachaLog.png" />
+    <Content Include="Resource\Navigation\HardChallenge.png" />
+    <Content Include="Resource\Navigation\LaunchGame.png" />
+    <Content Include="Resource\Navigation\Passport.png" />
+    <Content Include="Resource\Navigation\Plugin.png" />
+    <Content Include="Resource\Navigation\RoleCombat.png" />
+    <Content Include="Resource\Navigation\SpiralAbyss.png" />
+    <Content Include="Resource\Navigation\WikiAvatar.png" />
+    <Content Include="Resource\Navigation\WikiMonster.png" />
+    <Content Include="Resource\Navigation\WikiWeapon.png" />
+    <Content Include="Resource\TeachingTip\LaunchGameIslandHideQuestBanner.png" />
+    <Content Include="Resource\TeachingTip\LaunchGameIslandRedirectCatherine.gif" />
+    <Content Include="Resource\TeachingTip\LaunchGameIslandRedirectCombineEntry.gif" />
+    <Content Include="Resource\ThirdParty\Apple.png" />
+    <Content Include="Resource\ThirdParty\Facebook.png" />
+    <Content Include="Resource\ThirdParty\Google.png" />
+    <Content Include="Resource\ThirdParty\Twitter.png" />
+    <Content Include="Resource\ThirdParty\bilibili128.png" />
+    <Content Include="Resource\ThirdParty\hoyolab128.png" />
+    <Content Include="Resource\ThirdParty\miyoushe128.png" />
+    <Content Include="Resource\WelcomeView_Background.png" />
+  </ItemGroup>
+
+  <!-- Plugin contracts and package validation are shared with developer tools; hosting is implemented in Service/Plugin. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Snap.Hutao.Extended.Database.Model\Snap.Hutao.Extended.Database.Model.csproj" ReferenceOutputAssembly="false" Private="false" PrivateAssets="all" ExcludeAssets="all" GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishSelfContained;PublishAot;PublishTrimmed;PublishReadyToRun;CsWinRTComponent;GenerateEfModel;GenerateEfQueries;OutDir;OutputPath;IntermediateOutputPath" />
+    <ProjectReference Include="..\..\Snap.Hutao.Extended.Plugin.SDK\libraries\Snap.Hutao.Extended.Plugin.Projection\Snap.Hutao.Extended.Plugin.Projection.csproj" GlobalPropertiesToRemove="CsWinRTComponent" />
+    <ProjectReference Include="..\..\Snap.Hutao.Extended.Plugin.SDK\libraries\Snap.Hutao.Extended.Plugin.Packaging\Snap.Hutao.Extended.Plugin.Packaging.csproj" GlobalPropertiesToRemove="CsWinRTComponent" />
+  </ItemGroup>
+
+  <!-- Packages -->
+  <ItemGroup>
+    <!-- https://pkgs.dev.azure.com/dotnet/CommunityToolkit/_packaging/CommunityToolkit-Labs/nuget/v3/index.json -->
+    <PackageReference Include="CommunityToolkit.Labs.WinUI.Controls.DataTable" />
+    <PackageReference Include="CommunityToolkit.Labs.WinUI.Shimmer" />
+    <PackageReference Include="CommunityToolkit.Labs.WinUI.TokenView" />
+    <PackageReference Include="CommunityToolkit.Labs.WinUI.TransitionHelper" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="CommunityToolkit.WinUI.Behaviors" />
+    <PackageReference Include="CommunityToolkit.WinUI.Collections" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.HeaderedControls" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" />
+    <PackageReference Include="CommunityToolkit.WinUI.Converters" />
+    <PackageReference Include="CommunityToolkit.WinUI.Media" />
+    <PackageReference Include="DevWinUI" />
+    <PackageReference Include="Google.Protobuf" />
+    <PackageReference Include="protobuf-net.Core" />
+    <PackageReference Include="JetBrains.Annotations" />
+    <PackageReference Include="Microsoft.Agents.AI.Anthropic" />
+    <PackageReference Include="Microsoft.Agents.AI.Harness" />
+    <PackageReference Include="Microsoft.Agents.AI.OpenAI" />
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" />
+    <PackageReference Include="Microsoft.Extensions.FileProviders.Physical" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" />
+    <PackageReference Include="Microsoft.Extensions.ObjectPool" />
+    <PackageReference Include="Microsoft.Graphics.Win2D" />
+    <PackageReference Include="Microsoft.IO.RecyclableMemoryStream" />
+    <PackageReference Include="Microsoft.VisualStudio.Validation" />
+    <PackageReference Include="Microsoft.Web.WebView2" />
+    <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Windows.CsWinRT" />
+    <!-- Keep Store-bound PRI generation on a stable SDK toolset; preview makepri versions can be rejected. -->
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.MSIX">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="QRCoder" />
+    <PackageReference Include="Quartz" />
+    <PackageReference Include="Quartz.Extensions.DependencyInjection" />
+    <PackageReference Include="Sentry.Extensions.Logging" />
+    <PackageReference Include="Snap.HPatch" Publish="true">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Snap.Hutao.FileUnlocker" />
+    <PackageReference Include="Snap.Hutao.Remastered.Native" Publish="true">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <ProjectReference Include="..\..\Snap.Hutao.Extended.SourceGeneration\Snap.Hutao.Extended.SourceGeneration.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" GlobalPropertiesToRemove="IntermediateOutputPath;OutputPath;OutDir;RuntimeIdentifier;SelfContained;PublishSelfContained;PublishAot;PublishTrimmed;PublishReadyToRun;CsWinRTComponent" />
+    <PackageReference Include="Snap.LibGit2Sharp" />
+    <PackageReference Include="Snap.ZStandard" />
+    <PackageReference Include="System.Drawing.Common" />
+    <PackageReference Include="System.Formats.Nrbf" />
+    <PackageReference Include="System.IO.Hashing" />
+    <PackageReference Include="System.Threading.RateLimiting" />
+    <PackageReference Include="WinUI.Composition.Hlsl" />
+    <PackageReference Include="WinUI.LiquidGlass" />
+    <PackageReference Include="WinUIEssential.WinUI3" />
+    <PackageReference Include="Yae.Lib" Publish="true">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- Defining the "Msix" ProjectCapability here allows the Single-project MSIX Packaging
+       Tools extension to be activated for this project even if the Windows App SDK Nuget
+       package has not yet been restored -->
+  <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnablePreviewMsixTooling)'=='true'">
+    <ProjectCapability Include="Msix" />
+  </ItemGroup>
+  <!-- XAML compiler resource-name patch for microsoft/microsoft-ui-xaml#11157, see the file itself. -->
+  <Import Project="Build\PatchedXamlCompiler.targets" />
+  <Import Project="Build\ReadyToRun.targets" />
+  <Import Project="Build\BundledImages.targets" />
+  <Import Project="Build\AotPublish.targets" />
+  <!-- ProjectReference builds the database hosts first. Refresh generated items after
+       reference resolution because MSBuild may have evaluated the globs earlier. -->
+  <Target Name="RefreshDatabaseArtifacts" AfterTargets="ResolveReferences" BeforeTargets="PrepareResourceNames;MarkupCompilePass1;CoreCompile" DependsOnTargets="ResolveProjectReferences" Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <Compile Remove="Model/Entity/Database/Compiled/**/*.cs;Core/Database/Schema/DatabaseMigrations.g.cs" />
+      <Compile Include="Model/Entity/Database/Compiled/**/*.cs;Core/Database/Schema/DatabaseMigrations.g.cs" />
+      <_DatabaseSchemaSql Include="Core/Database/Schema/*.sql" />
+      <EmbeddedResource Include="@(_DatabaseSchemaSql)" LogicalName="Hutao.Database.Schema.%(_DatabaseSchemaSql.Filename)%(_DatabaseSchemaSql.Extension)" />
+    </ItemGroup>
+  </Target>
+  <!-- GC imporvement -->
+  <Sdk Name="PublishWithSatoriGC" Version="11.0.2-satori.46795369130.1" />
+</Project>

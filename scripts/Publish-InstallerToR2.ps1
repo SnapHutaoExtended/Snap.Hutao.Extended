@@ -5,8 +5,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $installer = Get-Item -LiteralPath $InstallerPath
-if ($installer.PSIsContainer -or $installer.Name -notmatch '\ASnap\.Hutao\.Remastered-\d+\.\d+\.\d+\.\d+-Setup\.exe\z' -or $installer.Length -eq 0) {
-    throw 'Only the nonempty default Snap.Hutao.Remastered-<version>-Setup.exe can be published to R2. Cache installers and archives are excluded.'
+if ($installer.PSIsContainer -or $installer.Name -notmatch '\ASnap\.Hutao\.Extended-\d+\.\d+\.\d+\.\d+-Setup\.exe\z' -or $installer.Length -eq 0) {
+    throw 'Only the nonempty default Snap.Hutao.Extended-<version>-Setup.exe can be published to R2. Cache installers and archives are excluded.'
 }
 $packages = @(@{ File = $installer; OutputName = 'download-url'; SummaryTitle = 'R2 默认安装包' })
 if ($PSBoundParameters.ContainsKey('MsixPath')) {
@@ -22,17 +22,17 @@ foreach ($key in @('RCLONE_CONFIG_R2_ACCESS_KEY_ID', 'RCLONE_CONFIG_R2_SECRET_AC
 }
 $endpoint = [Uri]$env:RCLONE_CONFIG_R2_ENDPOINT
 if (!$endpoint.IsAbsoluteUri -or $endpoint.Scheme -ne 'https') { throw 'R2_ENDPOINT must be an HTTPS S3 API endpoint.' }
-if ($endpoint.AbsolutePath.TrimEnd('/') -eq '/package') {
+if ($endpoint.AbsolutePath.TrimEnd('/') -eq '/snap-hutao-extended-static') {
     # The dashboard may show the bucket URL; rclone expects the account endpoint separately.
     $env:RCLONE_CONFIG_R2_ENDPOINT = $endpoint.GetLeftPart([UriPartial]::Authority)
 } elseif ($endpoint.AbsolutePath.Trim('/') -ne '') {
-    throw 'R2_ENDPOINT must be the account S3 endpoint, optionally ending in /package, not the Worker management URL.'
+    throw 'R2_ENDPOINT must be the account S3 endpoint, optionally ending in /snap-hutao-extended-static, not the Worker management URL.'
 }
 if (!$endpoint.Host.EndsWith('.r2.cloudflarestorage.com', [StringComparison]::OrdinalIgnoreCase) -or $endpoint.UserInfo -or $endpoint.Query -or $endpoint.Fragment) {
     throw 'Use the Cloudflare R2 S3 API endpoint, not the Worker website or the public download domain.'
 }
 Get-Command $RclonePath -ErrorAction Stop | Out-Null
-$remoteDirectory = 'r2:package/'
+$remoteDirectory = 'r2:snap-hutao-extended-static/_assets/ci/'
 # Credentials come exclusively from environment variables, never command arguments or config files.
 $config = if ($IsWindows) { 'NUL' } else { '/dev/null' }
 foreach ($package in $packages) {
@@ -47,7 +47,7 @@ foreach ($package in $packages) {
         --include "/$($file.Name)" --one-way --size-only --retries 5 --low-level-retries 10
     if ($LASTEXITCODE -ne 0) { throw "R2 size verification failed for '$($file.Name)' (rclone exit $LASTEXITCODE)." }
 
-    $url = "https://package.snaphutaorp.org/$($file.Name)"
+    $url = "https://static-hutao.dakang233.com/_assets/ci/$($file.Name)"
     Write-Host "Published to R2: $url"
     if ($env:GITHUB_STEP_SUMMARY) {
         "`n### $($package.SummaryTitle)`n`n[$($file.Name)]($url)`n" | Out-File -LiteralPath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8

@@ -1,0 +1,416 @@
+<UserControl
+    x:Class="Snap.Hutao.Extended.UI.Xaml.View.OverlayView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:shux="using:Snap.Hutao.Extended.UI.Xaml"
+    xmlns:cwc="using:CommunityToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:essential="using:WinUI3Package"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:mxi="using:Microsoft.Xaml.Interactivity"
+    xmlns:shuxb="using:Snap.Hutao.Extended.UI.Xaml.Behavior"
+    xmlns:shuxcth="using:Snap.Hutao.Extended.UI.Xaml.Control.Theme"
+    xmlns:shuxdcs="using:Snap.Hutao.Extended.UI.Xaml.Data.Converter.Specialized"
+    xmlns:shuxm="using:Snap.Hutao.Extended.UI.Xaml.Markup"
+    xmlns:shvo="using:Snap.Hutao.Extended.ViewModel.Overlay"
+    xmlns:wl="using:WinUI.LiquidGlass"
+    d:DataContext="{d:DesignInstance shvo:OverlayViewModel}"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <shuxdcs:FrameRateStringConverter x:Key="FrameRateStringConverter"/>
+    </UserControl.Resources>
+
+    <mxi:Interaction.Behaviors>
+        <shuxb:InvokeCommandOnLoadedBehavior Command="{x:Bind DataContext.LoadCommand, Mode=OneWay}"/>
+    </mxi:Interaction.Behaviors>
+
+    <Grid
+        Padding="4"
+        Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+        BackgroundSizing="OuterBorderEdge"
+        BorderBrush="{x:Null}"
+        BorderThickness="0"
+        ColumnSpacing="4"
+        CornerRadius="{ThemeResource OverlayCornerRadius}">
+
+        <Grid.Resources>
+            <SolidColorBrush
+                x:Key="SolidBackgroundFillColorBaseBrush"
+                Opacity="0.4"
+                Color="{ThemeResource SolidBackgroundFillColorBase}"/>
+
+            <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="{ThemeResource TextFillColorPrimary}"/>
+            <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="{ThemeResource TextFillColorPrimary}"/>
+            <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="{ThemeResource TextFillColorPrimary}"/>
+            <SolidColorBrush x:Key="ToggleButtonForegroundCheckedDisabled" Color="{ThemeResource TextFillColorPrimary}"/>
+
+            <SolidColorBrush x:Key="SplitButtonForegroundChecked" Color="{ThemeResource TextFillColorPrimary}"/>
+            <SolidColorBrush x:Key="SplitButtonForegroundCheckedPointerOver" Color="{ThemeResource TextFillColorPrimary}"/>
+            <SolidColorBrush x:Key="SplitButtonForegroundCheckedPressed" Color="{ThemeResource TextFillColorPrimary}"/>
+            <SolidColorBrush x:Key="SplitButtonForegroundCheckedDisabled" Color="{ThemeResource TextFillColorPrimary}"/>
+
+            <SolidColorBrush x:Key="SplitButtonForegroundSecondaryChecked" Color="{ThemeResource TextFillColorPrimary}"/>
+            <SolidColorBrush x:Key="SplitButtonForegroundSecondaryCheckedPointerOver" Color="{ThemeResource TextFillColorPrimary}"/>
+            <SolidColorBrush x:Key="SplitButtonForegroundSecondaryCheckedPressed" Color="{ThemeResource TextFillColorPrimary}"/>
+            <SolidColorBrush x:Key="SplitButtonForegroundSecondaryCheckedDisabled" Color="{ThemeResource TextFillColorPrimary}"/>
+
+            <SolidColorBrush
+                x:Key="ToggleButtonBackgroundChecked"
+                Opacity="0.4"
+                Color="{ThemeResource SystemAccentColorDark1}"/>
+            <SolidColorBrush
+                x:Key="ToggleButtonBackgroundCheckedPointerOver"
+                Opacity="0.36"
+                Color="{ThemeResource SystemAccentColorDark1}"/>
+            <SolidColorBrush
+                x:Key="ToggleButtonBackgroundCheckedPressed"
+                Opacity="0.32"
+                Color="{ThemeResource SystemAccentColorDark1}"/>
+            <SolidColorBrush
+                x:Key="ToggleButtonBackgroundCheckedDisabled"
+                Opacity="0.4"
+                Color="{ThemeResource AccentFillColorDisabled}"/>
+            <SolidColorBrush
+                x:Key="SplitButtonBackgroundChecked"
+                Opacity="0.4"
+                Color="{ThemeResource SystemAccentColorDark1}"/>
+            <SolidColorBrush
+                x:Key="SplitButtonBackgroundCheckedPointerOver"
+                Opacity="0.36"
+                Color="{ThemeResource SystemAccentColorDark1}"/>
+            <SolidColorBrush
+                x:Key="SplitButtonBackgroundCheckedPressed"
+                Opacity="0.32"
+                Color="{ThemeResource SystemAccentColorDark1}"/>
+            <SolidColorBrush
+                x:Key="SplitButtonBackgroundCheckedDisabled"
+                Opacity="0.4"
+                Color="{ThemeResource AccentFillColorDisabled}"/>
+        </Grid.Resources>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <SplitButton
+            Grid.Column="0"
+            VerticalAlignment="Stretch"
+            BorderThickness="0"
+            Command="{x:Bind DataContext.SwitchToNextCatalogCommand, Mode=OneWay}">
+            <SplitButton.Content>
+                <FontIcon FontSize="16" Glyph="{x:Bind DataContext.SelectedCatalog.Icon, Mode=OneWay}"/>
+            </SplitButton.Content>
+            <SplitButton.Flyout>
+                <Flyout
+                    essential:FlyoutHelper.AcrylicWorkaround="True"
+                    FlyoutPresenterStyle="{ThemeResource FlyoutPresenterPadding0And2Style}"
+                    Placement="Bottom"
+                    ShouldConstrainToRootBounds="False">
+                    <ListView ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.Catalogs, DataContext.Catalogs.IsDefaultOrEmpty), Mode=OneWay}" SelectedItem="{x:Bind DataContext.SelectedCatalog, Mode=TwoWay}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate xmlns:aot="using:Snap.Hutao.Extended.ViewModel.Overlay" x:DataType="aot:OverlayCatalog">
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon
+                                        Grid.Column="0"
+                                        FontSize="16"
+                                        Glyph="{x:Bind Icon, Mode=OneTime}"/>
+                                    <TextBlock Grid.Column="1" Text="{x:Bind Name, Mode=OneTime}"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Flyout>
+            </SplitButton.Flyout>
+        </SplitButton>
+
+        <cwc:SwitchPresenter
+            Grid.Column="1"
+            ContentTransitions="{ThemeResource ContentThemeTransitions}"
+            Value="{x:Bind DataContext.SelectedCatalog.Id, Mode=OneWay}">
+            <cwc:Case Value="HotKey">
+                <Grid ColumnSpacing="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <wl:LiquidGlassToggleButton
+                        shuxcth:ControlMaterialState.IsManaged="True"
+                        Padding="2"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        BorderThickness="0"
+                        IsChecked="{x:Bind DataContext.HotKeyOptions.MouseClickRepeatForeverKeyCombination.IsOn, Mode=OneWay}"
+                        IsEnabled="{x:Bind DataContext.HotKeyOptions.MouseClickRepeatForeverKeyCombination.IsEnabled, Mode=OneWay}"
+                        IsHitTestVisible="False"
+                        Grid.Column="0">
+                        <Grid RowSpacing="4">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition Height="auto"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock
+                                Grid.Row="0"
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="{shuxm:ResourceString Name=ViewTitleAutoClicking}"/>
+                            <TextBlock
+                                Grid.Row="1"
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="{x:Bind DataContext.HotKeyOptions.MouseClickRepeatForeverKeyCombination.DisplayName, Mode=OneWay}"/>
+                        </Grid>
+                    </wl:LiquidGlassToggleButton>
+                    <wl:LiquidGlassToggleButton
+                        shuxcth:ControlMaterialState.IsManaged="True"
+                        Padding="2"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        BorderThickness="0"
+                        IsChecked="{x:Bind DataContext.HotKeyOptions.KeyPressRepeatForeverKeyCombination.IsOn, Mode=OneWay}"
+                        IsEnabled="{x:Bind DataContext.HotKeyOptions.KeyPressRepeatForeverKeyCombination.IsEnabled, Mode=OneWay}"
+                        IsHitTestVisible="False"
+                        Grid.Column="1">
+                        <Grid RowSpacing="4">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition Height="auto"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock
+                                Grid.Row="0"
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="{shuxm:ResourceString Name=ViewTitleAutoPressing}"/>
+                            <TextBlock
+                                Grid.Row="1"
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="{x:Bind DataContext.HotKeyOptions.KeyPressRepeatForeverKeyCombination.DisplayName, Mode=OneWay}"/>
+                        </Grid>
+                    </wl:LiquidGlassToggleButton>
+                </Grid>
+            </cwc:Case>
+            <cwc:Case Value="Island">
+                <ContentControl
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    VerticalContentAlignment="Stretch"
+                    IsEnabled="{x:Bind DataContext.LaunchOptions.IsIslandEnabled.Value, Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <ToggleSplitButton
+                            Padding="4,2"
+                            VerticalAlignment="Stretch"
+                            BorderThickness="0"
+                            IsChecked="{x:Bind DataContext.LaunchOptions.IsSetTargetFrameRateEnabled.Value, Mode=TwoWay}"
+                            ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameTargetFpsHeader}">
+                            <ToggleSplitButton.Flyout>
+                                <Flyout
+                                    essential:FlyoutHelper.AcrylicWorkaround="True"
+                                    FlyoutPresenterStyle="{ThemeResource FlyoutPresenterPadding4Style}"
+                                    ShouldConstrainToRootBounds="False">
+                                    <ContentControl IsEnabled="{x:Bind DataContext.LaunchOptions.IsSetTargetFrameRateEnabled.Value, Mode=OneWay}">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <shuxcth:MaterialSwap Margin="12,0" VerticalAlignment="Center">
+                                                <shuxcth:MaterialSwap.Native>
+                                                    <Slider
+                                                        Width="240"
+                                                        VerticalAlignment="Center"
+                                                        LargeChange="10"
+                                                        Maximum="160"
+                                                        Minimum="1"
+                                                        SmallChange="1"
+                                                        Value="{x:Bind DataContext.LaunchOptions.TargetFps.Value, Mode=TwoWay}"/>
+                                                </shuxcth:MaterialSwap.Native>
+                                                <shuxcth:MaterialSwap.Glass>
+                                                    <wl:LiquidGlassSlider
+                                                        shuxcth:ControlMaterialState.IsManaged="True"
+                                                        Width="240"
+                                                        VerticalAlignment="Center"
+                                                        LargeChange="10"
+                                                        Maximum="160"
+                                                        Minimum="1"
+                                                        SmallChange="1"
+                                                        Value="{x:Bind DataContext.LaunchOptions.TargetFps.Value, Mode=TwoWay}"/>
+                                                </shuxcth:MaterialSwap.Glass>
+                                            </shuxcth:MaterialSwap>
+                                        </StackPanel>
+                                    </ContentControl>
+
+                                </Flyout>
+                            </ToggleSplitButton.Flyout>
+                            <StackPanel Spacing="4">
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    FontWeight="Bold"
+                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                    Text="FPS"/>
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                    Text="{x:Bind DataContext.LaunchOptions.TargetFps.Value, Converter={StaticResource FrameRateStringConverter}, Mode=OneWay}"/>
+                            </StackPanel>
+                        </ToggleSplitButton>
+
+                        <ToggleSplitButton
+                            Padding="4,2"
+                            VerticalAlignment="Stretch"
+                            BorderThickness="0"
+                            IsChecked="{x:Bind DataContext.LaunchOptions.IsSetFieldOfViewEnabled.Value, Mode=TwoWay}"
+                            ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameTargetFovHeader}">
+                            <ToggleSplitButton.Flyout>
+                                <Flyout
+                                    essential:FlyoutHelper.AcrylicWorkaround="True"
+                                    FlyoutPresenterStyle="{ThemeResource FlyoutPresenterPadding4Style}"
+                                    ShouldConstrainToRootBounds="False">
+                                    <ContentControl IsEnabled="{x:Bind DataContext.LaunchOptions.IsSetFieldOfViewEnabled.Value, Mode=OneWay}">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <shuxcth:MaterialSwap Margin="12,0" VerticalAlignment="Center">
+                                                <shuxcth:MaterialSwap.Native>
+                                                    <Slider
+                                                        Width="120"
+                                                        VerticalAlignment="Center"
+                                                        LargeChange="10"
+                                                        Maximum="100"
+                                                        Minimum="0"
+                                                        SmallChange="1"
+                                                        Value="{x:Bind DataContext.LaunchOptions.TargetFov.Value, Mode=TwoWay}"/>
+                                                </shuxcth:MaterialSwap.Native>
+                                                <shuxcth:MaterialSwap.Glass>
+                                                    <wl:LiquidGlassSlider
+                                                        shuxcth:ControlMaterialState.IsManaged="True"
+                                                        Width="120"
+                                                        VerticalAlignment="Center"
+                                                        LargeChange="10"
+                                                        Maximum="100"
+                                                        Minimum="0"
+                                                        SmallChange="1"
+                                                        Value="{x:Bind DataContext.LaunchOptions.TargetFov.Value, Mode=TwoWay}"/>
+                                                </shuxcth:MaterialSwap.Glass>
+                                            </shuxcth:MaterialSwap>
+                                            <wl:LiquidGlassToggleButton
+                                                shuxcth:ControlMaterialState.IsManaged="True"
+                                                Padding="8"
+                                                VerticalAlignment="Stretch"
+                                                IsChecked="{x:Bind DataContext.LaunchOptions.DisablePlayerPerspective.Value, Mode=TwoWay}"
+                                                Style="{ThemeResource DefaultToggleButtonStyle}"
+                                                ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameDisablePlayerPerspectiveDescription}">
+                                                <FontIcon FontSize="16" Glyph="&#xF19D;"/>
+                                            </wl:LiquidGlassToggleButton>
+                                            <wl:LiquidGlassToggleButton
+                                                shuxcth:ControlMaterialState.IsManaged="True"
+                                                Padding="8"
+                                                VerticalAlignment="Stretch"
+                                                IsChecked="{x:Bind DataContext.LaunchOptions.DisableFog.Value, Mode=TwoWay}"
+                                                Style="{ThemeResource DefaultToggleButtonStyle}"
+                                                ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameDisableFogHeader}">
+                                                <FontIcon FontSize="16" Glyph="&#xEC9C;"/>
+                                            </wl:LiquidGlassToggleButton>
+                                        </StackPanel>
+                                    </ContentControl>
+                                </Flyout>
+                            </ToggleSplitButton.Flyout>
+                            <StackPanel Spacing="4">
+                                <FontIcon
+                                    HorizontalAlignment="Center"
+                                    FontSize="16"
+                                    Glyph="&#xE890;"/>
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                    Text="{x:Bind DataContext.LaunchOptions.TargetFov.Value, Mode=OneWay}"/>
+                            </StackPanel>
+                        </ToggleSplitButton>
+
+                        <wl:LiquidGlassToggleButton
+                            shuxcth:ControlMaterialState.IsManaged="True"
+                            Padding="8"
+                            VerticalAlignment="Stretch"
+                            BorderThickness="0"
+                            Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                            IsChecked="{x:Bind DataContext.LaunchOptions.RemoveOpenTeamProgress.Value, Mode=TwoWay}"
+                            ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameRemoveOpenTeamProgressHeader}">
+                            <Grid>
+                                <FontIcon FontSize="16" Glyph="&#xE805;"/>
+                                <FontIcon FontSize="16" Glyph="&#xE894;"/>
+                            </Grid>
+                        </wl:LiquidGlassToggleButton>
+                        <wl:LiquidGlassToggleButton
+                            shuxcth:ControlMaterialState.IsManaged="True"
+                            Padding="8"
+                            VerticalAlignment="Stretch"
+                            BorderThickness="0"
+                            Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                            IsChecked="{x:Bind DataContext.LaunchOptions.HideQuestBanner.Value, Mode=TwoWay}"
+                            ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewOverlayLaunchGameHideQuestBannerToolTip}">
+                            <Grid>
+                                <FontIcon FontSize="16" Glyph="&#xE81E;"/>
+                                <FontIcon FontSize="16" Glyph="&#xE894;"/>
+                            </Grid>
+                        </wl:LiquidGlassToggleButton>
+                        <wl:LiquidGlassToggleButton
+                            shuxcth:ControlMaterialState.IsManaged="True"
+                            Padding="8"
+                            VerticalAlignment="Stretch"
+                            BorderThickness="0"
+                            Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                            IsChecked="{x:Bind DataContext.LaunchOptions.DisableEventCameraMove.Value, Mode=TwoWay}"
+                            ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameEventCameraMoveHotSwitchHeader}">
+                            <Grid>
+                                <FontIcon FontSize="16" Glyph="&#xE89E;"/>
+                                <FontIcon FontSize="16" Glyph="&#xE894;"/>
+                            </Grid>
+                        </wl:LiquidGlassToggleButton>
+                        <wl:LiquidGlassToggleButton
+                            shuxcth:ControlMaterialState.IsManaged="True"
+                            Padding="8"
+                            VerticalAlignment="Stretch"
+                            BorderThickness="0"
+                            Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                            IsChecked="{x:Bind DataContext.LaunchOptions.DisableShowDamageText.Value, Mode=TwoWay}"
+                            ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewOverlayDisableShowDamageTextToolTip}">
+                            <Grid>
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    FontWeight="Bold"
+                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                    Text="99"/>
+                                <FontIcon FontSize="16" Glyph="&#xE894;"/>
+                            </Grid>
+                        </wl:LiquidGlassToggleButton>
+                        <wl:LiquidGlassToggleButton
+                            shuxcth:ControlMaterialState.IsManaged="True"
+                            Padding="8"
+                            VerticalAlignment="Stretch"
+                            BorderThickness="0"
+                            Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                            IsChecked="{x:Bind DataContext.LaunchOptions.DisplayPaimon.Value, Mode=TwoWay}"
+                            ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewOverlayDisplayPaimonToolTip}">
+                            <Grid>
+                                <ImageIcon Source="ms-appx:///Resource/Icon/UI_Icon_Paimon.png"/>
+                            </Grid>
+                        </wl:LiquidGlassToggleButton>
+                        <wl:LiquidGlassToggleButton
+                            shuxcth:ControlMaterialState.IsManaged="True"
+                            Padding="8"
+                            VerticalAlignment="Stretch"
+                            BorderThickness="0"
+                            Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                            IsChecked="{x:Bind DataContext.LaunchOptions.HideGrass.Value, Mode=TwoWay}"
+                            ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewOverlayHideGrassToolTip}">
+                            <Grid>
+                                <ImageIcon Source="ms-appx:///Resource/Icon/UI_Gcg_Buff_Common_Element_Grass.png"/>
+                                <FontIcon FontSize="26" Glyph="&#xE894;"/>
+                            </Grid>
+                        </wl:LiquidGlassToggleButton>
+                    </StackPanel>
+                </ContentControl>
+            </cwc:Case>
+        </cwc:SwitchPresenter>
+    </Grid>
+</UserControl>

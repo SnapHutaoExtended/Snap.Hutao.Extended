@@ -1,0 +1,7 @@
+// Copyright (c) 2026 DGP Studio. All rights reserved.
+// Licensed under the MIT license.
+// Adapted from Snap.Nicole.
+
+namespace Snap.Hutao.Extended.Service.AI.Observables;
+
+internal sealed partial class ObservableDataContent : ObservableAIContent;

@@ -18,7 +18,7 @@ if (-not $yaeVersion -or $actualVersion -ne $yaeVersion) {
 Write-Output "PASS: published Yae.Lib $actualVersion matches the project."
 
 # A non-default PublishDir must carry the same physical files as the layout in bin.
-$source = Join-Path $PSScriptRoot '../src/Snap.Hutao.Remastered/Snap.Hutao.Remastered'
+$source = Join-Path $PSScriptRoot '../src/Snap.Hutao.Extended/Snap.Hutao.Extended'
 foreach ($folder in 'Assets', 'Resource') {
     $base = (Resolve-Path -LiteralPath (Join-Path $source $folder)).Path
     foreach ($item in Get-ChildItem -LiteralPath $base -Recurse -File) {

@@ -9,9 +9,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repository = Split-Path -Parent $PSScriptRoot
-$schemaProject = Join-Path $repository 'src/Snap.Hutao.Remastered/Snap.Hutao.Database.Schema/Snap.Hutao.Database.Schema.csproj'
-$project = Join-Path $repository 'src/Snap.Hutao.Remastered/Snap.Hutao.Database.Model/Snap.Hutao.Database.Model.csproj'
-$hostDll = Join-Path $repository "src/Snap.Hutao.Remastered/Snap.Hutao.Database.Model/bin/$Configuration/net11.0/Snap.Hutao.Database.Model.dll"
+$schemaProject = Join-Path $repository 'src/Snap.Hutao.Extended/Snap.Hutao.Extended.Database.Schema/Snap.Hutao.Extended.Database.Schema.csproj'
+$project = Join-Path $repository 'src/Snap.Hutao.Extended/Snap.Hutao.Extended.Database.Model/Snap.Hutao.Extended.Database.Model.csproj'
+$hostDll = Join-Path $repository "src/Snap.Hutao.Extended/Snap.Hutao.Extended.Database.Model/bin/$Configuration/net11.0/Snap.Hutao.Extended.Database.Model.dll"
 
 function Invoke-DotNet {
     & dotnet @args
@@ -38,7 +38,7 @@ Invoke-DotNet run --project $schemaProject -c $Configuration '-p:SkipDatabaseGen
 Invoke-DotNet $hostDll
 if ($Native) {
     Invoke-DotNet publish $project -c $Configuration -r $Runtime '-p:SkipDatabaseGeneration=true' '-p:PublishAot=true' '-p:JsonSerializerIsReflectionEnabledByDefault=false'
-    $executable = if ($Runtime.StartsWith('win-')) { 'Snap.Hutao.Database.Model.exe' } else { 'Snap.Hutao.Database.Model' }
-    & (Join-Path $repository "src/Snap.Hutao.Remastered/Snap.Hutao.Database.Model/bin/$Configuration/net11.0/$Runtime/publish/$executable")
+    $executable = if ($Runtime.StartsWith('win-')) { 'Snap.Hutao.Extended.Database.Model.exe' } else { 'Snap.Hutao.Extended.Database.Model' }
+    & (Join-Path $repository "src/Snap.Hutao.Extended/Snap.Hutao.Extended.Database.Model/bin/$Configuration/net11.0/$Runtime/publish/$executable")
     if ($LASTEXITCODE -ne 0) { throw "Native database verification failed: $LASTEXITCODE" }
 }

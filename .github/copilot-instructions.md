@@ -11,7 +11,7 @@ These instructions are repository-wide and task-agnostic. If something here cont
 <Limitations>
 - Do not include issue-specific plans or debugging transcripts.
 - Keep guidance concise (≈2 pages). Link to existing scripts or configs in-repo rather than inlining them.
-- Localization policy: Base language is Chinese (Simplified). English is also maintained by the core team; all other languages are community-contributed via Crowdin. If a PR introduces new UI strings, only add the new strings to the Chinese resource file at src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Resource/Localization/SH.resx. Do not edit any other locale files (including English) in that PR; leave them untranslated.
+- Localization policy: Base language is Chinese (Simplified). English is also maintained by the core team; all other languages are community-contributed via Crowdin. If a PR introduces new UI strings, only add the new strings to the Chinese resource file at src/Snap.Hutao.Extended/Snap.Hutao.Extended/Resource/Localization/SH.resx. Do not edit any other locale files (including English) in that PR; leave them untranslated.
 </Limitations>
 
 ---
@@ -32,12 +32,12 @@ Rule of thumb: let the repository's `.vsconfig` provision the Visual Studio work
 - Top level
   - .github  — issue templates and workflows; this file lives here.
   - res      — assets and miscellaneous resources.
-  - src/Snap.Hutao.Remastered  — the solution root for the desktop app (primary code lives here).
+  - src/Snap.Hutao.Extended  — the solution root for the desktop app (primary code lives here).
   - Build and CI configuration in the root (for example build.cake, NuGet.Config, CI YAML).
 
-- Inside src/Snap.Hutao.Remastered
-  - Solution: Snap.Hutao.Remastered.slnx (primary; SLNX format).
-  - Main app project: Snap.Hutao.Remastered (WinUI 3 XAML and C#).
+- Inside src/Snap.Hutao.Extended
+  - Solution: Snap.Hutao.Extended.slnx (primary; SLNX format).
+  - Main app project: Snap.Hutao.Extended (WinUI 3 XAML and C#).
   - Common folders you will work in:
     - UI (XAML views, controls) and ViewModel (MVVM presentation).
     - Service (application and business services; network, storage, background work).
@@ -81,33 +81,33 @@ If the agent runs headless, prefer CLI restore, build, and test for validation a
 Use this order on a clean clone. Local build is recommended for rapid feedback but not required; GitHub Actions will perform the authoritative validation.
 
 1) Restore
-   dotnet restore src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx
+   dotnet restore src/Snap.Hutao.Extended/Snap.Hutao.Extended.slnx
 
 2) Build (Debug)
-   dotnet build src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx -c Debug
+   dotnet build src/Snap.Hutao.Extended/Snap.Hutao.Extended.slnx -c Debug
 
    Expect WinUI 3 XAML compilation and analyzer checks. Fix analyzer violations before proposing changes.
 
 3) Run for development
-   - Open src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx in Visual Studio.
+   - Open src/Snap.Hutao.Extended/Snap.Hutao.Extended.slnx in Visual Studio.
    - Set the main project as startup, select x64, press F5. Packaged debugging will register the app locally.
    - The built exe can also be launched directly (unpackaged) from
-     src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/bin/x64/Debug/net11.0-windows10.0.26100.0/win-x64/.
+     src/Snap.Hutao.Extended/Snap.Hutao.Extended/bin/x64/Debug/net11.0-windows10.0.26100.0/win-x64/.
 
 4) Package when needed
    - Use Visual Studio Publish or Package for MSIX.
    - CI may also produce Alpha packages for dev. Local install of CI-signed packages can require installing the provided certificate.
 
 5) Tests
-   dotnet test src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx
+   dotnet test src/Snap.Hutao.Extended/Snap.Hutao.Extended.slnx
 
-   Note: the test project has no ProjectReference to the app; it only compiles a fixed set of production files linked through `<Compile Include>` in Snap.Hutao.Remastered.Test.csproj. Add or update tests for non-UI logic when you change behavior, and add a link if the file is not covered yet.
+   Note: the test project has no ProjectReference to the app; it only compiles a fixed set of production files linked through `<Compile Include>` in Snap.Hutao.Extended.Test.csproj. Add or update tests for non-UI logic when you change behavior, and add a link if the file is not covered yet.
 
 ### Database generation
 
 - Build-only ProjectReferences order App → Model → Schema. Each host owns its generation step; the app refreshes generated inputs after reference resolution. This applies to solution and direct project builds.
 - For changes to migrations, entity mappings, persistence DTOs, LINQ queries or EF dependencies, build the app or run `./scripts/Generate-DatabaseAot.ps1` and include the generated changes. Use `-Check -Native` for explicit validation; never edit generated code by hand.
-- The .NET SDK selects build tooling; EF Core runtime, SQLite provider and Design are independent NuGet packages. The root `HutaoDotNetPackageVersion=11.*` is shared by the .NET and EF Core packages. Keep one floating version property, with no generated-version equality gate, separate EF property or SDK pin. `dotnet-ef` is not required because the hosts call EF Design services directly; if used separately, match its major version to EF runtime. See [AOT.md](../src/Snap.Hutao.Remastered/AOT.md).
+- The .NET SDK selects build tooling; EF Core runtime, SQLite provider and Design are independent NuGet packages. The root `HutaoDotNetPackageVersion=11.*` is shared by the .NET and EF Core packages. Keep one floating version property, with no generated-version equality gate, separate EF property or SDK pin. `dotnet-ef` is not required because the hosts call EF Design services directly; if used separately, match its major version to EF runtime. See [AOT.md](../src/Snap.Hutao.Extended/AOT.md).
 
 Common validation before opening a PR:
 - Solution builds cleanly and analyzer warnings are resolved per repository policy.
@@ -131,7 +131,7 @@ Common validation before opening a PR:
 
 - Base language is Chinese (Simplified). English is maintained by the core team; other languages are translated by the community via Crowdin.
 - When adding new UI strings in a PR, only add them to the Chinese resource file:
-  src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Resource/Localization/SH.resx
+  src/Snap.Hutao.Extended/Snap.Hutao.Extended/Resource/Localization/SH.resx
 - Do not create or modify any other locale resource files (including English) in that PR; leave them untranslated. The core team and Crowdin will handle downstream updates.
 - Prefer resource bindings over hard-coded strings. Reuse existing keys where possible; introduce new keys only when needed and name them consistently.
 

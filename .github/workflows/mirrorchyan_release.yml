@@ -12,15 +12,15 @@ on:
 jobs:
   mirrorchyan:
     runs-on: macos-latest
-    if: ${{ github.repository_owner == 'SnapHutaoRemasteringProject' }}
+    if: ${{ github.repository_owner == 'SnapHutaoExtended' && vars.ENABLE_MIRRORCHYAN == 'true' }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - rid: SnapHutaoRemastered
-            filename: 'Snap.Hutao.Remastered-*-Setup.exe'
-          - rid: SnapHutaoRemastered_msix
-            filename: 'Snap.Hutao.Remastered-*.msix'
+          - rid: SnapHutaoExtended
+            filename: 'Snap.Hutao.Extended-*-Setup.exe'
+          - rid: SnapHutaoExtended_msix
+            filename: 'Snap.Hutao.Extended-*.msix'
 
     steps:
       - uses: MirrorChyan/uploading-action@v1
@@ -33,7 +33,7 @@ jobs:
           os: win
           arch: x64
 
-          owner: SnapHutaoRemasteringProject
-          repo: Snap.Hutao.Remastered
+          owner: SnapHutaoExtended
+          repo: Snap.Hutao.Extended
           github_token: ${{ secrets.GITHUB_TOKEN }}
           upload_token: ${{ secrets.MirrorChyanUploadToken }}

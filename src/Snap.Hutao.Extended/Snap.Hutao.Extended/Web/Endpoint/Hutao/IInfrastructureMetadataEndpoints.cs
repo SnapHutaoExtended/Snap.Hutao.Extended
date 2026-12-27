@@ -1,0 +1,12 @@
+// Copyright (c) DGP Studio. All rights reserved.
+// Licensed under the MIT license.
+
+namespace Snap.Hutao.Extended.Web.Endpoint.Hutao;
+
+public interface IInfrastructureMetadataEndpoints : IInfrastructureRootAccess
+{
+    string MetadataBundle(string locale)
+    {
+        return $"{PublicContent.Static}/static/metadata/GenshinMetadata.{locale}.hutaobin";
+    }
+}

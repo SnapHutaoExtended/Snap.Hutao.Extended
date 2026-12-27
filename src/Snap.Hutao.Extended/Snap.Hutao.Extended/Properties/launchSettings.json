@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "Snap.Hutao.Extended": {
+      "commandName": "MsixPackage",
+      "nativeDebugging": true,
+      "doNotLaunchApp": false,
+      "allowLocalNetworkLoopbackProperty": true,
+      "alwaysReinstallApp": false
+    },
+    "[Unpackaged] Snap.Hutao.Extended": {
+      "commandName": "Project"
+    }
+  }
+}

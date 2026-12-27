@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 CLIENT = Path(__file__).resolve().parents[1]
 ART = CLIENT / "res" / "HutaoLogo3"
-ASSETS = CLIENT / "src" / "Snap.Hutao.Remastered" / "Snap.Hutao.Remastered" / "Assets"
+ASSETS = CLIENT / "src" / "Snap.Hutao.Extended" / "Snap.Hutao.Extended" / "Assets"
 INK = "#5A1722"
 RUBY = "#A82136"
 GOLD = "#FFD69D"
