@@ -17,6 +17,7 @@
     xmlns:shuxcp="using:Snap.Hutao.Extended.UI.Xaml.Control.Panel"
     xmlns:shuxct="using:Snap.Hutao.Extended.UI.Xaml.Control.TextBlock"
     xmlns:shuxm="using:Snap.Hutao.Extended.UI.Xaml.Markup"
+    xmlns:shvco="using:Snap.Hutao.Extended.ViewModel.Complex"
     xmlns:shvh="using:Snap.Hutao.Extended.ViewModel.HardChallenge"
     d:DataContext="{d:DesignInstance shvh:HardChallengeViewModel}"
     mc:Ignorable="d">
@@ -360,7 +361,7 @@
                 </Border>
             </PivotItem>
 
-            <PivotItem Header="{shuxm:ResourceString Name=ViewSpiralAbyssHutaoStatistics}">
+            <PivotItem Header="{shuxm:ResourceString Name=ViewPageHardChallengeOfficial}">
                 <Border Margin="16" cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
                     <Grid Style="{ThemeResource AcrylicGridCardStyle}">
                         <GridView
@@ -371,6 +372,116 @@
                             SelectionMode="None"/>
                     </Grid>
                 </Border>
+            </PivotItem>
+            <PivotItem Header="{shuxm:ResourceString Name=ViewSpiralAbyssHutaoStatistics}">
+                <Grid Margin="16" RowSpacing="12">
+                    <mxi:Interaction.Behaviors>
+                        <shuxb:InvokeCommandOnLoadedBehavior Command="{x:Bind DataContext.LoadCloudStatisticsCommand, Mode=OneWay}"/>
+                    </mxi:Interaction.Behaviors>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <ToggleSwitch
+                            IsOn="{x:Bind DataContext.CloudPrevious, Mode=TwoWay}"
+                            OffContent="{shuxm:ResourceString Name=ViewPageCloudStatisticsCurrent}"
+                            OnContent="{shuxm:ResourceString Name=ViewPageCloudStatisticsPrevious}"/>
+                        <ToggleSwitch
+                            Grid.Column="1"
+                            IsOn="{x:Bind DataContext.CloudMultiplayer, Mode=TwoWay}"
+                            OffContent="{shuxm:ResourceString Name=ViewModelHardChalllengeDataEntrySinglePlayerName}"
+                            OnContent="{shuxm:ResourceString Name=ViewModelHardChalllengeDataEntryMultiPlayerName}"/>
+                        <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                            <Button
+                                AutomationProperties.Name="{shuxm:ResourceString Name=ViewPageCloudStatisticsRefresh}"
+                                Command="{x:Bind DataContext.LoadCloudStatisticsCommand, Mode=OneWay}"
+                                ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageCloudStatisticsRefresh}">
+                                <FontIcon Glyph="&#xE72C;"/>
+                            </Button>
+                            <Button
+                                Command="{x:Bind DataContext.SubmitCloudStatisticsCommand, Mode=OneWay}"
+                                Content="{shuxm:ResourceString Name=ViewPageHardChallengeSubmit}"
+                                IsEnabled="{x:Bind DataContext.IsCloudBusy, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"/>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Grid.Row="1" Spacing="6">
+                        <ProgressBar IsIndeterminate="True" Visibility="{x:Bind DataContext.IsCloudBusy, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}"/>
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind DataContext.CloudPeriod, Mode=OneWay}"/>
+                            <TextBlock Text="{shuxm:ResourceString Name=ViewPageHutaoDatabaseOverviewRecordTotal}"/>
+                            <TextBlock Text="{x:Bind DataContext.CloudSampleCount, Mode=OneWay}"/>
+                        </StackPanel>
+                        <TextBlock
+                            Text="{x:Bind DataContext.CloudStatus, Mode=OneWay}"
+                            TextWrapping="Wrap"
+                            Visibility="{x:Bind DataContext.CloudStatus, Converter={StaticResource EmptyObjectToVisibilityConverter}, Mode=OneWay}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="2" Spacing="6" Visibility="{x:Bind DataContext.CloudSampleCount, Converter={StaticResource Int32ToVisibilityConverter}, Mode=OneWay}">
+                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{shuxm:ResourceString Name=ViewPageHardChallengeScope}" TextWrapping="Wrap"/>
+                        <Grid Padding="12,4" ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{shuxm:ResourceString Name=ViewPageHardChallengeDifficulty}"/>
+                            <TextBlock Grid.Column="1" Text="{shuxm:ResourceString Name=ViewPageHardChallengeCount}"/>
+                            <TextBlock Grid.Column="2" Text="{shuxm:ResourceString Name=ViewPageHardChallengeAverage}"/>
+                            <TextBlock Grid.Column="3" Text="{shuxm:ResourceString Name=ViewPageHardChallengeFastest}"/>
+                        </Grid>
+                        <ItemsRepeater ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.CloudDifficulties, DataContext.CloudDifficulties.IsDefaultOrEmpty), Mode=OneWay}">
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate x:DataType="shvh:ChallengeDifficultyView">
+                                    <Grid Padding="12,5" ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{x:Bind Name, Mode=OneTime}"/>
+                                        <TextBlock Grid.Column="1" Text="{x:Bind Count, Mode=OneTime}"/>
+                                        <TextBlock Grid.Column="2" Text="{x:Bind Average, Mode=OneTime}"/>
+                                        <TextBlock Grid.Column="3" Text="{x:Bind Fastest, Mode=OneTime}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+                        <TextBlock Margin="0,6,0,0" Style="{StaticResource BodyStrongTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageHardChallengeAvatarUsage}"/>
+                    </StackPanel>
+                    <GridView
+                        Grid.Row="3"
+                        ItemContainerStyle="{StaticResource LargeGridViewItemStyle}"
+                        ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.CloudAvatars, DataContext.CloudAvatars.IsDefaultOrEmpty), Mode=OneWay}"
+                        SelectionMode="None">
+                        <GridView.ItemTemplate>
+                            <DataTemplate x:DataType="shvco:AvatarView">
+                                <Grid>
+                                    <shuxcc:HorizontalCard>
+                                        <shuxcc:HorizontalCard.Left>
+                                            <shuxc:ItemIcon Width="52" Height="52" Icon="{x:Bind Icon, Mode=OneTime}" Quality="{x:Bind Quality, Mode=OneTime}"/>
+                                        </shuxcc:HorizontalCard.Left>
+                                        <shuxcc:HorizontalCard.Right>
+                                            <StackPanel Margin="8,0" Width="88" VerticalAlignment="Center">
+                                                <TextBlock Text="{x:Bind Name, Mode=OneTime}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{x:Bind Rate, Mode=OneTime}"/>
+                                            </StackPanel>
+                                        </shuxcc:HorizontalCard.Right>
+                                    </shuxcc:HorizontalCard>
+                                </Grid>
+                            </DataTemplate>
+                        </GridView.ItemTemplate>
+                    </GridView>
+                </Grid>
             </PivotItem>
         </Pivot>
     </Grid>

@@ -117,6 +117,8 @@ namespace Snap.Hutao.Extended.Core.Text.Json;
 [JsonSerializable(typeof(global::Snap.Hutao.Extended.Web.Hutao.Redeem.RedeemGenerateRequest), TypeInfoPropertyName = "HttpRequest025")]
 [JsonSerializable(typeof(global::Snap.Hutao.Extended.Web.Hutao.Redeem.RedeemUseRequest), TypeInfoPropertyName = "HttpRequest026")]
 [JsonSerializable(typeof(global::Snap.Hutao.Extended.Web.Hutao.RoleCombat.Post.SimpleRoleCombatRecord), TypeInfoPropertyName = "HttpRequest027")]
+[JsonSerializable(typeof(global::Snap.Hutao.Extended.Web.Hutao.HardChallenge.ChallengeSubmission), TypeInfoPropertyName = "HardChallengeSubmission")]
+[JsonSerializable(typeof(global::Snap.Hutao.Extended.Web.Hutao.Response.HutaoResponse<global::Snap.Hutao.Extended.Web.Hutao.HardChallenge.ChallengeStatistics>), TypeInfoPropertyName = "HardChallengeResponse")]
 [JsonSerializable(typeof(global::Snap.Hutao.Extended.Web.Hutao.SpiralAbyss.Post.SimpleRecord), TypeInfoPropertyName = "HttpRequest028")]
 [JsonSerializable(typeof(global::Snap.Hutao.Extended.Web.Request.Builder.EmptyContent), TypeInfoPropertyName = "HttpRequest029")]
 [JsonSerializable(typeof(global::Snap.Hutao.Extended.Web.Response.ListWrapper<global::Snap.Hutao.Extended.Web.Hoyolab.Takumi.Event.Calculate.CalculateClient.IdCount>), TypeInfoPropertyName = "HttpRequest030")]

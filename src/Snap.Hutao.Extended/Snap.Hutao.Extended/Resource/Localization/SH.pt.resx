@@ -6318,4 +6318,43 @@ A inicialização normal não é limitada pelo suporte de versão do Island; a c
   <data name="ViewPageCloudStatisticsPreviousCount" xml:space="preserve">
     <value>Previous samples</value>
   </data>
+  <data name="ViewPageHardChallengeOfficial" xml:space="preserve">
+    <value>Official popularity</value>
+  </data>
+  <data name="ViewPageHardChallengeSubmit" xml:space="preserve">
+    <value>Submit results</value>
+  </data>
+  <data name="ViewPageHardChallengeUploadNotice" xml:space="preserve">
+    <value>Send your game UID, best solo and co-op clear difficulties, times and deployed character IDs for this period to Hutao Cloud? Only a per-period identifier is stored for deduplication. Submitting again replaces the result for each included mode.</value>
+  </data>
+  <data name="ViewPageHardChallengeUploaded" xml:space="preserve">
+    <value>Challenge results submitted</value>
+  </data>
+  <data name="ViewPageHardChallengeNoResults" xml:space="preserve">
+    <value>No clear is available for this period. Refresh your personal records first.</value>
+  </data>
+  <data name="ViewPageHardChallengeDifficulty" xml:space="preserve">
+    <value>Best difficulty</value>
+  </data>
+  <data name="ViewPageHardChallengeCount" xml:space="preserve">
+    <value>Players</value>
+  </data>
+  <data name="ViewPageHardChallengeAverage" xml:space="preserve">
+    <value>Average time</value>
+  </data>
+  <data name="ViewPageHardChallengeFastest" xml:space="preserve">
+    <value>Best time</value>
+  </data>
+  <data name="ViewPageHardChallengeAvatarUsage" xml:space="preserve">
+    <value>Character usage</value>
+  </data>
+  <data name="ViewPageHardChallengeScope" xml:space="preserve">
+    <value>Each player counts once at their highest cleared difficulty. Usage is the share of players who used the character in this mode.</value>
+  </data>
+  <data name="ViewPageCloudStatisticsRefresh" xml:space="preserve">
+    <value>Refresh statistics</value>
+  </data>
+  <data name="ViewPageCloudStatisticsUnavailable" xml:space="preserve">
+    <value>Statistics are unavailable for this period. Please try again.</value>
+  </data>
 </root>

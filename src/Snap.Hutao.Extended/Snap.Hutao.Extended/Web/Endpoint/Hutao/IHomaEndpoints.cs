@@ -9,6 +9,7 @@ public interface IHomaEndpoints :
     IHomaPassportEndpoints,
     IHomaSpiralAbyssEndpoints,
     IHomaRoleCombatEndpoints,
+    IHomaHardChallengeEndpoints,
     IHomaRedeemCodeEndpoints
 {
     public string HomaWebsite(string path)

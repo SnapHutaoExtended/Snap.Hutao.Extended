@@ -6323,4 +6323,43 @@
   <data name="ViewPageCloudStatisticsPreviousCount" xml:space="preserve">
     <value>上期樣本數</value>
   </data>
+  <data name="ViewPageHardChallengeOfficial" xml:space="preserve">
+    <value>官方熱門角色</value>
+  </data>
+  <data name="ViewPageHardChallengeSubmit" xml:space="preserve">
+    <value>提交戰績</value>
+  </data>
+  <data name="ViewPageHardChallengeUploadNotice" xml:space="preserve">
+    <value>將向胡桃雲提交此期遊戲 UID、單人及多人最高通關難度、用時與出場角色編號。UID 用於按期去重，統計表僅儲存去重識別碼。重複提交會取代同一模式的紀錄。是否繼續？</value>
+  </data>
+  <data name="ViewPageHardChallengeUploaded" xml:space="preserve">
+    <value>幽境危戰戰績已提交</value>
+  </data>
+  <data name="ViewPageHardChallengeNoResults" xml:space="preserve">
+    <value>所選期次沒有可提交的通關紀錄，請先重新整理個人戰績。</value>
+  </data>
+  <data name="ViewPageHardChallengeDifficulty" xml:space="preserve">
+    <value>最高難度</value>
+  </data>
+  <data name="ViewPageHardChallengeCount" xml:space="preserve">
+    <value>通關人數</value>
+  </data>
+  <data name="ViewPageHardChallengeAverage" xml:space="preserve">
+    <value>平均用時</value>
+  </data>
+  <data name="ViewPageHardChallengeFastest" xml:space="preserve">
+    <value>最快用時</value>
+  </data>
+  <data name="ViewPageHardChallengeAvatarUsage" xml:space="preserve">
+    <value>角色使用率</value>
+  </data>
+  <data name="ViewPageHardChallengeScope" xml:space="preserve">
+    <value>每個帳號僅計入此模式的最高通關難度。角色使用率按此模式通關帳號數計算。</value>
+  </data>
+  <data name="ViewPageCloudStatisticsRefresh" xml:space="preserve">
+    <value>重新整理統計</value>
+  </data>
+  <data name="ViewPageCloudStatisticsUnavailable" xml:space="preserve">
+    <value>暫時無法取得此期統計，請稍後重新整理。</value>
+  </data>
 </root>
