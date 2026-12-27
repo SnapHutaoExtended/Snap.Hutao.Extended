@@ -9,12 +9,12 @@ var repoDir = GitHubActions.IsRunningOnGitHubActions
     ? GitHubActions.Environment.Workflow.Workspace.FullPath
     : System.Environment.CurrentDirectory;
 
-var project = System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered.csproj");
-var manifest = System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "Package.appxmanifest");
+var project = System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Extended", "Snap.Hutao.Extended", "Snap.Hutao.Extended.csproj");
+var manifest = System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Extended", "Snap.Hutao.Extended", "Package.appxmanifest");
 
 var targetFramework = XmlPeek(project, "/Project/PropertyGroup/TargetFramework/text()").Trim();
 var runtimeIdentifier = XmlPeek(project, "/Project/PropertyGroup/RuntimeIdentifier/text()").Trim();
-var binPath = System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "bin", "x64", configuration, targetFramework, runtimeIdentifier, publishFolder);
+var binPath = System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Extended", "Snap.Hutao.Extended", "bin", "x64", configuration, targetFramework, runtimeIdentifier, publishFolder);
 var outputPath = System.IO.Path.Combine(repoDir, "src", "output");
 
 // Version: read from Package.appxmanifest
@@ -34,7 +34,7 @@ if (GitHubActions.IsRunningOnGitHubActions)
 // loose ZIP and Setup.exe do not carry it.
 var signingPolicy = Argument("signingPolicy", "release-signing");
 var signPathPublisher = signingPolicy == "test-signing"
-    // SignPath test certificate "Test certificate 2026" for Snap.Hutao.Remastered [OSS].
+    // Legacy SignPath test certificate subject. Must match the external issuer.
     ? "CN=Test certificate for 'Snap.Hutao.Remastered [OSS]'"
     : "CN=SignPath Foundation, O=SignPath Foundation, L=Lewes, S=Delaware, C=US";
 Information($"Signing policy: {signingPolicy}");
@@ -47,8 +47,8 @@ var winsdkPath = (string)winsdkRegistry.GetValue("KitsRoot10");
 var winsdkBinPath = System.IO.Path.Combine(winsdkPath, "bin", winsdkVersion, "x64");
 Information($"Windows SDK: {winsdkPath}");
 
-var zipPath = System.IO.Path.Combine(outputPath, $"Snap.Hutao.Remastered-{version}-unsigned.zip");
-var msixZipPath = System.IO.Path.Combine(outputPath, $"Snap.Hutao.Remastered-{version}-unsigned-msix.zip");
+var zipPath = System.IO.Path.Combine(outputPath, $"Snap.Hutao.Extended-{version}-unsigned.zip");
+var msixZipPath = System.IO.Path.Combine(outputPath, $"Snap.Hutao.Extended-{version}-unsigned-msix.zip");
 
 // ============================================================
 // BuildAndZip (default target): build project and zip loose files
@@ -103,11 +103,11 @@ Task("Copy files")
 {
     CopyFileToDirectory(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(binPath), "AppxManifest.xml"), binPath);
     CopyDirectory(
-        System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "Assets"),
+        System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Extended", "Snap.Hutao.Extended", "Assets"),
         System.IO.Path.Combine(binPath, "Assets"));
 
     CopyDirectory(
-        System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "Resource"),
+        System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Extended", "Snap.Hutao.Extended", "Resource"),
         System.IO.Path.Combine(binPath, "Resource"));
 
     Information("Assets and resource copied.");
@@ -120,7 +120,7 @@ Task("Remove unused files")
     var files = new[]
     {
         System.IO.Path.Combine(binPath, "App.xbf"),
-        System.IO.Path.Combine(binPath, "Snap.Hutao.Remastered.build.appxrecipe"),
+        System.IO.Path.Combine(binPath, "Snap.Hutao.Extended.build.appxrecipe"),
         System.IO.Path.Combine(binPath, "onnxruntime.dll"),
     };
 
@@ -243,10 +243,10 @@ Task("Compile installer")
     if (GitHubActions.IsRunningOnGitHubActions)
     {
         var installerDir = System.IO.Path.Combine(repoDir, "publish");
-        var installer = System.IO.Directory.GetFiles(installerDir, "Snap.Hutao.Remastered-*.exe").FirstOrDefault();
+        var installer = System.IO.Directory.GetFiles(installerDir, "Snap.Hutao.Extended-*.exe").FirstOrDefault();
         if (installer != null)
         {
-            GitHubActions.Commands.SetOutputParameter("installer-path", System.IO.Path.Combine(installerDir, "Snap.Hutao.Remastered-*.exe"));
+            GitHubActions.Commands.SetOutputParameter("installer-path", System.IO.Path.Combine(installerDir, "Snap.Hutao.Extended-*.exe"));
         }
     }
 });
@@ -256,7 +256,7 @@ Task("Build MSIX")
     .Does(() =>
 {
     var makeappx = System.IO.Path.Combine(winsdkBinPath, "makeappx.exe");
-    var msix = System.IO.Path.Combine(outputPath, $"Snap.Hutao.Remastered-{version}.msix");
+    var msix = System.IO.Path.Combine(outputPath, $"Snap.Hutao.Extended-{version}.msix");
     var p = StartProcess(makeappx, new ProcessSettings { Arguments = $"pack /d \"{binPath}\" /p \"{msix}\"" });
 
     if (p != 0) { throw new InvalidOperationException($"MSIX build failed ({p})"); }
@@ -274,7 +274,7 @@ Task("Zip MSIX")
     .IsDependentOn("Build MSIX")
     .Does(() =>
 {
-    var msix = System.IO.Path.Combine(outputPath, $"Snap.Hutao.Remastered-{version}.msix");
+    var msix = System.IO.Path.Combine(outputPath, $"Snap.Hutao.Extended-{version}.msix");
     if (System.IO.File.Exists(msixZipPath))
     {
         System.IO.File.Delete(msixZipPath);

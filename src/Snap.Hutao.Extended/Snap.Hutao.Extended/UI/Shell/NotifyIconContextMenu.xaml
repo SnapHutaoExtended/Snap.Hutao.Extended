@@ -1,0 +1,29 @@
+<Flyout
+    x:Class="Snap.Hutao.Extended.UI.Shell.NotifyIconContextMenu"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cwc="using:CommunityToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:essential="using:WinUI3Package"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:shuxcth="using:Snap.Hutao.Extended.UI.Xaml.Control.Theme"
+    xmlns:shuxm="using:Snap.Hutao.Extended.UI.Xaml.Markup"
+    xmlns:shuxmb="using:Snap.Hutao.Extended.UI.Xaml.Media.Backdrop"
+    xmlns:shv="using:Snap.Hutao.Extended.ViewModel"
+    xmlns:wl="using:WinUI.LiquidGlass"
+    essential:FlyoutHelper.AcrylicWorkaround="True"
+    ShouldConstrainToRootBounds="False"
+    mc:Ignorable="d">
+
+    <Flyout.SystemBackdrop>
+        <shuxmb:InputActiveDesktopAcrylicBackdrop/>
+    </Flyout.SystemBackdrop>
+
+    <Flyout.FlyoutPresenterStyle>
+        <Style BasedOn="{StaticResource DefaultFlyoutPresenterStyle}" TargetType="FlyoutPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+    </Flyout.FlyoutPresenterStyle>
+</Flyout>

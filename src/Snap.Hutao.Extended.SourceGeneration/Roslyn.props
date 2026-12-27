@@ -1,0 +1,12 @@
+<Project>
+  <!-- Use the compiler assemblies of the SDK building the consuming projects. -->
+  <PropertyGroup>
+    <CopyRoslynAssemblies Condition="'$(CopyRoslynAssemblies)' == ''">false</CopyRoslynAssemblies>
+    <_HutaoRoslynDir>$(RoslynTargetsPath)/bincore</_HutaoRoslynDir>
+    <_HutaoRoslynDir Condition="!Exists('$(_HutaoRoslynDir)/Microsoft.CodeAnalysis.dll')">$(NetCoreRoot)sdk/$(NETCoreSdkVersion)/Roslyn/bincore</_HutaoRoslynDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(_HutaoRoslynDir)/Microsoft.CodeAnalysis.dll" Private="$(CopyRoslynAssemblies)" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(_HutaoRoslynDir)/Microsoft.CodeAnalysis.CSharp.dll" Private="$(CopyRoslynAssemblies)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>PluginPack</AssemblyName>
+    <RootNamespace>Snap.Hutao.Extended.PluginPack</RootNamespace>
+    <OutputType>Exe</OutputType>
+    <CsWinRTGenerateProjection>false</CsWinRTGenerateProjection>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\libraries\Snap.Hutao.Extended.Plugin.Packaging\Snap.Hutao.Extended.Plugin.Packaging.csproj" />
+  </ItemGroup>
+</Project>

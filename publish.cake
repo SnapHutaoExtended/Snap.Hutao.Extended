@@ -9,12 +9,12 @@ var repoDir = GitHubActions.IsRunningOnGitHubActions
     ? GitHubActions.Environment.Workflow.Workspace.FullPath
     : System.Environment.CurrentDirectory;
 
-var project = System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered.csproj");
-var manifest = System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "Package.appxmanifest");
+var project = System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Extended", "Snap.Hutao.Extended", "Snap.Hutao.Extended.csproj");
+var manifest = System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Extended", "Snap.Hutao.Extended", "Package.appxmanifest");
 
 var targetFramework = XmlPeek(project, "/Project/PropertyGroup/TargetFramework/text()").Trim();
 var runtimeIdentifier = XmlPeek(project, "/Project/PropertyGroup/RuntimeIdentifier/text()").Trim();
-var binPath = System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "bin", "x64", configuration, targetFramework, runtimeIdentifier, publishFolder);
+var binPath = System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Extended", "Snap.Hutao.Extended", "bin", "x64", configuration, targetFramework, runtimeIdentifier, publishFolder);
 var outputPath = System.IO.Path.Combine(repoDir, "src", "output");
 
 // Version: read from Package.appxmanifest
@@ -96,11 +96,11 @@ Task("Copy files")
 {
     CopyFileToDirectory(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(binPath), "AppxManifest.xml"), binPath);
     CopyDirectory(
-        System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "Assets"),
+        System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Extended", "Snap.Hutao.Extended", "Assets"),
         System.IO.Path.Combine(binPath, "Assets"));
 
     CopyDirectory(
-        System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "Resource"),
+        System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Extended", "Snap.Hutao.Extended", "Resource"),
         System.IO.Path.Combine(binPath, "Resource"));
 
     Information("Assets and resource copied.");
@@ -113,7 +113,7 @@ Task("Remove unused files")
     var files = new[]
     {
         System.IO.Path.Combine(binPath, "App.xbf"),
-        System.IO.Path.Combine(binPath, "Snap.Hutao.Remastered.build.appxrecipe"),
+        System.IO.Path.Combine(binPath, "Snap.Hutao.Extended.build.appxrecipe"),
         System.IO.Path.Combine(binPath, "onnxruntime.dll"),
     };
 
@@ -149,7 +149,7 @@ Task("Build MSIX")
     .Does(() =>
 {
     var makeappx = System.IO.Path.Combine(winsdkBinPath, "makeappx.exe");
-    var msix = System.IO.Path.Combine(outputPath, $"Snap.Hutao.Remastered-{version}.msix");
+    var msix = System.IO.Path.Combine(outputPath, $"Snap.Hutao.Extended-{version}.msix");
     var p = StartProcess(makeappx, new ProcessSettings { Arguments = $"pack /d \"{binPath}\" /p \"{msix}\"" });
 
     if (p != 0) { throw new InvalidOperationException($"MSIX build failed ({p})"); }
@@ -175,7 +175,7 @@ Task("Sign MSIX")
     }
     GitHubActions.Commands.SetOutputParameter("msix-signed", "true");
     var signtool = System.IO.Path.Combine(winsdkBinPath, "signtool.exe");
-    var msix = System.IO.Path.Combine(outputPath, $"Snap.Hutao.Remastered-{version}.msix");
+    var msix = System.IO.Path.Combine(outputPath, $"Snap.Hutao.Extended-{version}.msix");
     var p = StartProcess(signtool, new ProcessSettings { Arguments = $"sign /debug /v /a /fd SHA256 /f \"{pfxPath}\" /p \"{pw}\" \"{msix}\"" });
 
     if (p != 0) { throw new InvalidOperationException($"MSIX sign failed ({p})"); }
@@ -295,7 +295,7 @@ Task("Sign installer")
     if (!System.IO.File.Exists(signtool)) { throw new FileNotFoundException("signtool not found.", signtool); }
 
     var installerDir = System.IO.Path.Combine(repoDir, "publish");
-    foreach (var installer in System.IO.Directory.GetFiles(installerDir, "Snap.Hutao.Remastered-*.exe"))
+    foreach (var installer in System.IO.Directory.GetFiles(installerDir, "Snap.Hutao.Extended-*.exe"))
     {
         var p = StartProcess(signtool, new ProcessSettings { Arguments = $"sign /debug /v /a /fd SHA256 /f \"{pfxPath}\" /p \"{pw}\" /tr http://timestamp.digicert.com /td SHA256 \"{installer}\"" });
         if (p != 0) { throw new InvalidOperationException($"Installer signing failed ({p}): {installer}"); }

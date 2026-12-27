@@ -20,7 +20,7 @@ const string CodeSigningCertificateThumbprintArgumentName = "CodeSigningCertific
 
 string project
 {
-    get => System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered.csproj");
+    get => System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Extended", "Snap.Hutao.Extended", "Snap.Hutao.Extended.csproj");
 }
 string targetFramework
 {
@@ -32,7 +32,7 @@ string runtimeIdentifier
 }
 string binPath
 {
-    get => System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "bin", "x64", configuration, targetFramework, runtimeIdentifier, publishFolder);
+    get => System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Extended", "Snap.Hutao.Extended", "bin", "x64", configuration, targetFramework, runtimeIdentifier, publishFolder);
 }
 string installerPublishDir
 {
@@ -163,13 +163,13 @@ Task("Copy files")
     CopyFileToDirectory(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(binPath), "AppxManifest.xml"), binPath);
     Information("Copying assets...");
     CopyDirectory(
-        System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "Assets"),
+        System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Extended", "Snap.Hutao.Extended", "Assets"),
         System.IO.Path.Combine(binPath, "Assets")
     );
 
     Information("Copying resource...");
     CopyDirectory(
-        System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "Resource"),
+        System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Extended", "Snap.Hutao.Extended", "Resource"),
         System.IO.Path.Combine(binPath, "Resource")
     );
 });
@@ -183,7 +183,7 @@ Task("Remove unused files")
     var files = new[]
     {
         System.IO.Path.Combine(binPath, "App.xbf"),
-        System.IO.Path.Combine(binPath, "Snap.Hutao.Remastered.build.appxrecipe"),
+        System.IO.Path.Combine(binPath, "Snap.Hutao.Extended.build.appxrecipe"),
         System.IO.Path.Combine(binPath, "onnxruntime.dll"),
     };
 
@@ -358,7 +358,7 @@ Task("Sign installer")
         Information($"Using signtool: {signToolPath}");
 
         // Find the generated installer
-        var installerFiles = System.IO.Directory.GetFiles(installerOutputDir, "Snap.Hutao.Remastered-*.exe");
+        var installerFiles = System.IO.Directory.GetFiles(installerOutputDir, "Snap.Hutao.Extended-*.exe");
         foreach (var installer in installerFiles)
         {
             Information($"Signing installer: {System.IO.Path.GetFileName(installer)}...");

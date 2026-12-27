@@ -454,3 +454,11 @@ $RECYCLE.BIN/
 !.vscode/extensions.json
 /cert_base64.txt
 /artifacts/
+
+# Source files and checked-in SDK publish profiles
+!/src/Snap.Hutao.Extended/Snap.Hutao.Extended/Win32/
+!/src/Snap.Hutao.Extended/Snap.Hutao.Extended/Resource/Icon/
+!/src/Snap.Hutao.Extended.Plugin.SDK/samples/CSharpAot/Properties/PublishProfiles/NativeAot.pubxml
+!/src/Snap.Hutao.Extended.Plugin.SDK/templates/CSharpPlugin/Properties/PublishProfiles/NativeAot.pubxml
+!/src/Snap.Hutao.Extended.Plugin.SDK/tests/PrototypeHost/Properties/PublishProfiles/JitRelease.pubxml
+!/src/Snap.Hutao.Extended.Plugin.SDK/tests/PrototypeHost/Properties/PublishProfiles/NativeAot.pubxml

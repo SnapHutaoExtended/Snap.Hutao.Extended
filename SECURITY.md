@@ -9,4 +9,4 @@
 
 ## Reporting a Vulnerability
 
-Please [open an issue](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/issues/new/choose)
+Please [open an issue](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended/issues/new/choose)

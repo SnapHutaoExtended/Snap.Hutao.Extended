@@ -1,4 +1,4 @@
-name: Snap Hutao Remastered Alpha
+name: Snap Hutao Extended Alpha
 on:
   workflow_dispatch:
   push:
@@ -47,27 +47,27 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.nuget/packages
-          key: ${{ runner.os }}-nuget-${{ hashFiles('**/Snap.Hutao.Remastered.csproj') }}
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/Snap.Hutao.Extended.csproj') }}
           restore-keys: |
             ${{ runner.os }}-nuget-
 
       - name: Build test project
         shell: pwsh
         run: |
-          dotnet build src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.Test/Snap.Hutao.Remastered.Test.csproj -c ${{ matrix.configuration }}
+          dotnet build src/Snap.Hutao.Extended/Snap.Hutao.Extended.Test/Snap.Hutao.Extended.Test.csproj -c ${{ matrix.configuration }}
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Discover complete test suite
         shell: pwsh
         run: |
-          dotnet test src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.Test/Snap.Hutao.Remastered.Test.csproj -c ${{ matrix.configuration }} --no-build --list-tests | Tee-Object -FilePath "$env:RUNNER_TEMP/test-discovery.txt"
+          dotnet test src/Snap.Hutao.Extended/Snap.Hutao.Extended.Test/Snap.Hutao.Extended.Test.csproj -c ${{ matrix.configuration }} --no-build --list-tests | Tee-Object -FilePath "$env:RUNNER_TEMP/test-discovery.txt"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Run complete test suite
         id: tests
         shell: pwsh
         run: |
-          dotnet test src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.Test/Snap.Hutao.Remastered.Test.csproj -c ${{ matrix.configuration }} --no-build --logger "trx;LogFileName=full-tests.trx" --results-directory "$env:RUNNER_TEMP/test-results" -- RunConfiguration.TreatNoTestsAsError=true
+          dotnet test src/Snap.Hutao.Extended/Snap.Hutao.Extended.Test/Snap.Hutao.Extended.Test.csproj -c ${{ matrix.configuration }} --no-build --logger "trx;LogFileName=full-tests.trx" --results-directory "$env:RUNNER_TEMP/test-results" -- RunConfiguration.TreatNoTestsAsError=true
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload test discovery and results
@@ -108,7 +108,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.nuget/packages
-          key: ${{ runner.os }}-nuget-${{ hashFiles('**/Snap.Hutao.Remastered.csproj') }}
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/Snap.Hutao.Extended.csproj') }}
           restore-keys: |
             ${{ runner.os }}-nuget-
 
@@ -125,25 +125,25 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: NativeAOT-MSIX-Symbols-${{ steps.cake.outputs.version }}
-          path: ${{ github.workspace }}/artifacts/nativeaot-symbols/Snap.Hutao.Remastered.pdb
+          path: ${{ github.workspace }}/artifacts/nativeaot-symbols/Snap.Hutao.Extended.pdb
           if-no-files-found: error
 
       - name: Upload Native AOT symbols to Sentry
-        if: ${{ github.repository_owner == 'SnapHutaoRemasteringProject' && github.ref == 'refs/heads/dev' && github.event_name != 'pull_request' }}
+        if: ${{ github.repository_owner == 'SnapHutaoExtended' && vars.ENABLE_SENTRY == 'true' && github.ref == 'refs/heads/dev' && github.event_name != 'pull_request' }}
         continue-on-error: true
         shell: pwsh
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_API_TOKEN }}
         run: |
-          npx.cmd --yes --package=@sentry/cli sentry-cli debug-files upload --org snaphutaoremasteringproject --project snap-hutao-remastered artifacts/nativeaot-symbols/Snap.Hutao.Remastered.pdb
+          npx.cmd --yes --package=@sentry/cli sentry-cli debug-files upload --org snaphutaoextended --project snap-hutao-extended artifacts/nativeaot-symbols/Snap.Hutao.Extended.pdb
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload signed msix
         if: success() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
         with:
-          name: Snap.Hutao.Remastered.Alpha-${{ steps.cake.outputs.version }}
-          path: ${{ github.workspace }}/src/output/Snap.Hutao.Remastered.Alpha-${{ steps.cake.outputs.version }}.msix
+          name: Snap.Hutao.Extended.Alpha-${{ steps.cake.outputs.version }}
+          path: ${{ github.workspace }}/src/output/Snap.Hutao.Extended.Alpha-${{ steps.cake.outputs.version }}.msix
 
       - name: Upload Alpha AppPackages for R2 publication
         if: ${{ success() && github.event_name != 'pull_request' }}
@@ -164,7 +164,7 @@ jobs:
         if: success() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
         with:
-          name: Snap.Hutao.Remastered.Alpha-SnapHutaoRemasteringProject-${{ steps.cake.outputs.version }}
+          name: Snap.Hutao.Extended.Alpha-SnapHutaoExtended-${{ steps.cake.outputs.version }}
           path: ${{ github.workspace }}/temp-code-signing.cer
 
       - name: Add summary
@@ -178,14 +178,14 @@ jobs:
           > 该版本是由 CI 程序自动打包生成的 Alpha 测试版本，包含已经基本完工的新功能及问题修复
 
           > [!IMPORTANT]
-          > 直接旁加载 MSIX 时，请将 SnapHutaoRemasteringProject 工件中的证书安装到 **受信任的人员（TrustedPeople）** 存储
+          > 直接旁加载 MSIX 时，请将 SnapHutaoExtended 工件中的证书安装到 **受信任的人员（TrustedPeople）** 存储
           "
           echo $summary >> $Env:GITHUB_STEP_SUMMARY
 
   publish_mirrorchyan:
     name: Publish Alpha MSIX to MirrorChyan
     needs: [build, test]
-    if: ${{ github.repository_owner == 'SnapHutaoRemasteringProject' && github.ref == 'refs/heads/dev' && github.event_name != 'pull_request' }}
+    if: ${{ github.repository_owner == 'SnapHutaoExtended' && vars.ENABLE_MIRRORCHYAN == 'true' && github.ref == 'refs/heads/dev' && github.event_name != 'pull_request' }}
     runs-on: macos-latest
     permissions:
       contents: read
@@ -193,15 +193,15 @@ jobs:
       - name: Download signed Alpha MSIX
         uses: actions/download-artifact@v8
         with:
-          name: Snap.Hutao.Remastered.Alpha-${{ needs.build.outputs.version }}
+          name: Snap.Hutao.Extended.Alpha-${{ needs.build.outputs.version }}
 
       - name: Upload Alpha MSIX
         uses: MirrorChyan/uploading-action@v1
         with:
           filetype: local
-          filename: Snap.Hutao.Remastered.Alpha-${{ needs.build.outputs.version }}.msix
+          filename: Snap.Hutao.Extended.Alpha-${{ needs.build.outputs.version }}.msix
           version_name: ${{ needs.build.outputs.version }}
-          mirrorchyan_rid: SnapHutaoRemastered_msix
+          mirrorchyan_rid: SnapHutaoExtended_msix
           os: win
           arch: x64
           channel: alpha

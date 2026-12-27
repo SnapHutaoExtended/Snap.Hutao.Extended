@@ -1,4 +1,4 @@
-name: Snap Hutao Remastered Publish
+name: Snap Hutao Extended Publish
 on:
   workflow_dispatch:
 
@@ -32,7 +32,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.nuget/packages
-          key: ${{ runner.os }}-nuget-${{ hashFiles('**/Snap.Hutao.Remastered.csproj') }}
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/Snap.Hutao.Extended.csproj') }}
           restore-keys: |
             ${{ runner.os }}-nuget-
 
@@ -48,40 +48,40 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: NativeAOT-Symbols-${{ steps.publish.outputs.version }}
-          path: ${{ github.workspace }}/artifacts/nativeaot-symbols/Snap.Hutao.Remastered.pdb
+          path: ${{ github.workspace }}/artifacts/nativeaot-symbols/Snap.Hutao.Extended.pdb
           if-no-files-found: error
 
       - name: Upload Native AOT symbols to Sentry
-        if: ${{ github.repository_owner == 'SnapHutaoRemasteringProject' }}
+        if: ${{ github.repository_owner == 'SnapHutaoExtended' && vars.ENABLE_SENTRY == 'true' }}
         continue-on-error: true
         shell: pwsh
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_API_TOKEN }}
         run: |
-          npx.cmd --yes --package=@sentry/cli sentry-cli debug-files upload --org snaphutaoremasteringproject --project snap-hutao-remastered artifacts/nativeaot-symbols/Snap.Hutao.Remastered.pdb
+          npx.cmd --yes --package=@sentry/cli sentry-cli debug-files upload --org snaphutaoextended --project snap-hutao-extended artifacts/nativeaot-symbols/Snap.Hutao.Extended.pdb
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload MSIX
         uses: actions/upload-artifact@v7
         with:
-          name: Snap.Hutao.Remastered-${{ steps.publish.outputs.version }}-MSIX-signed
-          path: ${{ github.workspace }}/src/output/Snap.Hutao.Remastered-${{ steps.publish.outputs.version }}.msix
+          name: Snap.Hutao.Extended-${{ steps.publish.outputs.version }}-MSIX-signed
+          path: ${{ github.workspace }}/src/output/Snap.Hutao.Extended-${{ steps.publish.outputs.version }}.msix
           archive: false
 
       - name: Upload installer
         uses: actions/upload-artifact@v7
         with:
-          name: Snap.Hutao.Remastered-Setup-${{ steps.publish.outputs.version }}
-          path: ${{ github.workspace }}/publish/Snap.Hutao.Remastered-${{ steps.publish.outputs.version }}-Setup.exe
+          name: Snap.Hutao.Extended-Setup-${{ steps.publish.outputs.version }}
+          path: ${{ github.workspace }}/publish/Snap.Hutao.Extended-${{ steps.publish.outputs.version }}-Setup.exe
           archive: false
           if-no-files-found: error
 
       - name: Upload installer with bundled images
-        if: ${{ hashFiles(format('publish/Snap.Hutao.Remastered-{0}-Setup-cache.exe', steps.publish.outputs.version)) != '' }}
+        if: ${{ hashFiles(format('publish/Snap.Hutao.Extended-{0}-Setup-cache.exe', steps.publish.outputs.version)) != '' }}
         uses: actions/upload-artifact@v7
         with:
-          name: Snap.Hutao.Remastered-Setup-cache-${{ steps.publish.outputs.version }}
-          path: ${{ github.workspace }}/publish/Snap.Hutao.Remastered-${{ steps.publish.outputs.version }}-Setup-cache.exe
+          name: Snap.Hutao.Extended-Setup-cache-${{ steps.publish.outputs.version }}
+          path: ${{ github.workspace }}/publish/Snap.Hutao.Extended-${{ steps.publish.outputs.version }}-Setup-cache.exe
           archive: false
           if-no-files-found: error
 
@@ -95,7 +95,7 @@ jobs:
       - name: Upload code-signing certificate
         uses: actions/upload-artifact@v7
         with:
-          name: Snap.Hutao.Remastered-SnapHutaoRemasteringProject-${{ steps.publish.outputs.version }}
+          name: Snap.Hutao.Extended-SnapHutaoExtended-${{ steps.publish.outputs.version }}
           path: ${{ github.workspace }}/temp-code-signing.cer
           archive: false
 
@@ -118,21 +118,21 @@ jobs:
           RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           RCLONE_CONFIG_R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
         run: |
-          $installer = Join-Path 'publish' "Snap.Hutao.Remastered-$env:RELEASE_VERSION-Setup.exe"
-          $msix = Join-Path 'src/output' "Snap.Hutao.Remastered-$env:RELEASE_VERSION.msix"
+          $installer = Join-Path 'publish' "Snap.Hutao.Extended-$env:RELEASE_VERSION-Setup.exe"
+          $msix = Join-Path 'src/output' "Snap.Hutao.Extended-$env:RELEASE_VERSION.msix"
           ./scripts/Publish-InstallerToR2.ps1 -InstallerPath $installer -MsixPath $msix
 
       - name: Add summary
         shell: pwsh
         run: |
           $summary = @"
-          ## Snap Hutao Remastered Release Build
+          ## Snap Hutao Extended Release Build
 
           - **Runtime:** Native AOT
           - **Version:** ${{ steps.publish.outputs.version }}
-          - **MSIX:** Snap.Hutao.Remastered-${{ steps.publish.outputs.version }}.msix
-          - **Installer:** Snap.Hutao.Remastered-${{ steps.publish.outputs.version }}-Setup.exe
-          - **R2 App Installer:** Snap.Hutao.Remastered.Publish.x64.appinstaller
+          - **MSIX:** Snap.Hutao.Extended-${{ steps.publish.outputs.version }}.msix
+          - **Installer:** Snap.Hutao.Extended-${{ steps.publish.outputs.version }}-Setup.exe
+          - **R2 App Installer:** Snap.Hutao.Extended.Publish.x64.appinstaller
 
           > [!IMPORTANT]
           > 正式版提供 MSIX、App Installer 更新源和供旧解包版使用的 EXE。

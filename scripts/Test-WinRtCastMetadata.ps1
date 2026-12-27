@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$AssemblyPath,
-    [string]$SourceDirectory = (Join-Path $PSScriptRoot '../src/Snap.Hutao.Remastered/Snap.Hutao.Remastered')
+    [string]$SourceDirectory = (Join-Path $PSScriptRoot '../src/Snap.Hutao.Extended/Snap.Hutao.Extended')
 )
 
 $ErrorActionPreference = 'Stop'

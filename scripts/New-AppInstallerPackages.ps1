@@ -90,12 +90,12 @@ try {
     }
     $manifest.Save($manifestPath)
 
-    $folderName = "Snap.Hutao.Remastered_$($version)_x64_$Channel"
+    $folderName = "Snap.Hutao.Extended_$($version)_x64_$Channel"
     $msixName = "$folderName.msix"
-    $descriptorName = "Snap.Hutao.Remastered.$Channel.x64.appinstaller"
+    $descriptorName = "Snap.Hutao.Extended.$Channel.x64.appinstaller"
     $folder = Join-Path $output $folderName
     New-Item -ItemType Directory -Path $folder -Force | Out-Null
-    $origin = "https://package.snaphutaorp.org/$Channel/"
+    $origin = "https://static-hutao.dakang233.com/_assets/ci/$Channel/"
     $namespace = 'http://schemas.microsoft.com/appx/appinstaller/2021'
     $document = [xml]('<?xml version="1.0" encoding="utf-8"?><AppInstaller xmlns="' + $namespace + '"></AppInstaller>')
     $root = $document.DocumentElement
@@ -216,11 +216,11 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "MSIX signing failed ($LASTEXITCODE)" }
 
     $certBytes = $certificate.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Cert)
-    [IO.File]::WriteAllBytes((Join-Path $folder 'Snap.Hutao.Remastered.cer'), $certBytes)
+    [IO.File]::WriteAllBytes((Join-Path $folder 'Snap.Hutao.Extended.cer'), $certBytes)
     if ($ExportCertificatePath) {
         [IO.File]::WriteAllBytes([IO.Path]::GetFullPath($ExportCertificatePath), $certBytes)
     }
-    ('<!doctype html><html lang="en"><meta charset="utf-8"><title>Snap Hutao Remastered ' + $Channel + '</title><a href="./' + $descriptorName + '">Download ' + $Channel + '</a></html>') |
+    ('<!doctype html><html lang="en"><meta charset="utf-8"><title>Snap Hutao Extended ' + $Channel + '</title><a href="./' + $descriptorName + '">Download ' + $Channel + '</a></html>') |
         Set-Content -LiteralPath (Join-Path $output 'index.html') -Encoding utf8
 
     # Validate that the signed package contains the same descriptor and publisher.

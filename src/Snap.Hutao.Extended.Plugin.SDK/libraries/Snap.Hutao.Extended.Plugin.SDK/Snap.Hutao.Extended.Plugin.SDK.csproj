@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsAotCompatible>true</IsAotCompatible>
+    <CsWinRTGenerateProjection>false</CsWinRTGenerateProjection>
+    <IsPackable>true</IsPackable>
+    <PackageId>Snap.Hutao.Extended.Plugin.SDK</PackageId>
+    <Description>Snap Hutao Extended in-process WinRT plugin developer SDK.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Snap.Hutao.Extended.Plugin.Projection\Snap.Hutao.Extended.Plugin.Projection.csproj" />
+    <PackageReference Include="Microsoft.Windows.CsWinRT" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <None Include="..\..\build\CompiledPluginXaml.targets" Pack="true" PackagePath="build/Snap.Hutao.Extended.Plugin.SDK.targets" />
+    <None Include="$(HutaoContractsWinmd);$(HutaoServicesWinmd)" Pack="true" PackagePath="tools/native/metadata/" />
+    <None Include="..\..\contracts\HutaoPluginAbi.h;..\Snap.Hutao.Extended.Plugin.SDK.Native\HutaoPlugin.hpp" Pack="true" PackagePath="tools/native/include/" />
+  </ItemGroup>
+  <Import Project="..\..\build\VisualStudioTemplates.targets" />
+</Project>

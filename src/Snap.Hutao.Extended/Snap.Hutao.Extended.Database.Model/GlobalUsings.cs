@@ -1,0 +1,12 @@
+global using Microsoft;
+global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Logging;
+global using ProtoBuf;
+global using Snap.Hutao.Extended.Core.Annotation;
+global using Snap.Hutao.Extended.Core.DependencyInjection.Annotation;
+global using Snap.Hutao.Extended.Resource.Localization;
+global using Snap.Hutao.Extended.Extension;
+global using System.ComponentModel;
+global using System.Diagnostics.CodeAnalysis;
+global using System.Text.Json;
+global using System.Text.Json.Serialization;

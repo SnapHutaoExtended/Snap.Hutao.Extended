@@ -5,7 +5,7 @@ var nativeAotSymbolsDir = System.IO.Path.Combine("artifacts", "nativeaot-symbols
 Action<string, string> separateNativeAotSymbols = (repository, directory) =>
 {
     // Symbols must live outside the payload directory used for MSIX, Setup and ZIP.
-    var pdbPath = System.IO.Path.Combine(directory, "Snap.Hutao.Remastered.pdb");
+    var pdbPath = System.IO.Path.Combine(directory, "Snap.Hutao.Extended.pdb");
 
     if (!publishAot)
     {
@@ -24,7 +24,7 @@ Action<string, string> separateNativeAotSymbols = (repository, directory) =>
     var symbolsDir = System.IO.Path.Combine(repository, nativeAotSymbolsDir);
     System.IO.Directory.CreateDirectory(symbolsDir);
 
-    var destination = System.IO.Path.Combine(symbolsDir, "Snap.Hutao.Remastered.pdb");
+    var destination = System.IO.Path.Combine(symbolsDir, "Snap.Hutao.Extended.pdb");
     System.IO.File.Copy(pdbPath, destination, true);
     System.IO.File.Delete(pdbPath);
 
@@ -39,7 +39,7 @@ Func<ProcessArgumentBuilder, ProcessArgumentBuilder> withRuntimeProperties = arg
 
 Action<string, string> verifyPublishRuntime = (repository, directory) =>
 {
-    var pdbPath = System.IO.Path.Combine(directory, "Snap.Hutao.Remastered.pdb");
+    var pdbPath = System.IO.Path.Combine(directory, "Snap.Hutao.Extended.pdb");
     if (System.IO.File.Exists(pdbPath))
     {
         throw new InvalidOperationException($"Application PDB must not be packaged: {pdbPath}");

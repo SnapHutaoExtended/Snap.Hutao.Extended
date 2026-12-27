@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$ViewModelDirectory = (Join-Path $PSScriptRoot '../src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/ViewModel')
+    [string]$ViewModelDirectory = (Join-Path $PSScriptRoot '../src/Snap.Hutao.Extended/Snap.Hutao.Extended/ViewModel')
 )
 
 $ErrorActionPreference = 'Stop'

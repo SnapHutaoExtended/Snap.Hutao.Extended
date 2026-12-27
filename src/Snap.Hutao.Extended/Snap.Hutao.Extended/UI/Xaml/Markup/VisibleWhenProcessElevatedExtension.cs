@@ -1,0 +1,17 @@
+// Copyright (c) DGP Studio. All rights reserved.
+// Licensed under the MIT license.
+
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Markup;
+using Snap.Hutao.Extended.Core;
+
+namespace Snap.Hutao.Extended.UI.Xaml.Markup;
+
+[MarkupExtensionReturnType(ReturnType = typeof(Visibility))]
+public sealed partial class VisibleWhenProcessElevatedExtension : MarkupExtension
+{
+    protected override object ProvideValue()
+    {
+        return HutaoRuntime.IsProcessElevated ? Visibility.Visible : Visibility.Collapsed;
+    }
+}

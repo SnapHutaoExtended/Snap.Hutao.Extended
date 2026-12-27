@@ -6,10 +6,10 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
-# Restrict all actions to one channel. Never purge r2:package/.
+# Restrict all actions to one channel. Never purge r2:snap-hutao-extended-static/_assets/ci/.
 $root = (Resolve-Path -LiteralPath $AppPackagesPath).Path
 $directory = Join-Path $root $Channel
-$descriptorName = "Snap.Hutao.Remastered.$Channel.x64.appinstaller"
+$descriptorName = "Snap.Hutao.Extended.$Channel.x64.appinstaller"
 $descriptorPath = Join-Path $directory $descriptorName
 if (!(Test-Path -LiteralPath $descriptorPath -PathType Leaf)) { throw "Missing App Installer file: $descriptorPath" }
 
@@ -17,7 +17,7 @@ $descriptor = [System.Xml.XmlDocument]::new()
 $descriptor.Load($descriptorPath)
 $main = $descriptor.DocumentElement.SelectSingleNode("*[local-name()='MainPackage']")
 if ($null -eq $main) { throw 'App Installer MainPackage is missing.' }
-$origin = "https://package.snaphutaorp.org/$Channel/"
+$origin = "https://static-hutao.dakang233.com/_assets/ci/$Channel/"
 $expectedUri = "$origin$descriptorName"
 if ($descriptor.DocumentElement.GetAttribute('Uri') -ne $expectedUri) { throw 'Unexpected App Installer update URL.' }
 $msixUri = [Uri]$main.GetAttribute('Uri')
@@ -27,7 +27,7 @@ if ($msixUri.Scheme -ne 'https' -or !$msixUri.AbsoluteUri.StartsWith($origin, [S
 $relative = $msixUri.AbsoluteUri.Substring($origin.Length)
 $pieces = $relative.Split('/')
 $versionFolder = $pieces[0]
-$folderPattern = '^Snap\.Hutao\.Remastered_\d+\.\d+\.\d+\.\d+_x64_' + $Channel + '$'
+$folderPattern = '^Snap\.Hutao\.Extended_\d+\.\d+\.\d+\.\d+_x64_' + $Channel + '$'
 if ($pieces.Length -ne 2 -or $versionFolder -notmatch $folderPattern -or $pieces[1] -ne "$versionFolder.msix") {
     throw 'Unexpected versioned MSIX path.'
 }
@@ -42,17 +42,17 @@ foreach ($key in @('RCLONE_CONFIG_R2_ACCESS_KEY_ID', 'RCLONE_CONFIG_R2_SECRET_AC
 }
 $endpoint = [Uri]$env:RCLONE_CONFIG_R2_ENDPOINT
 if (!$endpoint.IsAbsoluteUri -or $endpoint.Scheme -ne 'https') { throw 'R2_ENDPOINT must be HTTPS.' }
-if ($endpoint.AbsolutePath.TrimEnd('/') -eq '/package') {
+if ($endpoint.AbsolutePath.TrimEnd('/') -eq '/snap-hutao-extended-static') {
     $env:RCLONE_CONFIG_R2_ENDPOINT = $endpoint.GetLeftPart([UriPartial]::Authority)
 } elseif ($endpoint.AbsolutePath.Trim('/') -ne '') {
-    throw 'R2_ENDPOINT must be the account S3 endpoint, optionally ending in /package.'
+    throw 'R2_ENDPOINT must be the account S3 endpoint, optionally ending in /snap-hutao-extended-static.'
 }
 if (!$endpoint.Host.EndsWith('.r2.cloudflarestorage.com', [StringComparison]::OrdinalIgnoreCase) -or $endpoint.UserInfo -or $endpoint.Query -or $endpoint.Fragment) {
     throw 'R2_ENDPOINT must be a Cloudflare R2 S3 account endpoint.'
 }
 Get-Command $RclonePath -ErrorAction Stop | Out-Null
 $config = if ($IsWindows) { 'NUL' } else { '/dev/null' }
-$remote = "r2:package/$Channel/"
+$remote = "r2:snap-hutao-extended-static/_assets/ci/$Channel/"
 $remoteVersion = "$remote$versionFolder/"
 
 # Prevent older queued CI jobs from rolling back a newer successfully

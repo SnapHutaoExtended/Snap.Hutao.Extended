@@ -57,9 +57,7 @@
     <PackageVersion Include="Sentry.Extensions.Logging" Version="7.1.0" />
     <PackageVersion Include="Snap.HPatch" Version="0.0.2" />
     <PackageVersion Include="Snap.Hutao.FileUnlocker" Version="1.2.0" />
-    <PackageVersion Include="Snap.Hutao.Remastered.Deployment.Runtime" Version="2.1.0" />
     <PackageVersion Include="Snap.Hutao.Remastered.Native" Version="1.6.0" />
-    <PackageVersion Include="Snap.Hutao.Remastered.SourceGeneration" Version="1.3.19" />
     <PackageVersion Include="Snap.LibGit2Sharp" Version="0.31.1-preview.0.4" />
     <PackageVersion Include="Snap.ZStandard" Version="1.5.7" />
     <PackageVersion Include="System.Drawing.Common" Version="$(HutaoDotNetPackageVersion)" />
@@ -69,6 +67,6 @@
     <PackageVersion Include="WinUI.Composition.Hlsl" Version="1.3.1" />
     <PackageVersion Include="WinUI.LiquidGlass" Version="1.3.1" />
     <PackageVersion Include="WinUIEssential.WinUI3" Version="1.9.6" />
-    <PackageVersion Include="Yae.Lib" Version="5.5.0" />
+    <PackageVersion Include="Yae.Lib" Version="5.6.1" />
   </ItemGroup>
 </Project>

@@ -7,9 +7,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $publish = (Resolve-Path -LiteralPath $PublishDirectory).Path
-$executable = Join-Path $publish 'Snap.Hutao.Remastered.exe'
-foreach ($relative in @('Snap.Hutao.Remastered.exe', 'resources.pri', 'Assets/Logo.ico',
-        'Snap.Hutao.Remastered.Native.dll', 'Snap.HPatch.dll', 'YaeAchievementLib.dll', 'Snap.Hutao.Remastered.Deployment.exe')) {
+$executable = Join-Path $publish 'Snap.Hutao.Extended.exe'
+foreach ($relative in @('Snap.Hutao.Extended.exe', 'resources.pri', 'Assets/Logo.ico',
+        'Snap.Hutao.Remastered.Native.dll', 'Snap.HPatch.dll', 'YaeAchievementLib.dll')) {
     $file = Get-Item -LiteralPath (Join-Path $publish $relative)
     if ($file.Length -eq 0) { throw "Empty publish file: $relative" }
 }
@@ -21,7 +21,7 @@ foreach ($folder in @('Assets', 'Resource')) {
 foreach ($runtime in @('coreclr.dll', 'hostfxr.dll', 'hostpolicy.dll')) {
     if (Test-Path -LiteralPath (Join-Path $publish $runtime)) { throw "Unexpected CoreCLR runtime: $runtime" }
 }
-if (Test-Path -LiteralPath (Join-Path $publish 'Snap.Hutao.Remastered.dll')) {
+if (Test-Path -LiteralPath (Join-Path $publish 'Snap.Hutao.Extended.dll')) {
     throw 'Publish output still contains the primary managed assembly; an apphost PE alone is not Native AOT'
 }
 
