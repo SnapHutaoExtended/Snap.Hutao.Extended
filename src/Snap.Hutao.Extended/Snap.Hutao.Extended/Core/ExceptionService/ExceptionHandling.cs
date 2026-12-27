@@ -3,12 +3,12 @@
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.UI.Xaml;
+using Snap.Hutao.Extended.Core.Logging;
 using Snap.Hutao.Extended.Factory.Process;
 using Snap.Hutao.Extended.UI.Xaml.View.Window;
 using Snap.Hutao.Extended.Win32;
 using System.Data.Common;
 using System.Diagnostics;
-using System.Runtime.CompilerServices;
 
 namespace Snap.Hutao.Extended.Core.ExceptionService;
 
@@ -80,27 +80,14 @@ public sealed partial class ExceptionHandling
         Debugger.Break();
         XamlApplicationLifetime.Exiting = true;
 
+        CrashSummary.Record(exception);
         KillProcessOnDbExceptionNoThrow(exception);
-
-        // https://github.com/getsentry/sentry-dotnet/blob/main/src/Sentry/Integrations/WinUIUnhandledExceptionIntegration.cs
-        exception.SetSentryMechanism("Microsoft.UI.Xaml.UnhandledException", handled: false);
-
-        SentryId id = SentrySdk.CaptureException(exception, scope =>
-        {
-            if (ExceptionAttachment.TryGetAttachment(exception, out SentryAttachment? attachment))
-            {
-                scope.AddAttachment(attachment);
-            }
-        });
-        SentrySdk.Flush();
 
         // Handled has to be set to true, the control flow is returned after post
         e.Handled = true;
 
         // TODO: Maybe we should close current xaml window because the message pump is still alive.
         // And user can still interact with the UI without any problems.
-        CapturedException capturedException = new(id, exception);
-
         if (SynchronizationContext.Current is not { } syncContext)
         {
             ProcessFactory.KillCurrent();
@@ -108,12 +95,21 @@ public sealed partial class ExceptionHandling
         }
 
 #pragma warning disable SH007
-        syncContext.Post(static state => ExceptionWindow.Show(Unsafe.Unbox<CapturedException>(state!)), capturedException);
+        syncContext.Post(static state => ExceptionWindow.Show((Exception)state!), exception);
 #pragma warning restore SH007
     }
 
     private void Attach(Application app)
     {
+        CrashSummary.Initialize();
+        AppDomain.CurrentDomain.UnhandledException += static (_, args) =>
+        {
+            if (args.IsTerminating && args.ExceptionObject is Exception error)
+            {
+                CrashSummary.Record(error);
+            }
+        };
+
         app.UnhandledException += OnAppUnhandledException;
         ConfigureDebugSettings(app);
     }

@@ -130,6 +130,13 @@
                                     HeaderIcon="{shuxm:FontIcon Glyph=&#xE895;}"
                                     IsClickEnabled="True"/>
 
+                                <cwc:SettingsCard
+                                    Description="{shuxm:ResourceString Name=ViewPageSettingCrashSummaryDescription}"
+                                    Header="{shuxm:ResourceString Name=ViewPageSettingCrashSummaryHeader}"
+                                    HeaderIcon="{shuxm:FontIcon Glyph=&#xE9D9;}">
+                                    <wl:LiquidGlassToggleSwitch shuxcth:ControlMaterialState.IsManaged="True" IsOn="{x:Bind DataContext.IsCrashSummaryEnabled, Mode=TwoWay}"/>
+                                </cwc:SettingsCard>
+
                                 <!--  Administor  -->
                                 <cwc:SettingsExpander HeaderIcon="{shuxm:FontIcon Glyph=&#xE7EF;}" IsExpanded="True">
                                     <cwc:SettingsExpander.Header>
@@ -286,6 +293,13 @@
                                     Header="{shuxm:ResourceString Name=ViewPageSettingCheckUpdateHeader}"
                                     HeaderIcon="{shuxm:FontIcon Glyph=&#xE895;}"
                                     IsClickEnabled="True"/>
+
+                                <cwc:SettingsCard
+                                    Description="{shuxm:ResourceString Name=ViewPageSettingCrashSummaryDescription}"
+                                    Header="{shuxm:ResourceString Name=ViewPageSettingCrashSummaryHeader}"
+                                    HeaderIcon="{shuxm:FontIcon Glyph=&#xE9D9;}">
+                                    <wl:LiquidGlassToggleSwitch shuxcth:ControlMaterialState.IsManaged="True" IsOn="{x:Bind DataContext.IsCrashSummaryEnabled, Mode=TwoWay}"/>
+                                </cwc:SettingsCard>
 
                                 <!--  Administor  -->
                                 <cwc:SettingsExpander HeaderIcon="{shuxm:FontIcon Glyph=&#xE7EF;}" IsExpanded="True">

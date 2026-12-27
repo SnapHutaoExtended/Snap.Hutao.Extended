@@ -6800,4 +6800,10 @@
   <data name="ViewPageCloudStatisticsUnavailable" xml:space="preserve">
     <value>暂时无法获取该期统计，请稍后刷新。</value>
   </data>
+  <data name="ViewPageSettingCrashSummaryHeader" xml:space="preserve">
+    <value>分享崩溃摘要</value>
+  </data>
+  <data name="ViewPageSettingCrashSummaryDescription" xml:space="preserve">
+    <value>下次启动时仅向胡桃云发送应用版本、Windows 大版本和错误类别。不会发送账号、设备标识、错误原文或堆栈。关闭后清空待发摘要。</value>
+  </data>
 </root>

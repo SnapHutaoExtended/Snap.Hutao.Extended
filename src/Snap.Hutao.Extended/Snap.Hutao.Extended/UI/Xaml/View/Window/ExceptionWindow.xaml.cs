@@ -4,25 +4,19 @@
 using Microsoft.UI.Input;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
-using Snap.Hutao.Extended.Core.ExceptionService;
 using Snap.Hutao.Extended.Core.Graphics;
-using Snap.Hutao.Extended.Core.Logging;
 using Snap.Hutao.Extended.Factory.Process;
 using Snap.Hutao.Extended.Service;
-using Snap.Hutao.Extended.Service.Hutao;
 using Snap.Hutao.Extended.UI.Windowing;
-using System.Runtime.CompilerServices;
 using Windows.Foundation;
 using Windows.Graphics;
 
 namespace Snap.Hutao.Extended.UI.Xaml.View.Window;
 
-public sealed partial class ExceptionWindow : Microsoft.UI.Xaml.Window, INotifyPropertyChanged
+public sealed partial class ExceptionWindow : Microsoft.UI.Xaml.Window
 {
-    private readonly SentryId associatedEventId;
-
     [WinRT.DynamicWindowsRuntimeCast(typeof(global::Microsoft.UI.Xaml.FrameworkElement))]
-    public ExceptionWindow(SentryId associatedEventId, Exception ex)
+    public ExceptionWindow(Exception ex)
     {
         // Message pump will die if we introduce XamlWindowController
         InitializeComponent();
@@ -40,7 +34,6 @@ public sealed partial class ExceptionWindow : Microsoft.UI.Xaml.Window, INotifyP
             System.Diagnostics.Trace.WriteLine($"Unable to apply exception window theme: {themeException}");
         }
 
-        this.associatedEventId = associatedEventId;
         Exception = ex.ToString();
 
         AppWindow.Title = SH.AppExceptionTitle;
@@ -59,39 +52,18 @@ public sealed partial class ExceptionWindow : Microsoft.UI.Xaml.Window, INotifyP
         Bindings.Update();
     }
 
-    public event PropertyChangedEventHandler? PropertyChanged;
-
-    public string TraceId { get => $"trace.id: {associatedEventId}"; }
-
     public string Exception { get; }
 
-    public string? Comment { get; set => SetProperty(ref field, value); }
-
-    public static void Show(CapturedException capturedException)
+    public static void Show(Exception ex)
     {
-        Show(capturedException.Id, capturedException.Exception);
-    }
-
-    public static void Show(SentryId id, Exception ex)
-    {
-        ExceptionWindow window = new(id, ex);
+        ExceptionWindow window = new(ex);
         window.AppWindow.Show(true);
         window.AppWindow.MoveInZOrderAtTop();
     }
 
     [Command("CloseCommand")]
-    private async Task CloseWindow()
+    private void CloseWindow()
     {
-        SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateUI("Close Window", "ExceptionWindow.Command"));
-
-        Bindings.Update();
-        if (!string.IsNullOrWhiteSpace(Comment))
-        {
-            string? email = await Ioc.Default.GetRequiredService<HutaoUserOptions>().GetActualUserNameAsync().ConfigureAwait(true);
-            SentrySdk.CaptureFeedback(Comment, contactEmail: email, associatedEventId: associatedEventId);
-        }
-
-        await SentrySdk.FlushAsync().ConfigureAwait(true);
         Close();
     }
 
@@ -105,22 +77,5 @@ public sealed partial class ExceptionWindow : Microsoft.UI.Xaml.Window, INotifyP
         Point position = DraggableGrid.TransformToVisual(Content).TransformPoint(default);
         RectInt32 dragRect = RectInt32Convert.RectInt32(position, DraggableGrid.ActualSize).Scale(this.RasterizationScale);
         InputNonClientPointerSource.GetForWindowId(AppWindow.Id).SetRegionRects(NonClientRegionKind.Caption, [dragRect]);
-    }
-
-    private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-    {
-        PropertyChanged?.Invoke(this, new(propertyName));
-    }
-
-    private bool SetProperty<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
-    {
-        if (EqualityComparer<T>.Default.Equals(field, value))
-        {
-            return false;
-        }
-
-        field = value;
-        OnPropertyChanged(propertyName);
-        return true;
     }
 }

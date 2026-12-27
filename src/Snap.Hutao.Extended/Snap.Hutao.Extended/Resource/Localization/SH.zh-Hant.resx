@@ -6362,4 +6362,10 @@
   <data name="ViewPageCloudStatisticsUnavailable" xml:space="preserve">
     <value>暫時無法取得此期統計，請稍後重新整理。</value>
   </data>
+  <data name="ViewPageSettingCrashSummaryHeader" xml:space="preserve">
+    <value>分享當機摘要</value>
+  </data>
+  <data name="ViewPageSettingCrashSummaryDescription" xml:space="preserve">
+    <value>下次啟動時僅向胡桃雲傳送應用程式版本、Windows 主要版本和錯誤類別。不傳送帳號、裝置識別碼、錯誤原文或堆疊。關閉後清空待送摘要。</value>
+  </data>
 </root>

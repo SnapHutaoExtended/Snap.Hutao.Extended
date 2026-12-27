@@ -4,7 +4,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Windows.Globalization;
 using Quartz;
-using Snap.Hutao.Extended.Core.Logging;
 using Snap.Hutao.Extended.Service;
 using Snap.Hutao.Extended.Service.AI;
 using Snap.Hutao.Extended.Service.Notification;
@@ -28,8 +27,7 @@ public static class DependencyInjection
                     .SetMinimumLevel(LogLevel.Trace)
                     .AddFilter(DbLoggerCategory.Database.Command.Name, level => level >= LogLevel.Information)
                     .AddFilter(DbLoggerCategory.Query.Name, level => level >= LogLevel.Information)
-                    .AddDebug()
-                    .AddSentryTelemetry();
+                    .AddDebug();
             })
             .AddMemoryCache()
 

@@ -6361,4 +6361,10 @@ Normal başlatma Island sürüm desteğiyle sınırlı değildir; Island gelişt
   <data name="ViewPageCloudStatisticsUnavailable" xml:space="preserve">
     <value>Statistics are unavailable for this period. Please try again.</value>
   </data>
+  <data name="ViewPageSettingCrashSummaryHeader" xml:space="preserve">
+    <value>Share crash summaries</value>
+  </data>
+  <data name="ViewPageSettingCrashSummaryDescription" xml:space="preserve">
+    <value>On next launch, send only the app version, Windows major version and error category to Hutao Cloud. No accounts, device IDs, messages or stack traces. Turning this off clears the pending summary.</value>
+  </data>
 </root>

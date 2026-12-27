@@ -75,6 +75,16 @@ public sealed partial class SettingViewModel : Abstraction.ViewModel, INavigatio
 
     public partial AppOptions AppOptions { get; }
 
+    public bool IsCrashSummaryEnabled
+    {
+        get => CrashSummary.Enabled;
+        set
+        {
+            CrashSummary.Enabled = value;
+            OnPropertyChanged(nameof(IsCrashSummaryEnabled));
+        }
+    }
+
     partial void PostConstruct(IServiceProvider serviceProvider)
     {
         AppOptions.AutoRestartAsAdmin.PropertyChanged += OnStartupOptionChanged;

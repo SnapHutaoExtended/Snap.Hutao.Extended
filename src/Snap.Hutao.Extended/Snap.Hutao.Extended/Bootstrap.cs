@@ -33,9 +33,6 @@ public static partial class Bootstrap
             return;
         }
 
-        // Sentry initializes before the redirect so a second instance can report how long
-        // handing the activation to the running instance takes. ComWrappers come first because
-        // Sentry reads the WebView2 version while configuring its scope.
         ComWrappersSupport.InitializeComWrappers();
         using IDisposable telemetry = LoggerFactoryExtension.InitializeSentry();
 
