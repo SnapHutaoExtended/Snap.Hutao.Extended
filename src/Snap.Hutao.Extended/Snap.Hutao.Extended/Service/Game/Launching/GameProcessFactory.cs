@@ -45,9 +45,7 @@ public sealed class GameProcessFactory
         string gameFilePath = context.FileSystem.GameFilePath;
         string gameDirectory = context.FileSystem.GameDirectory;
 
-        return launchOptions.IsIslandEnabled.Value
-            ? ProcessFactory.CreateUsingFullTrustSuspended(commandLine, gameFilePath, gameDirectory)
-            : ProcessFactory.CreateUsingShellExecuteRunAs(commandLine, gameFilePath, gameDirectory);
+        return ProcessFactory.CreateUsingShellExecuteRunAs(commandLine, gameFilePath, gameDirectory);
     }
 
     public static IProcess CreateForEmbeddedYae(BeforeLaunchExecutionContext context)

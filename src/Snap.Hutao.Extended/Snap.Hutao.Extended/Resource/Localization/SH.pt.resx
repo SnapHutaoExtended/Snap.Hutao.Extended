@@ -1093,7 +1093,7 @@
     <value>Injeção falhou, possivelmente devido ao Windows Defender Aplicativo e controle do navegador &gt; política de controle de aplicativos inteligentes bloqueando a operação, por favor, tente desligar.</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeIslandNotEnabled" xml:space="preserve">
-    <value>Antes de usar o Yae Incorporado, você deve estar ciente dos riscos associados e ativar a funcionalidade de injeção na página "Iniciar Jogo"</value>
+    <value>Acknowledge the risks of Embedded Yae in the game launch options first.</value>
   </data>
   <data name="ServiceGameLaunchingHandlerGameProcessStartRepositorySyncFailed" xml:space="preserve">
     <value>Ocorreu um erro ao obter os componentes necessários para iniciar o jogo</value>
@@ -3099,7 +3099,7 @@ Espaço disponível: {2}</value>
     <value>Pode alternar em tempo real após o início do jogo</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>Injete o módulo de mensagem no jogo para realizar algumas funções avançadas, mas perigosas</value>
+    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>Injeção</value>
@@ -6290,5 +6290,8 @@ A inicialização normal não é limitada pelo suporte de versão do Island; a c
   </data>
   <data name="DatabaseChoiceFirst" xml:space="preserve">
     <value>Primeira página</value>
+  </data>
+  <data name="ViewPageLaunchGameEmbeddedYaeConsent" xml:space="preserve">
+    <value>I understand the risks and consent to reading data manually with Embedded Yae. This does not enable game launch injection.</value>
   </data>
 </root>

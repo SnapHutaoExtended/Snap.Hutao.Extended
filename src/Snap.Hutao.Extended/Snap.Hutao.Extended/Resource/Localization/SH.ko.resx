@@ -1093,7 +1093,7 @@
     <value>주입 실패, Windows Defender 앱 및 브라우저 제어 &gt; 스마트 앱 제어 정책으로 인해 차단되었을 수 있습니다. 해제해 보세요</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeIslandNotEnabled" xml:space="preserve">
-    <value>임베디드 Yae를 사용하기 전에 관련 위험을 이해하고 '게임 시작' 페이지에서 주입 기능을 활성화해야 합니다</value>
+    <value>Acknowledge the risks of Embedded Yae in the game launch options first.</value>
   </data>
   <data name="ServiceGameLaunchingHandlerGameProcessStartRepositorySyncFailed" xml:space="preserve">
     <value>게임 시작에 필요한 구성 요소를 가져오는 중 오류가 발생했습니다</value>
@@ -3099,7 +3099,7 @@
     <value>게임 시작 후 실시간 전환 가능</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>일부 고급이지만 위험한 기능을 구현하기 위해 메시지 모듈을 게임에 삽입합니다.</value>
+    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>삽입</value>
@@ -6290,5 +6290,8 @@
   </data>
   <data name="DatabaseChoiceFirst" xml:space="preserve">
     <value>첫 페이지</value>
+  </data>
+  <data name="ViewPageLaunchGameEmbeddedYaeConsent" xml:space="preserve">
+    <value>I understand the risks and consent to reading data manually with Embedded Yae. This does not enable game launch injection.</value>
   </data>
 </root>

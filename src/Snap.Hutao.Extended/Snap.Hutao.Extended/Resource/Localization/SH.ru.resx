@@ -1093,7 +1093,7 @@
     <value>Внедрение не удалось, возможно, из-за политики Windows Defender «Управление приложениями и браузером» &gt; «Защита на основе репутации». Попробуйте отключить её.</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeIslandNotEnabled" xml:space="preserve">
-    <value>Перед использованием Embedded Yae ознакомьтесь с рисками и включите функцию внедрения на странице «Запуск игры»</value>
+    <value>Acknowledge the risks of Embedded Yae in the game launch options first.</value>
   </data>
   <data name="ServiceGameLaunchingHandlerGameProcessStartRepositorySyncFailed" xml:space="preserve">
     <value>Ошибка при получении необходимых компонентов для запуска игры</value>
@@ -3105,7 +3105,7 @@
     <value>Можно переключать в реальном времени после запуска игры</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>Внедряет модуль сообщений в игру для реализации некоторых продвинутых, но опасных функций</value>
+    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>Внедрение</value>
@@ -6296,5 +6296,8 @@
   </data>
   <data name="DatabaseChoiceFirst" xml:space="preserve">
     <value>Первая страница</value>
+  </data>
+  <data name="ViewPageLaunchGameEmbeddedYaeConsent" xml:space="preserve">
+    <value>I understand the risks and consent to reading data manually with Embedded Yae. This does not enable game launch injection.</value>
   </data>
 </root>

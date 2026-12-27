@@ -31,7 +31,7 @@ public sealed class LaunchExecutionYaeNamedPipeHandler : AbstractLaunchExecution
         // Report unmet prerequisites before creating a game process. The
         // execution-time checks still protect against settings changing mid-launch.
         HutaoException.NotSupportedIf(!HutaoRuntime.IsProcessElevated, SH.ServiceGameLaunchingHandlerEmbeddedYaeClientNotElevated);
-        HutaoException.NotSupportedIf(!context.LaunchOptions.IsIslandEnabled.Value, SH.ServiceGameLaunchingHandlerEmbeddedYaeIslandNotEnabled);
+        HutaoException.NotSupportedIf(!context.LaunchOptions.IsEmbeddedYaeConsentGranted.Value, SH.ServiceGameLaunchingHandlerEmbeddedYaeIslandNotEnabled);
         return ValueTask.CompletedTask;
     }
 
@@ -43,7 +43,7 @@ public sealed class LaunchExecutionYaeNamedPipeHandler : AbstractLaunchExecution
             HutaoException.NotSupported(SH.ServiceGameLaunchingHandlerEmbeddedYaeClientNotElevated);
         }
 
-        if (!context.LaunchOptions.IsIslandEnabled.Value)
+        if (!context.LaunchOptions.IsEmbeddedYaeConsentGranted.Value)
         {
             context.Process.Kill();
             HutaoException.NotSupported(SH.ServiceGameLaunchingHandlerEmbeddedYaeIslandNotEnabled);

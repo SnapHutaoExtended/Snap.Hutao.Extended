@@ -1093,7 +1093,7 @@
     <value>การฉีดล้มเหลว อาจเป็นเพราะ Windows Defender แอปและการควบคุมเบราว์เซอร์ &gt; นโยบายการควบคุมแอปอัจฉริยะบล็อกการดำเนินการ โปรดลองปิด</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeIslandNotEnabled" xml:space="preserve">
-    <value>คุณควรทราบถึงความเสี่ยงที่เกี่ยวข้องและเปิดฟังก์ชันการฝังในหน้าเปิดเกมก่อนที่จะใช้ Embedded Yae</value>
+    <value>Acknowledge the risks of Embedded Yae in the game launch options first.</value>
   </data>
   <data name="ServiceGameLaunchingHandlerGameProcessStartRepositorySyncFailed" xml:space="preserve">
     <value>在获取必要的启动游戏组件时发生错误</value>
@@ -3099,7 +3099,7 @@
     <value>สลับได้แบบเรียลไทม์หลังจากเริ่มเกม</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>แทรกโมดูลข้อความลงในเกมเพื่อดำเนินการคุณสมบัติขั้นสูงแต่มีความเสี่ยง</value>
+    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>การแทรก</value>
@@ -6290,5 +6290,8 @@
   </data>
   <data name="DatabaseChoiceFirst" xml:space="preserve">
     <value>หน้าแรก</value>
+  </data>
+  <data name="ViewPageLaunchGameEmbeddedYaeConsent" xml:space="preserve">
+    <value>I understand the risks and consent to reading data manually with Embedded Yae. This does not enable game launch injection.</value>
   </data>
 </root>

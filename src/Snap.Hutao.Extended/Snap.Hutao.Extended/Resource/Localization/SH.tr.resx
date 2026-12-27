@@ -1093,7 +1093,7 @@
     <value>Enjeksiyon başarısız oldu, Windows Defender uygulama ve tarayıcı kontrolü > akıllı uygulama kontrol politikası işlemi engellemiş olabilir, kapatmayı deneyin.</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeIslandNotEnabled" xml:space="preserve">
-    <value>Embedded Yae'yi kullanmadan önce, ilgili riskleri bilmeniz ve "Oyunu Başlat" sayfasında yerleştirme işlevini açmanız gerekir</value>
+    <value>Acknowledge the risks of Embedded Yae in the game launch options first.</value>
   </data>
   <data name="ServiceGameLaunchingHandlerGameProcessStartRepositorySyncFailed" xml:space="preserve">
     <value>Gerekli başlatma oyun bileşenlerini alırken bir hata oluştu</value>
@@ -3099,7 +3099,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Oyun başladıktan sonra gerçek zamanlı geçişler yapılabilir</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>Bazı gelişmiş ama tehlikeli işlevleri gerçekleştirmek için mesaj modülünü oyuna enjekte edin</value>
+    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>Enjeksiyon</value>
@@ -6294,5 +6294,8 @@ Normal başlatma Island sürüm desteğiyle sınırlı değildir; Island gelişt
   </data>
   <data name="DatabaseChoiceFirst" xml:space="preserve">
     <value>İlk sayfa</value>
+  </data>
+  <data name="ViewPageLaunchGameEmbeddedYaeConsent" xml:space="preserve">
+    <value>I understand the risks and consent to reading data manually with Embedded Yae. This does not enable game launch injection.</value>
   </data>
 </root>

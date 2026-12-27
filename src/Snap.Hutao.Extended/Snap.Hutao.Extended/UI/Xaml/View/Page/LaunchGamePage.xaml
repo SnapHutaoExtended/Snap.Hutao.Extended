@@ -984,7 +984,7 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <!--  注入总开关与风险提示  -->
+                    <!--  常规启动禁用注入。Embedded Yae 使用独立的风险确认。  -->
                     <Border cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
                         <Grid Style="{ThemeResource AcrylicGridCardStyle}">
                             <Grid.RowDefinitions>
@@ -1014,8 +1014,8 @@
                                     Grid.Column="1"
                                     MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
                                     shuxcth:ControlMaterialState.IsManaged="True"
-                                    IsEnabled="{x:Bind shsg:LaunchOptions.IsGameRunning.Value, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"
-                                    IsOn="{x:Bind DataContext.LaunchOptions.IsIslandEnabled.Value, Mode=TwoWay}"/>
+                                    IsEnabled="False"
+                                    IsOn="False"/>
                             </Grid>
 
                             <InfoBar
@@ -1024,12 +1024,17 @@
                                 IsOpen="True"
                                 Message="{shuxm:ResourceString Name=ViewPageLaunchGameDangerousDescriptionHint}"
                                 Severity="Error"/>
-                            <InfoBar
+                            <cwc:SettingsCard
                                 Grid.Row="2"
-                                IsClosable="False"
-                                IsOpen="{x:Bind DataContext.IsIslandConnected.Value, Mode=OneWay}"
-                                Message="{shuxm:ResourceString Name=ViewPageLaunchGameIslandConnected}"
-                                Severity="Success"/>
+                                Description="{shuxm:ResourceString Name=ViewPageLaunchGameEmbeddedYaeConsent}"
+                                Header="Embedded Yae"
+                                IsActionIconVisible="False"
+                                IsClickEnabled="False">
+                                <wl:LiquidGlassToggleSwitch
+                                    shuxcth:ControlMaterialState.IsManaged="True"
+                                    IsEnabled="{x:Bind shsg:LaunchOptions.IsGameRunning.Value, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"
+                                    IsOn="{x:Bind DataContext.LaunchOptions.IsEmbeddedYaeConsentGranted.Value, Mode=TwoWay}"/>
+                            </cwc:SettingsCard>
                         </Grid>
                     </Border>
 
@@ -1043,7 +1048,7 @@
                         <ContentControl
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Stretch"
-                            IsEnabled="{x:Bind DataContext.LaunchOptions.IsIslandEnabled.Value, Mode=OneWay}">
+                            IsEnabled="False">
                             <StackPanel
                                 Margin="0,0,0,16"
                                 Spacing="16">

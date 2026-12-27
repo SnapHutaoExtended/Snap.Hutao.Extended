@@ -1093,7 +1093,7 @@
     <value>Tiêm thất bại, có thể do Windows Defender ứng dụng và kiểm soát trình duyệt &gt; chính sách kiểm soát ứng dụng thông minh đã chặn thao tác, vui lòng thử tắt.</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeIslandNotEnabled" xml:space="preserve">
-    <value>Trước khi sử dụng Embedded Yae, bạn cần biết về các rủi ro liên quan và bật chức năng nhúng trong trang Khởi động Trò chơi</value>
+    <value>Acknowledge the risks of Embedded Yae in the game launch options first.</value>
   </data>
   <data name="ServiceGameLaunchingHandlerGameProcessStartRepositorySyncFailed" xml:space="preserve">
     <value>Đã xảy ra lỗi khi tải các thành phần cần thiết để khởi động trò chơi</value>
@@ -3099,7 +3099,7 @@ Dung lượng còn trống: {2}</value>
     <value>Có thể chuyển đổi theo thời gian thực sau khi trò chơi khởi động</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>Tiêm mô-đun tin nhắn vào trò chơi để thực hiện một số tính năng nâng cao nhưng nguy hiểm</value>
+    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>Tiêm</value>
@@ -6294,5 +6294,8 @@ Khởi động thông thường không bị giới hạn bởi khả năng hỗ 
   </data>
   <data name="DatabaseChoiceFirst" xml:space="preserve">
     <value>Trang đầu</value>
+  </data>
+  <data name="ViewPageLaunchGameEmbeddedYaeConsent" xml:space="preserve">
+    <value>I understand the risks and consent to reading data manually with Embedded Yae. This does not enable game launch injection.</value>
   </data>
 </root>

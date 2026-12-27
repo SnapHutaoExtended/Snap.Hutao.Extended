@@ -65,6 +65,9 @@
 
   <ItemGroup>
     <Compile Remove="App.PluginXaml.MetadataProvider.cs" />
+    <Compile Remove="Service\Game\Island\GameIslandInterop.cs" />
+    <Compile Remove="Service\Game\Launching\Handler\LaunchExecutionGameIslandHandler.cs" />
+    <Compile Remove="Service\Game\Launching\Handler\LaunchExecutionContentDeliveryHandler.cs" />
     <UpToDateCheckInput Include="App.PluginXaml.MetadataProvider.cs" />
   </ItemGroup>
 

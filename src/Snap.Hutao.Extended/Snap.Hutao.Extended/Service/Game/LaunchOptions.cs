@@ -95,7 +95,7 @@ public sealed partial class LaunchOptions : DbStoreOptions, IRestrictedGamePathA
     public IObservableProperty<string> BetterGenshinImpactPath { get => field ??= CreateProperty(SettingKeys.LaunchBetterGenshinImpactPath, string.Empty); }
 
     [field: MaybeNull]
-    public IObservableProperty<bool> IsIslandEnabled { get => field ??= CreateProperty(SettingKeys.LaunchIsIslandEnabled, false); }
+    public IObservableProperty<bool> IsEmbeddedYaeConsentGranted { get => field ??= CreateProperty(SettingKeys.EmbeddedYaeConsentGranted, false); }
 
     [field: MaybeNull]
     public IObservableProperty<bool> IsSetFieldOfViewEnabled { get => field ??= CreateProperty(SettingKeys.LaunchIsSetFieldOfViewEnabled, true); }

@@ -1114,7 +1114,7 @@
     <value>注入失败，可能是由于 Windows Defender 应用和浏览器控制 &gt; 智能应用控制策略阻止了操作，请尝试关闭。</value>
   </data>
   <data name="ServiceGameLaunchingHandlerEmbeddedYaeIslandNotEnabled" xml:space="preserve">
-    <value>使用 Embedded Yae 前，需要您了解相关风险并在「启动游戏」页面开启注入功能</value>
+    <value>请先在「启动游戏」的「注入选项」中确认 Embedded Yae 的使用风险。</value>
   </data>
   <data name="ServiceGameLaunchingHandlerGameProcessStartRepositorySyncFailed" xml:space="preserve">
     <value>在获取必要的启动游戏组件时发生错误</value>
@@ -3352,7 +3352,7 @@
     <value>游戏启动后可以实时切换</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>将消息模块注入游戏，以便实现一些高级但危险的功能</value>
+    <value>本版本已停用游戏启动注入，无法开启。</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>注入</value>
@@ -6733,5 +6733,8 @@
   </data>
   <data name="DatabaseChoiceFirst" xml:space="preserve">
     <value>返回第一页</value>
+  </data>
+  <data name="ViewPageLaunchGameEmbeddedYaeConsent" xml:space="preserve">
+    <value>我了解相关风险，同意手动使用 Embedded Yae 读取数据。此项不会开启游戏启动注入。</value>
   </data>
 </root>
