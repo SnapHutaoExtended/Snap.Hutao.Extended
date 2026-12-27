@@ -13,5 +13,5 @@ public interface IAvatarStrategyRepository : IRepository<AvatarStrategy>
 
     void AddStrategy(AvatarStrategy strategy);
 
-    void RemoveStrategy(AvatarStrategy strategy);
+    void UpdateStrategy(AvatarStrategy strategy);
 }

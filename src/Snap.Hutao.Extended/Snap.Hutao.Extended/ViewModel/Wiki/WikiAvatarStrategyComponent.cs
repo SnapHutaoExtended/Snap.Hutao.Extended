@@ -49,7 +49,7 @@ public sealed partial class WikiAvatarStrategyComponent
 
         AvatarStrategy? strategy = await avatarStrategyService.GetStrategyByAvatarId(avatar.Id).ConfigureAwait(false);
 
-        if (strategy is null)
+        if (strategy is not { ChineseStrategyId: > 0 })
         {
             messenger.Send(InfoBarMessage.Warning(SH.ViewModelWikiAvatarStrategyNotFound));
             return;
@@ -77,19 +77,9 @@ public sealed partial class WikiAvatarStrategyComponent
 
         AvatarStrategy? strategy = await avatarStrategyService.GetStrategyByAvatarId(avatar.Id).ConfigureAwait(false);
 
-        if (strategy is null)
-        {
-            messenger.Send(InfoBarMessage.Warning(SH.ViewModelWikiAvatarStrategyNotFound));
-            return;
-        }
-
-        Uri targetUri = strategy.OverseaStrategyUrl;
-        if (string.IsNullOrEmpty(targetUri.OriginalString))
-        {
-            messenger.Send(InfoBarMessage.Warning(SH.ViewModelWikiAvatarStrategyNotFound));
-            return;
-        }
-
+        Uri targetUri = strategy is { OverseaStrategyId: > 0 }
+            ? strategy.OverseaStrategyUrl
+            : new Uri($"https://www.hoyolab.com/search?keyword={Uri.EscapeDataString(avatar.Name + " guide")}");
         await Launcher.LaunchUriAsync(targetUri);
     }
 }

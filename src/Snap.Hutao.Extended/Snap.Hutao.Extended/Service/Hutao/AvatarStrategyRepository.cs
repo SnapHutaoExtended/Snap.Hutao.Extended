@@ -27,8 +27,8 @@ public sealed partial class AvatarStrategyRepository : IAvatarStrategyRepository
         this.Add(strategy);
     }
 
-    public void RemoveStrategy(AvatarStrategy strategy)
+    public void UpdateStrategy(AvatarStrategy strategy)
     {
-        this.Delete(strategy);
+        this.Update(strategy);
     }
 }
