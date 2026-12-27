@@ -14,7 +14,7 @@
   <Identity
     Name="Snap.Hutao.Extended.Dev"
     Publisher="CN=SnapHutaoExtended, OU=SnapHutaoExtended Windows, O=Dakang233"
-    Version="2.1.9.0" />
+    Version="2.1.10.0" />
 
   <Properties>
     <DisplayName>ms-resource:AppDevDisplayName</DisplayName>
