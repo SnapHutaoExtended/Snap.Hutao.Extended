@@ -31,6 +31,7 @@
     <Compile Include="../Snap.Hutao.Extended/Web/Hoyolab/Takumi/GameRecord/WorldExploration.cs" Link="Production/Http/WorldExploration.cs" />
     <Compile Include="../Snap.Hutao.Extended/Web/Hoyolab/Takumi/GameRecord/WorldExplorationType.cs" Link="Production/Http/WorldExplorationType.cs" />
     <Compile Include="../Snap.Hutao.Extended/Web/Hoyolab/Takumi/GameRecord/Offering.cs" Link="Production/Http/Offering.cs" />
+    <Compile Include="../Snap.Hutao.Extended/Service/BackgroundImage/WebpWallpaper.cs" Link="Production/WebpWallpaper.cs" />
     <Compile Include="../Snap.Hutao.Extended/Core/Logging/CrashSummaryQueue.cs" Link="Production/CrashSummaryQueue.cs" />
     <Compile Include="../Snap.Hutao.Extended/Core/Caching/ImageResourceBundle.cs" Link="Production/ImageResourceBundle.cs" />
     <Compile Include="../Snap.Hutao.Extended/Service/Game/GameLifeCycle.cs" Link="Production/Game/GameLifeCycle.cs" />
@@ -185,6 +186,8 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="MSTest.TestAdapter" />
     <PackageReference Include="MSTest.TestFramework" />
+    <PackageReference Include="PhotoSauce.MagicScaler" />
+    <PackageReference Include="PhotoSauce.NativeCodecs.Libwebp" />
     <PackageReference Include="Quartz" />
     <PackageReference Include="coverlet.collector">
       <PrivateAssets>all</PrivateAssets>

@@ -120,7 +120,7 @@ public sealed partial class ServiceRecipientBackgroundImagePresenterBehavior : B
 
                     await taskContext.SwitchToMainThreadAsync();
                     token.ThrowIfCancellationRequested();
-                    backgroundImagePresenter.Source = backgroundImage is null ? null : new BitmapImage(backgroundImage.Path.ToUri());
+                    backgroundImagePresenter.Source = backgroundImage is null ? null : backgroundImage.DecodedBitmap ?? new BitmapImage(backgroundImage.Path.ToUri());
 
                     double targetOpacity = backgroundImage is null
                         ? 0

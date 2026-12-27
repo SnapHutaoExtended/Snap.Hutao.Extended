@@ -2,6 +2,7 @@
 // Licensed under the MIT license.
 
 using JetBrains.Annotations;
+using Microsoft.UI.Xaml.Media.Imaging;
 using Snap.Hutao.Extended.Core;
 using Snap.Hutao.Extended.Core.Caching;
 using Snap.Hutao.Extended.Core.Graphics.Imaging;
@@ -14,6 +15,7 @@ using System.Collections.Frozen;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.Graphics.Imaging;
 
 namespace Snap.Hutao.Extended.Service.BackgroundImage;
@@ -76,6 +78,15 @@ public sealed partial class BackgroundImageService : IBackgroundImageService
 
         using (fileStream)
         {
+            if (appOptions.BackgroundImageType.Value is BackgroundImageType.HutaoBing or BackgroundImageType.HutaoDaily or BackgroundImageType.HutaoOfficialLauncher)
+            {
+                await taskContext.SwitchToBackgroundAsync();
+                if (WebpWallpaper.HasHeader(fileStream))
+                {
+                    return await LoadWebpWallpaperAsync(fileStream, path, token).ConfigureAwait(false);
+                }
+            }
+
             Rgba32 accentColor;
             try
             {
@@ -117,6 +128,42 @@ public sealed partial class BackgroundImageService : IBackgroundImageService
             };
 
             return new(true, background);
+        }
+    }
+
+    private async ValueTask<ValueResult<bool, BackgroundImage?>> LoadWebpWallpaperAsync(Stream input, string path, CancellationToken token)
+    {
+        try
+        {
+            WebpWallpaper decoded = WebpWallpaper.Decode(input, token);
+            Rgba32 accent = new(decoded.Red, decoded.Green, decoded.Blue, decoded.Alpha);
+            await taskContext.SwitchToMainThreadAsync();
+            token.ThrowIfCancellationRequested();
+
+            WriteableBitmap bitmap = new(decoded.Width, decoded.Height);
+            using (Stream pixels = bitmap.PixelBuffer.AsStream())
+            {
+                pixels.Write(decoded.PremultipliedBgra);
+            }
+
+            bitmap.Invalidate();
+            return new(true, new BackgroundImage
+            {
+                Path = path,
+                DecodedBitmap = bitmap,
+                AccentColor = accent,
+                Luminance = accent.Luminance,
+            });
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException and not OutOfMemoryException)
+        {
+            logger.LogWarning(ex, "Failed to decode a WebP wallpaper");
+            if (Interlocked.Exchange(ref decodeFailureHintShown, 1) == 0)
+            {
+                messenger.Send(InfoBarMessage.Warning(SH.ServiceBackgroundImageDecodeFailed));
+            }
+
+            return new(false, default!);
         }
     }
 

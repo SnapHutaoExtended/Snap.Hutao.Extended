@@ -322,6 +322,7 @@
     <Content Include="Resource\TeachingTip\LaunchGameIslandRedirectCatherine.gif" />
     <Content Include="Resource\TeachingTip\LaunchGameIslandRedirectCombineEntry.gif" />
     <Content Include="Resource\ThirdParty\Apple.png" />
+    <Content Include="Resource\ThirdParty\PhotoSauce-NOTICES.txt" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="Resource\ThirdParty\Facebook.png" />
     <Content Include="Resource\ThirdParty\Google.png" />
     <Content Include="Resource\ThirdParty\Twitter.png" />
@@ -385,6 +386,8 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="PhotoSauce.MagicScaler" />
+    <PackageReference Include="PhotoSauce.NativeCodecs.Libwebp" />
     <PackageReference Include="QRCoder" />
     <PackageReference Include="Quartz" />
     <PackageReference Include="Quartz.Extensions.DependencyInjection" />
