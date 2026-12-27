@@ -373,7 +373,7 @@
                     </Grid>
                 </Border>
             </PivotItem>
-            <PivotItem Header="{shuxm:ResourceString Name=ViewSpiralAbyssHutaoStatistics}">
+            <PivotItem Header="{shuxm:ResourceString Name=ViewPageCloudStatisticsTitle}">
                 <Grid Margin="16" RowSpacing="12">
                     <mxi:Interaction.Behaviors>
                         <shuxb:InvokeCommandOnLoadedBehavior Command="{x:Bind DataContext.LoadCloudStatisticsCommand, Mode=OneWay}"/>

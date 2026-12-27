@@ -6307,6 +6307,9 @@
   <data name="ViewPageGachaLogGlobalRefresh" xml:space="preserve">
     <value>Refresh statistics</value>
   </data>
+  <data name="ViewPageCloudStatisticsTitle" xml:space="preserve">
+    <value>胡桃クラウド統計</value>
+  </data>
   <data name="ViewPageCloudStatisticsCurrent" xml:space="preserve">
     <value>Current period</value>
   </data>

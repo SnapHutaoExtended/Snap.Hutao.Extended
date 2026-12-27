@@ -6303,6 +6303,9 @@ Le lancement normal n'est pas limité par la prise en charge des versions d'Isla
   <data name="ViewPageGachaLogGlobalRefresh" xml:space="preserve">
     <value>Refresh statistics</value>
   </data>
+  <data name="ViewPageCloudStatisticsTitle" xml:space="preserve">
+    <value>Statistiques Hutao Cloud</value>
+  </data>
   <data name="ViewPageCloudStatisticsCurrent" xml:space="preserve">
     <value>Current period</value>
   </data>

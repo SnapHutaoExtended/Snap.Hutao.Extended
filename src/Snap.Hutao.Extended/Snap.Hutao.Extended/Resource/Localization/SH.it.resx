@@ -6303,6 +6303,9 @@ L'avvio normale non è soggetto ai limiti di supporto della versione di Island; 
   <data name="ViewPageGachaLogGlobalRefresh" xml:space="preserve">
     <value>Refresh statistics</value>
   </data>
+  <data name="ViewPageCloudStatisticsTitle" xml:space="preserve">
+    <value>Statistiche Hutao Cloud</value>
+  </data>
   <data name="ViewPageCloudStatisticsCurrent" xml:space="preserve">
     <value>Current period</value>
   </data>

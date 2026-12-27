@@ -6307,6 +6307,9 @@ Khởi động thông thường không bị giới hạn bởi khả năng hỗ 
   <data name="ViewPageGachaLogGlobalRefresh" xml:space="preserve">
     <value>Refresh statistics</value>
   </data>
+  <data name="ViewPageCloudStatisticsTitle" xml:space="preserve">
+    <value>Thống kê Hutao Cloud</value>
+  </data>
   <data name="ViewPageCloudStatisticsCurrent" xml:space="preserve">
     <value>Current period</value>
   </data>

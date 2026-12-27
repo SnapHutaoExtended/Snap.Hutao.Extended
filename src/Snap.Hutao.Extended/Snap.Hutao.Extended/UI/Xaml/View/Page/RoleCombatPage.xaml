@@ -608,7 +608,7 @@
 
             </PivotItem>
 
-            <PivotItem Header="{shuxm:ResourceString Name=ViewSpiralAbyssHutaoStatistics}">
+            <PivotItem Header="{shuxm:ResourceString Name=ViewPageCloudStatisticsTitle}">
                 <Grid DataContext="{x:Bind DataContext.HutaoRoleCombatDatabaseViewModel, Mode=OneWay}">
                     <mxi:Interaction.Behaviors>
                         <shuxb:InvokeCommandOnLoadedBehavior Command="{x:Bind DataContext.HutaoRoleCombatDatabaseViewModel.LoadCommand, Mode=OneWay}"/>
