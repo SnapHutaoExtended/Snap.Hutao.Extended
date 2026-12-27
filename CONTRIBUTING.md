@@ -39,7 +39,7 @@ When starting a new issue, please use the issue templates:
 
 ## Document Modification
 
-Snap.Hutao.Extended Document site is stored in repository [SnapHutaoExtended/Snap.Hutao.Extended.Docs](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Docs), you can process the following steps to test the site in your local device:
+The [Snap Hutao Extended documentation](https://docs.hutao.dakang233.com/en/) is published separately. Contributors with a source checkout can preview it locally as follows.
 
 1. Download and install [NodeJS 24](https://nodejs.org/en/download/)
 2. Clone the repository
@@ -48,9 +48,9 @@ Snap.Hutao.Extended Document site is stored in repository [SnapHutaoExtended/Sna
 
 ### Localization
 
-Snap.Hutao.Extended.Docs project structure is designed as multiple languages site. Each language has its independent folder under `docs` directory.
+Each language has its own folder under `docs`.
 
-**If you wish to add another language document, you can [start an issue in document repository](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Docs/issues/new/choose) to ask developer to setup an environment for you, or you can process the following steps by yourself:**
+To add a language, [contact the maintainers](https://docs.hutao.dakang233.com/en/statements/bug-report) or follow the steps below.
 
 1. make a copy of `zh` folder, rename the new folder as the new language's code
 2. Start your translation work in the new language folder

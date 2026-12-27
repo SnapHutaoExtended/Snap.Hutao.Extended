@@ -14,7 +14,7 @@ namespace Snap.Hutao.Extended.Test.BaseClassLibrary;
 [TestClass]
 public sealed class DevelopmentAssetHandlerTest
 {
-    private const string Origin = "http://192.168.1.10:15118";
+    private const string Origin = "http://10.0.0.1:8080";
     private const string Canonical = "https://static-hutao.dakang233.com";
 
     [TestMethod]
@@ -22,8 +22,8 @@ public sealed class DevelopmentAssetHandlerTest
     {
         using HttpClient client = Client(Origin, message =>
         {
-            Assert.AreEqual("192.168.1.10", message.RequestUri!.Host);
-            Assert.AreEqual(15118, message.RequestUri.Port);
+            Assert.AreEqual("10.0.0.1", message.RequestUri!.Host);
+            Assert.AreEqual(8080, message.RequestUri.Port);
             Assert.AreEqual(string.Empty, message.RequestUri.Query);
             Assert.AreEqual("bytes=7-", message.Headers.Range?.ToString());
             Assert.AreEqual("\"stable\"", message.Headers.IfRange?.ToString());
@@ -78,7 +78,7 @@ public sealed class DevelopmentAssetHandlerTest
     [TestMethod]
     public async Task NoPublicFallbackOrRedirect()
     {
-        using HttpClient client = Client("http://127.0.0.1:15118/", message =>
+        using HttpClient client = Client("http://127.0.0.1:8080/", message =>
             new HttpResponseMessage(message.Method == HttpMethod.Head ? HttpStatusCode.NotFound : HttpStatusCode.Redirect));
         using HttpRequestMessage head = new(HttpMethod.Head, Canonical + "/static/size");
         using HttpResponseMessage response = await client.SendAsync(head);

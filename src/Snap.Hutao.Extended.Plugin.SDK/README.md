@@ -13,8 +13,6 @@ The SDK exposes the Snap Hutao Extended plugin contract through Windows Runtime 
 - [Migration from SDK 1.0](https://docs.hutao.dakang233.com/en/development/PluginSDK2-Migration)
 - [Testing](https://docs.hutao.dakang233.com/en/development/PluginSDK2-Testing)
 
-Documentation sources: [Snap.Hutao.Extended.Docs](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Docs/tree/main/docs/en/development).
-
 ## Build
 
 Run `build/Build-Sdk.ps1` from a Windows development environment. The distribution includes NuGet packages, native SDK files, project templates, and PluginPack. See the developer guide for prerequisites and usage.
