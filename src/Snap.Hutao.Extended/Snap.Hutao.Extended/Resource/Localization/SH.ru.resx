@@ -6300,4 +6300,13 @@
   <data name="ViewPageLaunchGameEmbeddedYaeConsent" xml:space="preserve">
     <value>I understand the risks and consent to reading data manually with Embedded Yae. This does not enable game launch injection.</value>
   </data>
+  <data name="ViewPageGachaLogGlobalLoadFailed" xml:space="preserve">
+    <value>Global wish statistics could not be loaded.</value>
+  </data>
+  <data name="ViewPageGachaLogGlobalNoSamples" xml:space="preserve">
+    <value>No wish samples are available for the current banners.</value>
+  </data>
+  <data name="ViewPageGachaLogGlobalRefresh" xml:space="preserve">
+    <value>Refresh statistics</value>
+  </data>
 </root>

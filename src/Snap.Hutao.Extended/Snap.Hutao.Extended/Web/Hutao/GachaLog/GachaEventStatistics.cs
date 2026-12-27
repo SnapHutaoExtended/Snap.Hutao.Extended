@@ -11,20 +11,20 @@ public sealed class GachaEventStatistics
     /// <summary>
     /// 角色活动1
     /// </summary>
-    public List<ItemCount> AvatarEvent { get; set; } = default!;
+    public List<ItemCount> AvatarEvent { get; set; } = [];
 
     /// <summary>
     /// 角色活动2
     /// </summary>
-    public List<ItemCount> AvatarEvent2 { get; set; } = default!;
+    public List<ItemCount> AvatarEvent2 { get; set; } = [];
 
     /// <summary>
     /// 武器活动
     /// </summary>
-    public List<ItemCount> WeaponEvent { get; set; } = default!;
+    public List<ItemCount> WeaponEvent { get; set; } = [];
 
     /// <summary>
     /// 集录祈愿
     /// </summary>
-    public List<ItemCount> Chronicled { get; set; } = default!;
+    public List<ItemCount> Chronicled { get; set; } = [];
 }

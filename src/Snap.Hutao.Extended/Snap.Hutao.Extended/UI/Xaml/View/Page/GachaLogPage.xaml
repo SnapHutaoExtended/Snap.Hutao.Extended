@@ -694,21 +694,32 @@
             </PivotItem>
             <PivotItem x:Name="PivotStatistics" Header="{shuxm:ResourceString Name=ViewPageGachaLogPivotStatistics}">
                 <Grid>
+                    <mxi:Interaction.Behaviors>
+                        <shuxb:InvokeCommandOnLoadedBehavior Command="{x:Bind DataContext.HutaoCloudStatisticsViewModel.LoadCommand, Mode=OneWay}"/>
+                    </mxi:Interaction.Behaviors>
                     <shuxc:Loading
                         Margin="16"
                         CornerRadius="{ThemeResource ControlCornerRadius}"
                         IsLoading="{x:Bind DataContext.HutaoCloudStatisticsViewModel.IsInitialized, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"
                         Style="{ThemeResource DefaultLoadingViewStyle}"/>
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="12"
+                        Visibility="{x:Bind DataContext.HutaoCloudStatisticsViewModel.StatusMessage, Converter={StaticResource EmptyObjectToVisibilityConverter}, FallbackValue=Collapsed, Mode=OneWay}">
+                        <TextBlock Text="{x:Bind DataContext.HutaoCloudStatisticsViewModel.StatusMessage, Mode=OneWay}" TextWrapping="Wrap"/>
+                        <Button
+                            HorizontalAlignment="Center"
+                            Command="{x:Bind DataContext.HutaoCloudStatisticsViewModel.LoadCommand, Mode=OneWay}"
+                            Content="{shuxm:ResourceString Name=ViewPageGachaLogGlobalRefresh}"/>
+                    </StackPanel>
                     <shuxcp:EqualPanel
                         Margin="16"
                         Spacing="16"
-                        Visibility="{x:Bind DataContext.HutaoCloudStatisticsViewModel.IsInitialized, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
-                        <mxi:Interaction.Behaviors>
-                            <shuxb:InvokeCommandOnLoadedBehavior Command="{x:Bind DataContext.HutaoCloudStatisticsViewModel.LoadCommand, Mode=OneWay}"/>
-                        </mxi:Interaction.Behaviors>
-                        <shuxvs:HutaoStatisticsCard DataContext="{x:Bind DataContext.HutaoCloudStatisticsViewModel.Statistics.AvatarEvent, Mode=OneWay}"/>
-                        <shuxvs:HutaoStatisticsCard DataContext="{x:Bind DataContext.HutaoCloudStatisticsViewModel.Statistics.AvatarEvent2, Mode=OneWay}"/>
-                        <shuxvs:HutaoStatisticsCard DataContext="{x:Bind DataContext.HutaoCloudStatisticsViewModel.Statistics.WeaponEvent, Mode=OneWay}"/>
+                        Visibility="{x:Bind DataContext.HutaoCloudStatisticsViewModel.Statistics.HasSamples, Converter={StaticResource BoolToVisibilityConverter}, FallbackValue=Collapsed, Mode=OneWay}">
+                        <shuxvs:HutaoStatisticsCard DataContext="{x:Bind DataContext.HutaoCloudStatisticsViewModel.Statistics.AvatarEvent, Mode=OneWay}" Visibility="{x:Bind DataContext.HutaoCloudStatisticsViewModel.Statistics.AvatarEvent, Converter={StaticResource EmptyObjectToVisibilityConverter}, FallbackValue=Collapsed, Mode=OneWay}"/>
+                        <shuxvs:HutaoStatisticsCard DataContext="{x:Bind DataContext.HutaoCloudStatisticsViewModel.Statistics.AvatarEvent2, Mode=OneWay}" Visibility="{x:Bind DataContext.HutaoCloudStatisticsViewModel.Statistics.AvatarEvent2, Converter={StaticResource EmptyObjectToVisibilityConverter}, FallbackValue=Collapsed, Mode=OneWay}"/>
+                        <shuxvs:HutaoStatisticsCard DataContext="{x:Bind DataContext.HutaoCloudStatisticsViewModel.Statistics.WeaponEvent, Mode=OneWay}" Visibility="{x:Bind DataContext.HutaoCloudStatisticsViewModel.Statistics.WeaponEvent, Converter={StaticResource EmptyObjectToVisibilityConverter}, FallbackValue=Collapsed, Mode=OneWay}"/>
                         <shuxvs:HutaoStatisticsCard DataContext="{x:Bind DataContext.HutaoCloudStatisticsViewModel.Statistics.Chronicled, Mode=OneWay}" Visibility="{x:Bind DataContext.HutaoCloudStatisticsViewModel.Statistics.Chronicled, Converter={StaticResource EmptyObjectToVisibilityConverter}, FallbackValue=Collapsed, Mode=OneWay}"/>
                     </shuxcp:EqualPanel>
                 </Grid>

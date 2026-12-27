@@ -19,24 +19,40 @@ public sealed partial class HutaoCloudStatisticsViewModel : Abstraction.ViewMode
     [ObservableProperty]
     public partial HutaoStatistics? Statistics { get; set; }
 
+    [ObservableProperty]
+    public partial string? StatusMessage { get; set; }
+
     protected override async Task LoadAsync()
     {
+        await taskContext.SwitchToMainThreadAsync();
+        IsInitialized = false;
+        StatusMessage = null;
         await taskContext.SwitchToBackgroundAsync();
         try
         {
             (bool isOk, HutaoStatistics statistics) = await hutaoCloudService.GetCurrentEventStatisticsAsync().ConfigureAwait(false);
 
-            if (isOk)
+            await taskContext.SwitchToMainThreadAsync();
+            Statistics = isOk ? statistics : null;
+            StatusMessage = Statistics switch
             {
-                await taskContext.SwitchToMainThreadAsync();
-                Statistics = statistics;
-                IsInitialized = true;
-            }
+                null => SH.ViewPageGachaLogGlobalLoadFailed,
+                { HasSamples: false } => SH.ViewPageGachaLogGlobalNoSamples,
+                _ => null,
+            };
+            IsInitialized = true;
         }
         catch (ObjectDisposedException)
         {
             // Ignore
             // Parent view model has been disposed
+        }
+        catch (Exception ex) when (ex is System.Net.Http.HttpRequestException or OperationCanceledException or System.Text.Json.JsonException)
+        {
+            await taskContext.SwitchToMainThreadAsync();
+            Statistics = null;
+            StatusMessage = SH.ViewPageGachaLogGlobalLoadFailed;
+            IsInitialized = true;
         }
     }
 }

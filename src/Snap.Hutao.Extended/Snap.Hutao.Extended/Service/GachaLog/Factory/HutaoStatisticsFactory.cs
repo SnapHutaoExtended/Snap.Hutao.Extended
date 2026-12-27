@@ -5,7 +5,7 @@ using Snap.Hutao.Extended.Core.ExceptionService;
 using Snap.Hutao.Extended.Model.Intrinsic;
 using Snap.Hutao.Extended.Model.Metadata;
 using Snap.Hutao.Extended.Model.Metadata.Abstraction;
-using Snap.Hutao.Extended.Service.Metadata.ContextAbstraction;
+using Snap.Hutao.Extended.Model.Primitive;
 using Snap.Hutao.Extended.ViewModel.GachaLog;
 using Snap.Hutao.Extended.Web.Hoyolab.Hk4e.Event.GachaInfo;
 using Snap.Hutao.Extended.Web.Hutao.GachaLog;
@@ -16,9 +16,9 @@ namespace Snap.Hutao.Extended.Service.GachaLog.Factory;
 public sealed class HutaoStatisticsFactory
 {
     private readonly HutaoStatisticsFactoryMetadataContext context;
-    private readonly GachaEvent avatarEvent;
-    private readonly GachaEvent avatarEvent2;
-    private readonly GachaEvent weaponEvent;
+    private readonly GachaEvent? avatarEvent;
+    private readonly GachaEvent? avatarEvent2;
+    private readonly GachaEvent? weaponEvent;
     private readonly GachaEvent? chronicledEvent;
 
     public HutaoStatisticsFactory(HutaoStatisticsFactoryMetadataContext context)
@@ -30,20 +30,20 @@ public sealed class HutaoStatisticsFactory
 
         DateTimeOffset now = DateTimeOffset.UtcNow;
 
-        // When in new version, due to lack of newer metadata, these can crash
-        avatarEvent = events.Last(g => g.From < now && g.To > now && g.Type is GachaType.ActivityAvatar);
-        avatarEvent2 = events.Last(g => g.From < now && g.To > now && g.Type is GachaType.SpecialActivityAvatar);
-        weaponEvent = events.Last(g => g.From < now && g.To > now && g.Type is GachaType.ActivityWeapon);
-        chronicledEvent = events.LastOrDefault(g => g.From < now && g.To > now && g.Type is GachaType.ActivityCity);
+        // During banner transitions, individual pools can be absent.
+        avatarEvent = events.LastOrDefault(g => g.From <= now && g.To >= now && g.Type is GachaType.ActivityAvatar);
+        avatarEvent2 = events.LastOrDefault(g => g.From <= now && g.To >= now && g.Type is GachaType.SpecialActivityAvatar);
+        weaponEvent = events.LastOrDefault(g => g.From <= now && g.To >= now && g.Type is GachaType.ActivityWeapon);
+        chronicledEvent = events.LastOrDefault(g => g.From <= now && g.To >= now && g.Type is GachaType.ActivityCity);
     }
 
     public HutaoStatistics Create(GachaEventStatistics raw)
     {
         return new()
         {
-            AvatarEvent = CreateWishSummary(avatarEvent, raw.AvatarEvent),
-            AvatarEvent2 = CreateWishSummary(avatarEvent2, raw.AvatarEvent2),
-            WeaponEvent = CreateWishSummary(weaponEvent, raw.WeaponEvent),
+            AvatarEvent = avatarEvent is null ? null : CreateWishSummary(avatarEvent, raw.AvatarEvent),
+            AvatarEvent2 = avatarEvent2 is null ? null : CreateWishSummary(avatarEvent2, raw.AvatarEvent2),
+            WeaponEvent = weaponEvent is null ? null : CreateWishSummary(weaponEvent, raw.WeaponEvent),
             Chronicled = chronicledEvent is null ? null : CreateWishSummary(chronicledEvent, raw.Chronicled),
         };
     }
@@ -57,13 +57,18 @@ public sealed class HutaoStatisticsFactory
 
         foreach (ItemCount item in items)
         {
-            IStatisticsItemConvertible source = item.Item.StringLength switch
+            IStatisticsItemConvertible? source = item.Item.StringLength switch
             {
-                8U => context.GetAvatar(item.Item),
-                5U => context.GetWeapon(item.Item),
-                _ => throw HutaoException.GachaStatisticsInvalidItemId(item.Item),
+                8U => context.IdAvatarMap.GetValueOrDefault((AvatarId)item.Item),
+                5U => context.IdWeaponMap.GetValueOrDefault((WeaponId)item.Item),
+                _ => null,
             };
-            StatisticsItem statisticsItem = source.ToStatisticsItem(unchecked((int)item.Count));
+            if (source is null || item.Count is 0 or > int.MaxValue)
+            {
+                continue;
+            }
+
+            StatisticsItem statisticsItem = source.ToStatisticsItem((int)item.Count);
 
             // Put UP items to a separate list
             if (gachaEvent.UpOrangeList.Contains(item.Item) || gachaEvent.UpPurpleList.Contains(item.Item))

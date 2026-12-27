@@ -6737,4 +6737,13 @@
   <data name="ViewPageLaunchGameEmbeddedYaeConsent" xml:space="preserve">
     <value>我了解相关风险，同意手动使用 Embedded Yae 读取数据。此项不会开启游戏启动注入。</value>
   </data>
+  <data name="ViewPageGachaLogGlobalLoadFailed" xml:space="preserve">
+    <value>暂时无法加载全球祈愿统计。</value>
+  </data>
+  <data name="ViewPageGachaLogGlobalNoSamples" xml:space="preserve">
+    <value>本期暂无可展示的祈愿样本。</value>
+  </data>
+  <data name="ViewPageGachaLogGlobalRefresh" xml:space="preserve">
+    <value>刷新统计</value>
+  </data>
 </root>
