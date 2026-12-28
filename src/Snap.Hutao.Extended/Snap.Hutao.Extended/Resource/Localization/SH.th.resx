@@ -3099,7 +3099,7 @@
     <value>สลับได้แบบเรียลไทม์หลังจากเริ่มเกม</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
+    <value>แทรกโมดูลข้อความลงในเกมเพื่อดำเนินการคุณสมบัติขั้นสูงแต่มีความเสี่ยง</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>การแทรก</value>

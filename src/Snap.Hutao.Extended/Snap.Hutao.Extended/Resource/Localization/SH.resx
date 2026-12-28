@@ -3352,7 +3352,7 @@
     <value>游戏启动后可以实时切换</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>本版本已停用游戏启动注入，无法开启。</value>
+    <value>将消息模块注入游戏，以便实现一些高级但危险的功能</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>注入</value>

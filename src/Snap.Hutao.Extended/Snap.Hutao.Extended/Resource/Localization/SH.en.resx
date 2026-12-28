@@ -3156,7 +3156,7 @@ Space Available: {2}</value>
     <value>Real-time switches after game starts</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
+    <value>Inject the message module into the game in order to perform some advanced but dangerous features</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>Injection</value>

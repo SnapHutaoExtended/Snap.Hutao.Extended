@@ -984,7 +984,7 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <!--  常规启动禁用注入。Embedded Yae 使用独立的风险确认。  -->
+                    <!--  注入总开关与风险提示。Embedded Yae 使用独立的风险确认。  -->
                     <Border cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
                         <Grid Style="{ThemeResource AcrylicGridCardStyle}">
                             <Grid.RowDefinitions>

@@ -41,14 +41,14 @@ public static class InjectionPluginSignatureVerifier
 
             return true;
         }
-        catch (Exception ex) when (ex is CryptographicException or IOException or UnauthorizedAccessException or FormatException)
+        catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             failureReason = "PluginSignatureInvalid";
             return false;
         }
     }
 
-    private static int VerifyAuthenticode(string path)
+    private static unsafe int VerifyAuthenticode(string path)
     {
         IntPtr pathPointer = Marshal.StringToCoTaskMemUni(path);
         IntPtr filePointer = Marshal.AllocHGlobal(Marshal.SizeOf<WinTrustFileInfo>());
@@ -73,10 +73,10 @@ public static class InjectionPluginSignatureVerifier
             };
             Marshal.StructureToPtr(data, dataPointer, false);
             Guid action = GenericVerifyV2;
-            int result = WinVerifyTrust(IntPtr.Zero, ref action, dataPointer);
+            int result = WinVerifyTrust(IntPtr.Zero, &action, (void*)dataPointer);
             data.StateAction = 2;
             Marshal.StructureToPtr(data, dataPointer, false);
-            _ = WinVerifyTrust(IntPtr.Zero, ref action, dataPointer);
+            _ = WinVerifyTrust(IntPtr.Zero, &action, (void*)dataPointer);
             return result;
         }
         finally
@@ -88,7 +88,7 @@ public static class InjectionPluginSignatureVerifier
     }
 
     [DllImport("wintrust.dll", ExactSpelling = true)]
-    private static extern int WinVerifyTrust(IntPtr window, ref Guid action, IntPtr data);
+    private static extern unsafe int WinVerifyTrust(IntPtr window, Guid* action, void* data);
 
     [StructLayout(LayoutKind.Sequential)]
     private struct WinTrustFileInfo

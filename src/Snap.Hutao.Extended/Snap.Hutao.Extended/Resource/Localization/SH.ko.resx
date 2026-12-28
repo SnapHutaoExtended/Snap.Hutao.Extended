@@ -3099,7 +3099,7 @@
     <value>게임 시작 후 실시간 전환 가능</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
+    <value>일부 고급이지만 위험한 기능을 구현하기 위해 메시지 모듈을 게임에 삽입합니다.</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>삽입</value>

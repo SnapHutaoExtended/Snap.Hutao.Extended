@@ -3099,7 +3099,7 @@ Dung lượng còn trống: {2}</value>
     <value>Có thể chuyển đổi theo thời gian thực sau khi trò chơi khởi động</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
+    <value>Tiêm mô-đun tin nhắn vào trò chơi để thực hiện một số tính năng nâng cao nhưng nguy hiểm</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>Tiêm</value>

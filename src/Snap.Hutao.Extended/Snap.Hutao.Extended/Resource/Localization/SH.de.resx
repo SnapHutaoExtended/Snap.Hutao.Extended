@@ -3099,7 +3099,7 @@ Verfügbarer Speicherplatz: {2}</value>
     <value>Echtzeit-Wechsel nach Spielstart</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
+    <value>Injiziert das Nachrichtenmodul in das Spiel, um einige erweiterte, aber gefährliche Funktionen auszuführen</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>Injektion</value>

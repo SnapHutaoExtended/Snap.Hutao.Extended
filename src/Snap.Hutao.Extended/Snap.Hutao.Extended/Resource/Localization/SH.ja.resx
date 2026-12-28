@@ -3099,7 +3099,7 @@
     <value>ゲーム起動後にリアルタイムで切り替えることができます</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
+    <value>メッセージモジュールをゲームに注入し、危険ですが高度な機能を実現します。</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>注入</value>

@@ -3099,7 +3099,7 @@ Espace disponible : {2}</value>
     <value>Peut basculer en temps réel après le démarrage du jeu</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
+    <value>Injecter le module de messages dans le jeu afin de réaliser certaines fonctionnalités avancées mais dangereuses.</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>Injection</value>

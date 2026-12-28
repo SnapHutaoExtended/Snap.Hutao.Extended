@@ -3099,7 +3099,7 @@ Kullanılabilir Alan: {2}</value>
     <value>Oyun başladıktan sonra gerçek zamanlı geçişler yapılabilir</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
+    <value>Bazı gelişmiş ama tehlikeli işlevleri gerçekleştirmek için mesaj modülünü oyuna enjekte edin</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>Enjeksiyon</value>

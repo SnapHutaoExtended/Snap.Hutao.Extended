@@ -3105,7 +3105,7 @@
     <value>Можно переключать в реальном времени после запуска игры</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
+    <value>Внедряет модуль сообщений в игру для реализации некоторых продвинутых, но опасных функций</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>Внедрение</value>

@@ -3099,7 +3099,7 @@ Ruang Tersedia: {2}</value>
     <value>Dapat beralih secara waktu nyata setelah game dimulai</value>
   </data>
   <data name="ViewPageLaunchGameInjectionDescription" xml:space="preserve">
-    <value>Game launch injection is disabled in this version and cannot be enabled.</value>
+    <value>Menginjek modul pesan ke dalam game untuk melakukan beberapa fitur tingkat lanjut tetapi berbahaya</value>
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>Injekt</value>
