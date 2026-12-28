@@ -6,6 +6,8 @@ using Snap.Hutao.Extended.Core.Diagnostics;
 using Snap.Hutao.Extended.Factory.Process;
 using Snap.Hutao.Extended.Service.Game.FileSystem;
 using Snap.Hutao.Extended.Service.Game.Launching.Context;
+using Snap.Hutao.Extended.Service.Injection;
+using Snap.Hutao.Extended.Core.ExceptionService;
 
 namespace Snap.Hutao.Extended.Service.Game.Launching;
 
@@ -44,6 +46,13 @@ public sealed class GameProcessFactory
 
         string gameFilePath = context.FileSystem.GameFilePath;
         string gameDirectory = context.FileSystem.GameDirectory;
+
+        if (launchOptions.IsIslandEnabled.Value)
+        {
+            PreparedInjection? prepared = context.ServiceProvider.GetRequiredService<InjectionAccessService>().CurrentPrepared
+                ?? throw HutaoException.InvalidOperation("The authorized injection artifacts are not prepared.");
+            return ProcessFactory.CreateUsingFullTrustSuspended(commandLine, gameFilePath, gameDirectory, prepared.FullTrustPath);
+        }
 
         return ProcessFactory.CreateUsingShellExecuteRunAs(commandLine, gameFilePath, gameDirectory);
     }

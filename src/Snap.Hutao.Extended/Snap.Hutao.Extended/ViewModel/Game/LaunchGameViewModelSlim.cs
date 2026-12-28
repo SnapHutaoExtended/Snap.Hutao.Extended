@@ -12,6 +12,7 @@ using Snap.Hutao.Extended.Model.Entity;
 using Snap.Hutao.Extended.Service.Game;
 using Snap.Hutao.Extended.Service.Game.Package;
 using Snap.Hutao.Extended.Service.Game.Scheme;
+using Snap.Hutao.Extended.Service.Injection;
 using Snap.Hutao.Extended.Service.User;
 using Snap.Hutao.Extended.UI.Xaml.View.Dialog;
 using Snap.Hutao.Extended.UI.Xaml.View.Page;
@@ -41,6 +42,8 @@ public sealed partial class LaunchGameViewModelSlim : Abstraction.ViewModelSlim<
     public partial LaunchStatusOptions LaunchStatusOptions { get; }
 
     public partial LaunchOptions LaunchOptions { get; }
+
+    public InjectionAccessService InjectionAccess => serviceProvider.GetRequiredService<InjectionAccessService>();
 
     public LaunchSchemeFilteredGameAccountsView CurrentSchemeFilteredGameAccountsView { get => field ??= new(Property.Create(false), gameService, taskContext, messenger); }
 
@@ -98,6 +101,7 @@ public sealed partial class LaunchGameViewModelSlim : Abstraction.ViewModelSlim<
 
         NeedsGamePath = false;
         await CurrentSchemeFilteredGameAccountsView.SetAsync(scheme).ConfigureAwait(true);
+        await InjectionAccess.RefreshAsync().ConfigureAwait(true);
         Shared.ResumeLaunchExecutionAsync(this).SafeForget();
 
         UserGameRole? userGameRole = LaunchOptions.UsingHoyolabAccount.Value

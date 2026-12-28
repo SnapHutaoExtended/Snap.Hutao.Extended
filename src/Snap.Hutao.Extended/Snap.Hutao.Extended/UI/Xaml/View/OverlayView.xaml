@@ -201,7 +201,7 @@
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Stretch"
                     VerticalContentAlignment="Stretch"
-                    IsEnabled="False">
+                    IsEnabled="{x:Bind DataContext.LaunchOptions.IsIslandEnabled.Value, Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <ToggleSplitButton
                             Padding="4,2"

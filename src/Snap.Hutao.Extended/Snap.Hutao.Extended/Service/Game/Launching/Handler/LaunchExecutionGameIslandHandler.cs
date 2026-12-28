@@ -3,6 +3,7 @@
 
 using Snap.Hutao.Extended.Service.Game.Island;
 using Snap.Hutao.Extended.Service.Game.Launching.Context;
+using Snap.Hutao.Extended.Service.Injection;
 using Snap.Hutao.Extended.Service.Notification;
 
 namespace Snap.Hutao.Extended.Service.Game.Launching.Handler;
@@ -17,20 +18,39 @@ public sealed class LaunchExecutionGameIslandHandler : AbstractLaunchExecutionHa
         this.resume = resume;
     }
 
-    public override ValueTask BeforeAsync(BeforeLaunchExecutionContext context)
+    public override async ValueTask BeforeAsync(BeforeLaunchExecutionContext context)
     {
-        if (context.LaunchOptions.IsIslandEnabled.Value)
+        if (!context.LaunchOptions.IsIslandEnabled.Value)
         {
-            interop = new(resume);
-            return interop.BeforeAsync(context);
+            return;
         }
 
-        return ValueTask.CompletedTask;
+        InjectionAccessService accessService = context.ServiceProvider.GetRequiredService<InjectionAccessService>();
+        if (resume)
+        {
+            await accessService.RefreshAsync().ConfigureAwait(false);
+            if (!accessService.CanEnable)
+            {
+                context.Messenger.Send(InfoBarMessage.Warning(SH.ServiceGameIslandInjectionUnavailable));
+                return;
+            }
+
+            interop = new(resume: true);
+            await interop.BeforeAsync(context).ConfigureAwait(false);
+            return;
+        }
+
+        interop = new(resume: false);
+        if (!await interop.BeforeAsync(context).ConfigureAwait(false))
+        {
+            interop = null;
+            context.Messenger.Send(InfoBarMessage.Warning(SH.ServiceGameIslandInjectionUnavailable));
+        }
     }
 
     public override ValueTask ExecuteAsync(LaunchExecutionContext context)
     {
-        if (!context.LaunchOptions.IsIslandEnabled.Value)
+        if (!context.LaunchOptions.IsIslandEnabled.Value || interop is null)
         {
             return ValueTask.CompletedTask;
         }
@@ -41,6 +61,7 @@ public sealed class LaunchExecutionGameIslandHandler : AbstractLaunchExecutionHa
 
     private async ValueTask ExecuteCoreAsync(LaunchExecutionContext context)
     {
+        InjectionAccessService accessService = context.ServiceProvider.GetRequiredService<InjectionAccessService>();
         try
         {
             ArgumentNullException.ThrowIfNull(interop);
@@ -58,6 +79,7 @@ public sealed class LaunchExecutionGameIslandHandler : AbstractLaunchExecutionHa
         }
         finally
         {
+            accessService.ReleasePrepared(interop?.Prepared);
             await context.TaskContext.SwitchToMainThreadAsync();
             GameLifeCycle.IsIslandConnected.Value = false;
         }

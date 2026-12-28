@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -6365,5 +6365,8 @@ Der normale Start ist nicht durch die Island-Versionsunterstützung eingeschrän
   </data>
   <data name="ViewPageSettingCrashSummaryDescription" xml:space="preserve">
     <value>On next launch, send only the app version, Windows major version and error category to Hutao Cloud. No accounts, device IDs, messages or stack traces. Turning this off clears the pending summary.</value>
+  </data>
+  <data name="ServiceGameIslandInjectionUnavailable" xml:space="preserve">
+    <value>A valid ordinary injection authorization could not be obtained from Hu Tao Cloud. The game will launch normally.</value>
   </data>
 </root>

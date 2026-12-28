@@ -7,7 +7,7 @@ namespace Snap.Hutao.Extended.Service.Game.Island;
 
 public interface IGameIslandInterop
 {
-    ValueTask BeforeAsync(BeforeLaunchExecutionContext context);
+    ValueTask<bool> BeforeAsync(BeforeLaunchExecutionContext context);
 
     ValueTask WaitForExitAsync(LaunchExecutionContext context, CancellationToken token = default);
 }

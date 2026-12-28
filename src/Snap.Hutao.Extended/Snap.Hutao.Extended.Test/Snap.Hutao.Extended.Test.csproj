@@ -36,6 +36,7 @@
     <Compile Include="../Snap.Hutao.Extended/Core/Caching/ImageResourceBundle.cs" Link="Production/ImageResourceBundle.cs" />
     <Compile Include="../Snap.Hutao.Extended/Service/Game/GameLifeCycle.cs" Link="Production/Game/GameLifeCycle.cs" />
     <Compile Include="../Snap.Hutao.Extended/Service/Game/Island/IslandFrameRate.cs" Link="Production/Game/IslandFrameRate.cs" />
+    <Compile Include="../Snap.Hutao.Extended/Service/Injection/InjectionPluginSignatureVerifier.cs" Link="Production/Injection/InjectionPluginSignatureVerifier.cs" />
     <Compile Include="../Snap.Hutao.Extended/Service/Game/GameConstants.cs" Link="Production/Game/GameConstants.cs" />
     <Compile Include="../Snap.Hutao.Extended/Core/Threading/SpinWaitPolyfill.cs" Link="Production/Game/SpinWaitPolyfill.cs" />
     <Compile Include="../Snap.Hutao.Extended/Core/Threading/ValueResult.cs" Link="Production/Game/ValueResult.cs" />

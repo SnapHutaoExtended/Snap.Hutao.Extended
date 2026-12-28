@@ -9,7 +9,7 @@
     <AssemblyName>Snap.Hutao.Extended</AssemblyName>
     <AssemblyTitle>Snap Hutao Extended</AssemblyTitle>
     <Company>SnapHutaoExtended</Company>
-    <Version>2.1.10</Version>
+    <Version>2.1.11</Version>
     <Product>Snap Hutao Extended</Product>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>x64</Platforms>
@@ -65,8 +65,6 @@
 
   <ItemGroup>
     <Compile Remove="App.PluginXaml.MetadataProvider.cs" />
-    <Compile Remove="Service\Game\Island\GameIslandInterop.cs" />
-    <Compile Remove="Service\Game\Launching\Handler\LaunchExecutionGameIslandHandler.cs" />
     <Compile Remove="Service\Game\Launching\Handler\LaunchExecutionContentDeliveryHandler.cs" />
     <UpToDateCheckInput Include="App.PluginXaml.MetadataProvider.cs" />
   </ItemGroup>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -6370,5 +6370,8 @@
   </data>
   <data name="ViewPageSettingCrashSummaryDescription" xml:space="preserve">
     <value>下次啟動時僅向胡桃雲傳送應用程式版本、Windows 主要版本和錯誤類別。不傳送帳號、裝置識別碼、錯誤原文或堆疊。關閉後清空待送摘要。</value>
+  </data>
+  <data name="ServiceGameIslandInjectionUnavailable" xml:space="preserve">
+    <value>未能從胡桃雲取得有效的普通注入授權，本次按一般方式啟動遊戲。</value>
   </data>
 </root>

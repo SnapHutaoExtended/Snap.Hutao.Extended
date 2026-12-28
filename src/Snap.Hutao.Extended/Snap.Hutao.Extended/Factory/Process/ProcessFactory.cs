@@ -136,10 +136,9 @@ public sealed class ProcessFactory
         }
     }
 
-    public static IProcess CreateUsingFullTrustSuspended(string arguments, string fileName, string workingDirectory)
+    public static IProcess CreateUsingFullTrustSuspended(string arguments, string fileName, string workingDirectory, string fullTrustFilePath)
     {
-        string repoDirectory = HutaoRuntime.GetDataRepositoryDirectory();
-        string fullTrustFilePath = Path.Combine(repoDirectory, "Snap.ContentDelivery", "Snap.Hutao.Remastered.FullTrust.exe");
+        ArgumentException.ThrowIfNullOrWhiteSpace(fullTrustFilePath);
         StartUsingShellExecuteRunAs(fullTrustFilePath);
 
         FullTrustProcessStartInfoRequest request = new()

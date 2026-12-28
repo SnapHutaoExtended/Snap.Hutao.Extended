@@ -116,6 +116,7 @@ public sealed partial class AppActivation : IAppActivation, IAppActivationAction
             finally
             {
                 XamlApplicationLifetime.ActivationAndInitializationCompleted = true;
+                serviceProvider.GetRequiredService<Service.Injection.InjectionCacheCleanupService>().Start();
                 Interlocked.Exchange(ref isActivating, 0);
             }
         }

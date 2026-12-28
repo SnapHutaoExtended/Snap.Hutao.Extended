@@ -24,6 +24,7 @@ using Snap.Hutao.Extended.Service.Game.Package;
 using Snap.Hutao.Extended.Service.Game.PathAbstraction;
 using Snap.Hutao.Extended.Service.Game.Scheme;
 using Snap.Hutao.Extended.Service.Hutao;
+using Snap.Hutao.Extended.Service.Injection;
 using Snap.Hutao.Extended.Service.Navigation;
 using Snap.Hutao.Extended.Service.Notification;
 using Snap.Hutao.Extended.Service.User;
@@ -65,6 +66,8 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
     public partial LowLevelKeyOptions LowLevelKeyOptions { get; }
 
     public partial LaunchOptions LaunchOptions { get; }
+
+    public InjectionAccessService InjectionAccess => serviceProvider.GetRequiredService<InjectionAccessService>();
 
     public partial LaunchGameShared Shared { get; }
 
@@ -190,6 +193,7 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
         }
 
         await HandleGamePathEntryChangeAsync().ConfigureAwait(false);
+        await InjectionAccess.RefreshAsync(token).ConfigureAwait(false);
         Shared.ResumeLaunchExecutionAsync(this).SafeForget();
 
         return true;

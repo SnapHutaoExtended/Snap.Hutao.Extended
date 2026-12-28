@@ -12,6 +12,7 @@ using Snap.Hutao.Extended.Service.Game.Configuration;
 using Snap.Hutao.Extended.Service.Game.Launching.Context;
 using Snap.Hutao.Extended.Service.Notification;
 using Snap.Hutao.Extended.Service.Plugin;
+using Snap.Hutao.Extended.Service.Injection;
 using System.Net.Http;
 using Snap.Hutao.Extended.Web.Hutao;
 using Snap.Hutao.Extended.Web.Hutao.Response;
@@ -29,7 +30,7 @@ public sealed class GameIslandInterop : IGameIslandInterop
 
     private readonly bool resume;
 
-    private string? islandPath;
+    private PreparedInjection? prepared;
     private PluginGameLibrary[] gameLibraries = [];
     private int accumulatedBadStateCount;
     private uint previousUid;
@@ -39,11 +40,11 @@ public sealed class GameIslandInterop : IGameIslandInterop
         this.resume = resume;
     }
 
-    public async ValueTask BeforeAsync(BeforeLaunchExecutionContext context)
+    public async ValueTask<bool> BeforeAsync(BeforeLaunchExecutionContext context)
     {
         if (resume)
         {
-            return;
+            return true;
         }
 
         GameInstallationInfo installation = GameInstallationReader.Read(context.FileSystem.GameFilePath, context.FileSystem.GameConfigurationFilePath, context.FileSystem.ScriptVersionFilePath, context.FileSystem.IsExecutableOversea);
@@ -51,18 +52,21 @@ public sealed class GameIslandInterop : IGameIslandInterop
         {
             throw HutaoException.NotSupported(SH.ServiceGameIslandVersionConflict);
         }
-        if (installation.InstalledVersion is not { } gameVersion)
+
+        if (installation.InstalledVersion is not { } installedVersion)
         {
             throw HutaoException.NotSupported(SH.ServiceGameIslandFileSystemGetGameVersionFailed);
         }
-        string repoPath = Path.Combine(HutaoRuntime.GetDataRepositoryDirectory(), "Snap.ContentDelivery");
-        islandPath = Path.Combine(repoPath, $"Snap.Hutao.Remastered.UnlockerIsland_{gameVersion}.dll");
-        // All BeforeAsync handlers run before CreateProcess. Leave the later check
-        // as well, in case the module is removed after this preflight.
-        if (!File.Exists(islandPath))
+
+        prepared = await context.ServiceProvider
+            .GetRequiredService<InjectionAccessService>()
+            .PrepareLaunchAsync(installedVersion.ToString(3))
+            .ConfigureAwait(false);
+        if (prepared is null)
         {
-            throw HutaoException.InvalidOperation(SH.ServiceGameIslandTargetVersionFileNotExists);
+            return false;
         }
+
         // Snapshot only approved active packages, before creating the game process.
         await context.TaskContext.SwitchToMainThreadAsync();
         gameLibraries = context.ServiceProvider.GetRequiredService<PluginService>().GetGameLibrariesForLaunch();
@@ -71,7 +75,11 @@ public sealed class GameIslandInterop : IGameIslandInterop
         {
             using FileStream verified = library.OpenVerified();
         }
+
+        return true;
     }
+
+    public PreparedInjection? Prepared => prepared;
 
     public async ValueTask WaitForExitAsync(LaunchExecutionContext context, CancellationToken token = default)
     {
@@ -107,13 +115,23 @@ public sealed class GameIslandInterop : IGameIslandInterop
                         throw HutaoException.InvalidOperation("Process is not full trust");
                     }
 
-                    ArgumentException.ThrowIfNullOrEmpty(islandPath);
-                    if (!File.Exists(islandPath))
+                    PreparedInjection ready = prepared ?? throw HutaoException.InvalidOperation("The authorized injection artifacts are not prepared.");
+                    if (!File.Exists(ready.IslandDllPath) || !File.Exists(ready.FullTrustPath))
                     {
                         throw HutaoException.InvalidOperation(SH.ServiceGameIslandTargetVersionFileNotExists);
                     }
 
-                    fullTrustProcess.LoadLibrary(FullTrustLoadLibraryRequest.Create("Island", islandPath));
+                    if (!InjectionPluginSignatureVerifier.Verify(ready.IslandDllPath, out string signatureFailure))
+                    {
+                        throw HutaoException.InvalidOperation($"Injection plugin signature verification failed: {signatureFailure}");
+                    }
+
+                    if (!InjectionLeaseVerifier.TryValidate(ready.Lease, ready.GameVersion, InjectionLeaseVerifier.SupportedProtocolVersion, ready.ArtifactSha256, out string leaseFailure))
+                    {
+                        throw HutaoException.InvalidOperation($"Injection authorization is no longer valid: {leaseFailure}");
+                    }
+
+                    fullTrustProcess.LoadLibrary(FullTrustLoadLibraryRequest.Create("Island", ready.IslandDllPath));
                     // Preserve the existing v1 game-library extension point. The approved
                     // package determines the payload; no arbitrary PID/path ABI is exposed.
                     foreach (PluginGameLibrary library in gameLibraries)

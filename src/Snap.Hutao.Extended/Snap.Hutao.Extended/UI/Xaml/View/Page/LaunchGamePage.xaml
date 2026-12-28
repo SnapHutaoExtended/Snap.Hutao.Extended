@@ -1014,8 +1014,8 @@
                                     Grid.Column="1"
                                     MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
                                     shuxcth:ControlMaterialState.IsManaged="True"
-                                    IsEnabled="False"
-                                    IsOn="False"/>
+                                    IsEnabled="{x:Bind DataContext.InjectionAccess.CanEnable, Mode=OneWay}"
+                                    IsOn="{x:Bind DataContext.LaunchOptions.IsIslandEnabled.Value, Mode=TwoWay}"/>
                             </Grid>
 
                             <InfoBar
@@ -1048,7 +1048,7 @@
                         <ContentControl
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Stretch"
-                            IsEnabled="False">
+                            IsEnabled="{x:Bind DataContext.LaunchOptions.IsIslandEnabled.Value, Mode=OneWay}">
                             <StackPanel
                                 Margin="0,0,0,16"
                                 Spacing="16">
